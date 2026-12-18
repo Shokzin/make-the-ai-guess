@@ -1,0 +1,293 @@
+# word | class | definition
+# Original definitions, written for this project. One entry per line.
+
+# sentimentos
+melancolia|s.f.|tristeza profunda e duradoura, muitas vezes sem causa clara
+saudade|s.f.|falta que se sente de alguém, de um lugar ou de um tempo que passou
+nostalgia|s.f.|apego doce e dolorido às lembranças do passado
+angústia|s.f.|aperto no peito causado por aflição ou incerteza
+euforia|s.f.|alegria intensa e exagerada, difícil de conter
+tédio|s.m.|desânimo de quem não encontra nada interessante para fazer
+rancor|s.m.|mágoa guardada por muito tempo contra alguém
+inveja|s.f.|desgosto diante da felicidade ou das conquistas dos outros
+ciúme|s.m.|medo de perder para um rival o afeto de quem se ama
+remorso|s.m.|dor na consciência por ter feito algo errado
+vergonha|s.f.|desconforto por se sentir exposto ou julgado
+orgulho|s.m.|satisfação com o próprio valor ou com os próprios feitos
+gratidão|s.f.|reconhecimento por um bem recebido
+esperança|s.f.|confiança de que algo bom vai acontecer
+desespero|s.m.|perda total da confiança em uma saída
+serenidade|s.f.|calma interior que não se abala com facilidade
+alívio|s.m.|sensação boa quando uma dor ou preocupação termina
+empatia|s.f.|capacidade de se colocar no lugar do outro e sentir o que ele sente
+compaixão|s.f.|dor pelo sofrimento alheio com vontade de ajudar
+desprezo|s.m.|sentimento de que alguém não merece respeito nem atenção
+ternura|s.f.|carinho delicado e suave
+paixão|s.f.|amor intenso que domina os pensamentos
+pavor|s.m.|medo extremo que paralisa
+ansiedade|s.f.|inquietação por algo que ainda nem aconteceu
+frustração|s.f.|decepção por não conseguir o que se esperava
+indignação|s.f.|raiva provocada por uma injustiça
+solidão|s.f.|estado de quem se sente sem companhia
+admiração|s.f.|respeito e encanto pelas qualidades de alguém
+apatia|s.f.|falta de interesse ou emoção diante de tudo
+êxtase|s.m.|prazer tão grande que parece tirar a pessoa do mundo
+luto|s.m.|período de dor depois da morte de alguém querido
+entusiasmo|s.m.|energia e vontade com que se faz algo de que se gosta
+nojo|s.m.|repulsa física diante de algo sujo ou desagradável
+surpresa|s.f.|reação a algo que não se esperava
+cafuné|s.m.|carinho feito com os dedos na cabeça de alguém
+banzo|s.m.|tristeza mortal dos africanos escravizados longe de sua terra
+
+# jeito de ser
+teimoso|adj.|que insiste na própria ideia mesmo quando está errado
+tagarela|adj.|que conversa sem parar
+tímido|adj.|que tem dificuldade de se expor diante de outras pessoas
+generoso|adj.|que gosta de dar e dividir o que tem
+avarento|adj.|que guarda dinheiro com obsessão e detesta gastar
+arrogante|adj.|que se acha superior e trata os outros com desdém
+humilde|adj.|que reconhece os próprios limites e não se exibe
+preguiçoso|adj.|que evita qualquer esforço ou trabalho
+corajoso|adj.|que enfrenta o perigo apesar do medo
+covarde|adj.|que foge diante do perigo ou da responsabilidade
+ingênuo|adj.|que acredita em tudo e não percebe a maldade
+astuto|adj.|que usa a esperteza para conseguir o que quer
+hipócrita|adj.|que finge virtudes que não tem
+pontual|adj.|que chega sempre na hora combinada
+desastrado|adj.|que vive derrubando, quebrando ou estragando coisas sem querer
+perfeccionista|adj.|que nunca se satisfaz enquanto houver um detalhe fora do lugar
+impulsivo|adj.|que age sem pensar nas consequências
+prolixo|adj.|que usa palavras demais para dizer pouco
+lacônico|adj.|que se expressa com pouquíssimas palavras
+resiliente|adj.|que se recupera depois de passar por dificuldades
+cético|adj.|que duvida até ver provas
+altruísta|adj.|que põe o bem dos outros acima do próprio
+egoísta|adj.|que só pensa em si mesmo
+curioso|adj.|que tem vontade de saber e descobrir
+rabugento|adj.|que reclama de tudo e vive de mau humor
+carismático|adj.|que atrai e encanta as pessoas naturalmente
+introvertido|adj.|que recarrega as energias ficando sozinho
+hospitaleiro|adj.|que recebe bem quem chega à sua casa
+puxa-saco|s.m.|quem bajula os superiores para tirar vantagem
+fofoqueiro|adj.|que espalha histórias sobre a vida dos outros
+procrastinador|adj.|que deixa para depois o que devia fazer agora
+vaidoso|adj.|que se preocupa muito com a própria aparência
+
+# medos e saúde
+claustrofobia|s.f.|medo de lugares fechados ou apertados
+acrofobia|s.f.|medo de altura
+aracnofobia|s.f.|medo de aranhas
+agorafobia|s.f.|medo de espaços abertos ou cheios de gente
+insônia|s.f.|dificuldade de dormir ou de manter o sono
+amnésia|s.f.|perda parcial ou total da memória
+enxaqueca|s.f.|dor de cabeça forte, com enjoo e incômodo com a luz
+vertigem|s.f.|sensação de que tudo gira ao redor
+febre|s.f.|temperatura do corpo acima do normal
+alergia|s.f.|reação exagerada do corpo a uma substância inofensiva
+cicatriz|s.f.|marca que fica na pele depois que uma ferida sara
+ressaca|s.f.|mal-estar no dia seguinte a beber álcool demais
+hipocondria|s.f.|preocupação doentia de estar sempre doente
+sonambulismo|s.m.|ato de andar ou agir enquanto dorme
+miopia|s.f.|dificuldade de enxergar o que está longe
+anestesia|s.f.|perda da sensibilidade provocada para uma cirurgia
+epidemia|s.f.|doença que se espalha rápido por muita gente
+vacina|s.f.|preparado que ensina o corpo a se defender de uma doença
+fratura|s.f.|quebra de um osso
+cãibra|s.f.|contração súbita e dolorosa de um músculo
+soluço|s.m.|contração repetida do diafragma que faz um barulhinho na garganta
+bocejo|s.m.|abertura involuntária da boca por sono ou cansaço
+olheira|s.f.|mancha escura embaixo dos olhos
+
+# natureza e tempo
+aurora|s.f.|claridade que aparece no céu antes de o sol nascer
+crepúsculo|s.m.|luz fraca do céu logo depois do pôr do sol
+neblina|s.f.|nuvem baixa que dificulta a visão perto do chão
+garoa|s.f.|chuva fina e contínua
+tempestade|s.f.|chuva violenta com ventos, raios e trovões
+trovão|s.m.|estrondo que se ouve depois do relâmpago
+orvalho|s.m.|gotinhas de água que cobrem as plantas de manhã
+granizo|s.m.|pedras de gelo que caem do céu
+arco-íris|s.m.|faixa colorida que surge no céu quando há sol e chuva
+maré|s.f.|subida e descida do nível do mar
+correnteza|s.f.|movimento forte da água em um rio ou no mar
+terremoto|s.m.|tremor do solo causado pelo movimento das placas
+vulcão|s.m.|montanha por onde sai lava do interior da Terra
+avalanche|s.f.|massa de neve que desliza montanha abaixo
+deserto|s.m.|região muito seca, quase sem chuva nem vegetação
+oásis|s.m.|lugar com água e plantas no meio da areia
+penhasco|s.m.|rochedo alto e íngreme
+nascente|s.f.|ponto onde a água brota e um rio começa
+cachoeira|s.f.|queda de água de um rio do alto de uma pedra
+ilha|s.f.|terra cercada de água por todos os lados
+seca|s.f.|período longo sem chuva
+enchente|s.f.|transbordamento de um rio que alaga a cidade
+brisa|s.f.|vento leve e agradável
+furacão|s.m.|tempestade gigante com ventos que giram em torno de um olho
+eclipse|s.m.|momento em que um astro esconde a luz de outro
+cometa|s.m.|astro de gelo que forma uma cauda brilhante perto do Sol
+gravidade|s.f.|força que puxa os corpos uns para os outros e nos prende ao chão
+mormaço|s.m.|calor abafado com céu nublado
+hibernação|s.f.|sono profundo de alguns animais durante o inverno
+metamorfose|s.f.|mudança completa de forma, como a da lagarta em borboleta
+camuflagem|s.f.|disfarce que faz um ser se confundir com o ambiente
+fóssil|s.m.|restos de um ser muito antigo conservados na rocha
+
+# casa e objetos
+guarda-chuva|s.m.|objeto que se abre sobre a cabeça para não se molhar
+óculos|s.m.pl.|par de lentes que se usa no rosto para enxergar melhor
+geladeira|s.f.|aparelho que conserva os alimentos no frio
+abajur|s.m.|luminária pequena que fica na mesa ou na cabeceira
+espelho|s.m.|superfície lisa que reflete a imagem de quem olha
+travesseiro|s.m.|almofada onde se apoia a cabeça para dormir
+despertador|s.m.|relógio que toca na hora marcada para acordar
+tesoura|s.f.|instrumento de duas lâminas usado para cortar papel ou tecido
+martelo|s.m.|ferramenta usada para bater pregos
+escada|s.f.|série de degraus para subir ou descer
+chave|s.f.|peça de metal que abre e fecha uma fechadura
+cadeado|s.m.|fechadura portátil para trancar portões e malas
+vassoura|s.f.|utensílio de cabo comprido usado para varrer
+panela|s.f.|recipiente de metal usado para cozinhar
+peneira|s.f.|utensílio com furinhos que separa o fino do grosso
+saca-rolhas|s.m.|instrumento usado para abrir garrafas de vinho
+bússola|s.f.|instrumento cuja agulha aponta para o norte
+termômetro|s.m.|instrumento que mede a temperatura
+lupa|s.f.|lente de aumento que se segura com a mão
+telescópio|s.m.|instrumento para observar astros distantes
+microscópio|s.m.|instrumento para ver coisas pequenas demais para o olho
+ampulheta|s.f.|relógio em que a areia escorre de um vidro para outro
+agulha|s.f.|haste fina e pontuda com um furo por onde passa a linha
+isqueiro|s.m.|aparelho de bolso que produz chama
+mochila|s.f.|bolsa levada nas costas
+gambiarra|s.f.|conserto improvisado com o que se tem à mão
+bengala|s.f.|bastão em que a pessoa se apoia para andar
+rede|s.f.|tecido pendurado pelas pontas onde se deita para descansar
+quebra-cabeça|s.m.|jogo de encaixar peças até formar uma imagem
+cofre|s.m.|caixa reforçada para guardar dinheiro e objetos de valor
+
+# gente e trabalho
+padeiro|s.m.|quem faz e vende pão
+bombeiro|s.m.|quem apaga incêndios e faz resgates
+carteiro|s.m.|quem entrega cartas e encomendas
+veterinário|s.m.|médico de animais
+pedreiro|s.m.|quem constrói paredes e casas
+eletricista|s.m.|quem instala e conserta fios e tomadas
+encanador|s.m.|quem conserta canos e vazamentos
+tradutor|s.m.|quem passa um texto de uma língua para outra
+arqueólogo|s.m.|quem escava para estudar povos antigos
+astrônomo|s.m.|quem estuda estrelas e planetas
+juiz|s.m.|quem decide os processos em um tribunal
+advogado|s.m.|quem defende clientes na justiça
+jornalista|s.m.|quem apura e conta as notícias
+costureira|s.f.|quem faz e ajusta roupas
+jardineiro|s.m.|quem cuida de plantas e canteiros
+pescador|s.m.|quem vive de tirar peixes da água
+garçom|s.m.|quem serve as mesas em um restaurante
+psicólogo|s.m.|quem cuida da mente e do comportamento das pessoas
+camelô|s.m.|vendedor que trabalha na calçada
+estagiário|s.m.|estudante que trabalha para aprender a profissão
+aposentado|s.m.|quem parou de trabalhar pela idade e recebe um benefício
+herdeiro|s.m.|quem recebe os bens de alguém que morreu
+vizinho|s.m.|quem mora ao lado
+órfão|s.m.|quem perdeu os pais
+viúvo|s.m.|quem perdeu a pessoa com quem era casado
+caçula|s.|filho mais novo da família
+anfitrião|s.m.|quem recebe os convidados em sua casa
+forasteiro|s.m.|quem vem de fora e não é do lugar
+testemunha|s.f.|quem viu um fato e pode contar como foi
+cúmplice|s.|quem ajuda outra pessoa a cometer um crime
+xará|s.|pessoa que tem o mesmo nome que outra
+amante|s.|quem tem um caso com alguém comprometido
+
+# dinheiro e trabalho
+salário|s.m.|pagamento mensal pelo trabalho
+dívida|s.f.|valor que se deve a alguém
+juros|s.m.pl.|valor extra cobrado por um empréstimo ao longo do tempo
+inflação|s.f.|aumento geral dos preços que faz o dinheiro valer menos
+falência|s.f.|situação da empresa que não consegue mais pagar o que deve
+poupança|s.f.|dinheiro guardado para o futuro
+gorjeta|s.f.|dinheiro extra dado a quem prestou um bom serviço
+suborno|s.m.|dinheiro oferecido em segredo para alguém agir de forma ilegal
+pechinchar|v.|insistir para pagar mais barato
+greve|s.f.|paralisação do trabalho para exigir direitos
+demissão|s.f.|fim do emprego, por decisão da empresa ou do trabalhador
+promoção|s.f.|subida de cargo no emprego
+prazo|s.m.|tempo limite para terminar algo
+imposto|s.m.|valor obrigatório pago ao governo
+aluguel|s.m.|pagamento para usar uma casa que é de outra pessoa
+contrato|s.m.|acordo escrito com direitos e deveres das partes
+monopólio|s.m.|domínio de um mercado por uma única empresa
+bico|s.m.|trabalho temporário para ganhar um dinheiro a mais
+
+# ações
+sussurrar|v.|falar bem baixinho
+gritar|v.|soltar a voz com toda a força
+cochilar|v.|dormir um sono leve e curto
+roncar|v.|fazer barulho ao respirar durante o sono
+tropeçar|v.|bater o pé em algo e quase cair
+mergulhar|v.|entrar na água de cabeça ou ir ao fundo
+naufragar|v.|afundar com a embarcação
+hesitar|v.|demorar a agir por não ter certeza
+procrastinar|v.|adiar uma tarefa várias vezes
+mentir|v.|dizer o que se sabe que não é verdade
+fofocar|v.|comentar a vida dos outros pelas costas
+trair|v.|quebrar a confiança ou a fidelidade de alguém
+perdoar|v.|deixar de guardar mágoa por uma ofensa
+desabafar|v.|contar a alguém o que estava preso no coração
+bajular|v.|elogiar demais para conseguir algo
+plagiar|v.|copiar a obra de outro e dizer que é sua
+decorar|v.|guardar de memória palavra por palavra
+improvisar|v.|fazer na hora, sem preparação
+madrugar|v.|levantar muito cedo
+espirrar|v.|soltar o ar pelo nariz de repente e com força
+gaguejar|v.|falar repetindo sílabas, com dificuldade
+paquerar|v.|demonstrar interesse amoroso com olhares e conversa
+naturalizar|v.|passar a achar normal o que não deveria ser
+emigrar|v.|sair do próprio país para viver em outro
+exagerar|v.|apresentar algo como maior do que é
+reciclar|v.|transformar lixo em material que pode ser usado de novo
+hackear|v.|invadir um sistema de computador explorando falhas
+arrepender-se|v.|desejar não ter feito algo que fez
+espreguiçar-se|v.|esticar o corpo ao acordar
+devanear|v.|deixar o pensamento viajar, sonhando acordado
+
+# ideias e linguagem
+utopia|s.f.|sociedade perfeita que só existe na imaginação
+distopia|s.f.|futuro imaginário em que a sociedade é opressora e sombria
+democracia|s.f.|governo em que o povo escolhe seus representantes
+ditadura|s.f.|governo em que o poder está nas mãos de um só e não há liberdade
+paradoxo|s.m.|ideia que parece contradizer a si mesma
+ironia|s.f.|dizer o contrário do que se pensa para criticar ou fazer graça
+metáfora|s.f.|comparação implícita que usa uma coisa para falar de outra
+eufemismo|s.m.|expressão suave usada no lugar de uma palavra dura
+sinônimo|s.m.|palavra com significado parecido com o de outra
+antônimo|s.m.|palavra com significado oposto ao de outra
+pleonasmo|s.m.|repetição desnecessária de uma ideia, como "subir para cima"
+palíndromo|s.m.|palavra que se lê igual de trás para frente
+hipótese|s.f.|explicação provisória que ainda precisa ser testada
+coincidência|s.f.|acontecimentos que batem por acaso
+destino|s.m.|aquilo que estaria escrito para acontecer com cada um
+karma|s.m.|crença de que tudo o que se faz volta para a pessoa
+preconceito|s.m.|julgamento formado antes de conhecer
+tabu|s.m.|assunto proibido ou evitado por uma sociedade
+superstição|s.f.|crença sem fundamento de que certas coisas dão azar ou sorte
+anonimato|s.m.|condição de quem não revela o próprio nome
+privacidade|s.f.|direito de manter a vida pessoal longe dos outros
+burocracia|s.f.|excesso de papéis e regras que emperra qualquer pedido
+epifania|s.f.|compreensão repentina de algo importante
+déjà-vu|s.m.|impressão de já ter vivido a mesma cena antes
+serendipidade|s.f.|descoberta feliz feita sem querer
+efêmero|adj.|que dura muito pouco
+inefável|adj.|que não se consegue descrever com palavras
+obsoleto|adj.|que ficou ultrapassado e caiu em desuso
+ambíguo|adj.|que pode ser entendido de mais de um jeito
+inédito|adj.|que nunca foi visto ou publicado antes
+clichê|s.m.|ideia tão repetida que perdeu a graça
+spoiler|s.m.|revelação do final de uma história para quem ainda não viu
+álibi|s.m.|prova de que alguém estava em outro lugar na hora do crime
+boato|s.m.|notícia que corre de boca em boca sem confirmação
+segredo|s.m.|algo que se esconde e não se conta
+apelido|s.m.|nome informal pelo qual alguém é chamado
+enigma|s.m.|mistério difícil de decifrar
+labirinto|s.m.|caminho cheio de voltas em que é fácil se perder
+perrengue|s.m.|situação difícil e apertada que é preciso enfrentar
+jeitinho|s.m.|maneira criativa de contornar uma regra ou um problema

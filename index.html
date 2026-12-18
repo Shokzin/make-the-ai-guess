@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dicionário ao contrário</title>
+    <meta name="description" content="Descreva um significado e encontre a palavra. Busca por significado rodando inteira no navegador." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect y='9' width='32' height='16' fill='%23ffe14d'/><text x='16' y='24' font-family='Georgia,serif' font-weight='700' font-size='24' text-anchor='middle' fill='%231c2340'>ɐ</text></svg>" />
+  </head>
+  <body>
+    <header>
+      <p class="name" data-t="title"></p>
+      <button type="button" id="lang"></button>
+    </header>
+
+    <main>
+      <section class="ask">
+        <h1 data-t="headline"></h1>
+        <p class="intro" data-t="intro"></p>
+        <form id="form" role="search">
+          <label for="q" data-t="label"></label>
+          <div class="field">
+            <input id="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" enterkeyhint="search" />
+            <button type="submit" class="primary" data-t="find"></button>
+          </div>
+        </form>
+        <div class="examples">
+          <p data-t="tryThese"></p>
+          <ul id="examples"></ul>
+        </div>
+        <div class="status">
+          <p id="status" role="status"></p>
+          <p id="percent" aria-hidden="true" hidden></p>
+          <progress id="bar" max="100" value="0" hidden></progress>
+          <button type="button" id="retry" class="primary" data-t="retry" hidden></button>
+        </div>
+      </section>
+
+      <p class="compare" data-t="compare"></p>
+      <section class="results" aria-live="polite">
+        <div class="col sense">
+          <h2 data-t="semantic"></h2>
+          <p class="hint" data-t="semanticHint"></p>
+          <p class="weak" id="weak" hidden></p>
+          <ol id="semantic"></ol>
+        </div>
+        <div class="col words">
+          <h2 data-t="keyword"></h2>
+          <p class="hint" data-t="keywordHint"></p>
+          <ol id="keyword"></ol>
+          <p class="none" id="none" data-t="none" hidden></p>
+        </div>
+      </section>
+
+      <section class="numbers">
+        <h2 data-t="numbersTitle"></h2>
+        <p id="numbers"></p>
+        <dl>
+          <div><dt data-t="semantic"></dt><dd class="sense" id="share-sense"></dd></div>
+          <div><dt data-t="keyword"></dt><dd id="share-words"></dd></div>
+        </dl>
+        <p data-t="weakness"></p>
+      </section>
+    </main>
+
+    <footer>Álefe Toledo</footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

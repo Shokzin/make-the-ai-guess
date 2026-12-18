@@ -1,0 +1,26 @@
+{
+  "name": "reverse-dictionary-pt",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Describe a meaning, get the Portuguese word. Semantic search running entirely in the browser.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "index": "node scripts/build-index.ts",
+    "eval": "node scripts/eval.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/literata": "^5.3.1",
+    "@huggingface/transformers": "^4.3.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

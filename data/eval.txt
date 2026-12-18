@@ -1,0 +1,84 @@
+# group | query | accepted answers (comma separated)
+# Written BEFORE running any model, and not edited to make the numbers look better.
+
+# paraphrase: describes the meaning with words that mostly do not appear in the definition
+paraphrase|triste|melancolia
+paraphrase|sentir falta de quem está longe|saudade
+paraphrase|lembrar com carinho da infância|nostalgia,saudade
+paraphrase|muito feliz, pulando de alegria|euforia,êxtase
+paraphrase|não tenho nada para fazer, que chatice|tédio
+paraphrase|não consigo perdoar o que ela me fez anos atrás|rancor
+paraphrase|me sinto culpado pelo que fiz|remorso,arrepender-se
+paraphrase|entender a dor da outra pessoa|empatia,compaixão
+paraphrase|nervoso antes de uma prova importante|ansiedade
+paraphrase|a dor de perder um parente que faleceu|luto
+paraphrase|pessoa que fala demais|tagarela,prolixo
+paraphrase|pão-duro, mão de vaca|avarento
+paraphrase|nunca muda de opinião|teimoso
+paraphrase|sempre atrasa as tarefas e deixa tudo para a última hora|procrastinador,procrastinar
+paraphrase|não gosta de aparecer e fica vermelho quando falam com ele|tímido,vergonha,introvertido
+paraphrase|só acredita vendo|cético
+paraphrase|deixa tudo cair no chão|desastrado
+paraphrase|pânico dentro do elevador|claustrofobia
+paraphrase|tremer no alto de um prédio|acrofobia
+paraphrase|passar a noite em claro|insônia
+paraphrase|esqueceu quem era depois do acidente|amnésia
+paraphrase|acordar mal depois da balada|ressaca
+paraphrase|levantar da cama e caminhar sem acordar|sonambulismo
+paraphrase|não vejo bem a placa lá na frente|miopia
+paraphrase|o comecinho do dia|aurora,madrugar
+paraphrase|o fim da tarde quando escurece|crepúsculo
+paraphrase|não dá para ver nada na estrada, tudo branco|neblina
+paraphrase|bolinhas de gelo no telhado|granizo
+paraphrase|o chão balançou e os prédios caíram|terremoto
+paraphrase|o bicho se esconde ficando da cor da folha|camuflagem
+paraphrase|para não ficar ensopado na rua|guarda-chuva
+paraphrase|como saber onde fica o norte|bússola
+paraphrase|arrumei com fita adesiva e arame|gambiarra
+paraphrase|tirar a rolha do vinho|saca-rolhas
+paraphrase|pia entupida, quem eu chamo?|encanador
+paraphrase|meu cachorro está doente, quem eu procuro?|veterinário
+paraphrase|tudo no mercado está mais caro este ano|inflação
+paraphrase|a empresa quebrou|falência
+paraphrase|pedir desconto na feira|pechinchar
+paraphrase|deram dinheiro para o fiscal fingir que não viu|suborno
+paraphrase|os funcionários cruzaram os braços|greve
+paraphrase|falar no ouvido para ninguém escutar|sussurrar,segredo
+paraphrase|tirar uma soneca depois do almoço|cochilar
+paraphrase|copiou o trabalho do colega|plagiar
+paraphrase|colocar para fora tudo o que estava sentindo|desabafar
+paraphrase|mudar de país para sempre|emigrar
+paraphrase|contaram o fim do filme|spoiler
+paraphrase|já vi isso acontecer antes, que estranho|déjà-vu
+paraphrase|de repente tudo fez sentido|epifania
+paraphrase|passa rápido e acaba|efêmero
+paraphrase|ninguém mais usa isso|obsoleto
+paraphrase|gato preto dá azar|superstição
+paraphrase|preencher dez formulários para resolver uma coisa simples|burocracia
+paraphrase|tem dois sentidos|ambíguo
+
+# lexical: reuses words from the definition, so plain keyword search should do well
+lexical|medo de aranhas|aracnofobia
+lexical|relógio de areia|ampulheta
+lexical|quem apaga incêndios|bombeiro
+lexical|chuva fina|garoa
+lexical|pessoa com o mesmo nome|xará
+lexical|filho mais novo|caçula
+lexical|terra cercada de água|ilha
+lexical|lente de aumento|lupa
+lexical|dor de cabeça forte|enxaqueca
+lexical|quem viu o crime|testemunha
+
+# english: the dictionary is only in Portuguese
+english|deep sadness|melancolia
+english|missing someone who is far away|saudade
+english|fear of spiders|aracnofobia
+english|someone who never stops talking|tagarela
+english|can't sleep at night|insônia
+english|tool for hitting nails|martelo
+english|a bribe|suborno
+english|word that reads the same backwards|palíndromo
+english|running fingers through someone's hair|cafuné
+english|a lucky accidental discovery|serendipidade
+english|person who fixes pipes|encanador
+english|boss gave me a higher position|promoção

@@ -1,0 +1,19 @@
+{
+  "model": "Xenova/paraphrase-multilingual-MiniLM-L12-v2",
+  "style": "word+def",
+  "dim": 384,
+  "words": 273,
+  "examples": [
+    "arrumei com fita adesiva e arame",
+    "medo de ficar preso em lugar apertado",
+    "bolinhas de gelo no telhado",
+    "contaram o fim do filme",
+    "triste",
+    "running fingers through someone's hair",
+    "deep sadness",
+    "can't sleep at night",
+    "word that reads the same backwards",
+    "person who fixes pipes"
+  ],
+  "dataHash": "ae896153"
+}

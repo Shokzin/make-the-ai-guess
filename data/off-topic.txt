@@ -1,0 +1,24 @@
+# Things people type that do not describe any word in the dictionary.
+# Used only to choose when the page should warn that nothing matches.
+olá
+oi, tudo bem?
+bom dia
+teste
+asdf
+kkkkkk
+quem é você?
+qual é o seu nome?
+que horas são?
+123
+hello
+how are you?
+me conta uma piada
+receita de bolo de cenoura
+quem ganhou o jogo ontem?
+capital da França
+python
+me ajuda com a lição de casa
+quero comprar um celular novo
+obrigado
+álefe
+sim
