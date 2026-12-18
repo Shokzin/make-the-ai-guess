@@ -6,7 +6,7 @@ import ptWords from "../data/pt/words.txt?raw";
 import { type Entry, type Lang, parseWords } from "./data.ts";
 import { Embedder } from "./embedder.ts";
 import { DEMO, demoSteps, findExamples } from "./examples.ts";
-import { brokenRules, heat } from "./game.ts";
+import { brokenRules, type CardResult, cardPoints, CARDS_PER_GAME, heat, MAX_POINTS, outcome, squares, total } from "./game.ts";
 import enEval from "./generated/en-eval.json";
 import enIndex from "./generated/en-index.json";
 import ptEval from "./generated/pt-eval.json";
@@ -64,6 +64,7 @@ interface Round {
   /** The first round plays by itself, with vectors computed in advance. */
   demo: boolean;
   won: boolean;
+  hinted: boolean;
 }
 
 const saved = localStorage.getItem("lang");
@@ -71,7 +72,9 @@ let lang: Lang = saved === "pt" || saved === "en" ? saved : navigator.language.t
 let mode: Mode = "play";
 let round: Round;
 let deck: Round[] = [];
-let score = 0;
+/** Cards already played in this game. Undefined: no game going on. */
+let game: CardResult[] | undefined;
+let finished = false;
 let timer = 0;
 /** Changes whenever the screen changes, so late answers and the demo know they are no longer wanted. */
 let turn = 0;
@@ -169,12 +172,28 @@ function drawButtons() {
   const play = mode === "play";
   show("start", play && round.demo);
   show("next", play && !round.demo && round.won);
+  $("next").textContent = game && game.length >= CARDS_PER_GAME ? t().finish : t().next;
   show("hint", play && !round.demo && !round.won);
   show("skip", play && !round.demo && !round.won);
-  show("score", play && score > 0);
-  $("score").textContent = t().score(score);
+  show("scoring", play && !round.demo && !game?.length);
+  drawProgress();
   input.readOnly = play && (round.demo || round.won);
   document.body.classList.toggle("playing", play && !round.demo);
+}
+
+function drawProgress() {
+  show("progress", mode === "play" && !round.demo);
+  const played = game ?? [];
+  const number = Math.min(CARDS_PER_GAME, played.length + (round.won ? 0 : 1));
+  $("card-number").textContent = t().card(number, CARDS_PER_GAME);
+  $("points").textContent = t().points(total(played));
+  $("steps").replaceChildren(
+    ...Array.from({ length: CARDS_PER_GAME }, (_, i) => {
+      const li = document.createElement("li");
+      li.className = played[i] ? outcome(played[i]) : i === number - 1 ? "now" : "";
+      return li;
+    }),
+  );
 }
 
 function drawTexts() {
@@ -246,7 +265,12 @@ async function guess(text: string) {
 function win(text: string) {
   clearTimeout(timer);
   round.won = true;
-  if (!round.demo) score++;
+  $("gained").textContent = "";
+  if (!round.demo && game) {
+    const points = cardPoints(countWords(text), round.hinted);
+    game.push({ word: round.word, phrase: text, hinted: round.hinted, points });
+    $("gained").textContent = t().gained(points);
+  }
   $("won-text").textContent = t().won(countWords(text));
   const common = dictionary().keyword.search(text, 1)[0];
   const commonWord = common && dictionary().entries[common.index]!.word;
@@ -271,7 +295,7 @@ const search = () => void (mode === "play" ? guess(input.value.trim()) : find(in
 // ------------------------------------------------------------------ rounds
 
 function shuffledDeck(): Round[] {
-  const cards = dictionary().meta.game.filter((g) => g.word !== DEMO[lang].word).map((g) => ({ ...g, demo: false, won: false }));
+  const cards = dictionary().meta.game.filter((g) => g.word !== DEMO[lang].word).map((g) => ({ ...g, demo: false, won: false, hinted: false }));
   for (let i = cards.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [cards[i], cards[j]] = [cards[j]!, cards[i]!];
@@ -279,11 +303,30 @@ function shuffledDeck(): Round[] {
   return cards;
 }
 
+function newGame() {
+  // Refilled only between games, so the same card never shows up twice in one.
+  if (deck.length < CARDS_PER_GAME) deck = shuffledDeck();
+  game = [];
+  showFinal(false);
+  nextRound();
+}
+
 function nextRound() {
+  if (game && game.length >= CARDS_PER_GAME) return endGame();
+  round = deck.pop()!;
+  dealRound();
+}
+
+function skipRound() {
+  if (round.won || !game) return;
+  game.push({ word: round.word, hinted: round.hinted, points: 0 });
+  nextRound();
+}
+
+/** Puts the current card on the table. */
+function dealRound() {
   turn++;
   clearTimeout(timer);
-  if (!deck.length) deck = shuffledDeck();
-  round = deck.pop()!;
   input.value = "";
   clearAnswer();
   drawRound();
@@ -292,12 +335,75 @@ function nextRound() {
   input.focus({ preventScroll: true });
 }
 
+function showFinal(visible: boolean) {
+  finished = visible;
+  document.body.classList.toggle("finished", visible);
+  show("final", visible);
+}
+
+const recordKey = () => `record-${lang}`;
+
+function endGame() {
+  turn++;
+  clearTimeout(timer);
+  const results = game!;
+  const points = total(results);
+  const won = results.filter((r) => outcome(r) !== "skipped").length;
+  const record = Number(localStorage.getItem(recordKey())) || 0;
+  if (points > record) localStorage.setItem(recordKey(), String(points));
+
+  $("final-title").textContent = t().finalTitle(won, CARDS_PER_GAME);
+  $("final-total").textContent = String(points);
+  $("final-max").textContent = t().outOf(CARDS_PER_GAME * MAX_POINTS);
+  $("record").textContent = points > record ? t().newRecord : t().record(record);
+  $("copy-status").textContent = "";
+  show("copy-text", false);
+  const best = Math.max(...results.map((r) => r.points));
+  let marked = false;
+  $("recap").replaceChildren(
+    ...results.map((r) => {
+      const li = document.createElement("li");
+      li.className = outcome(r);
+      const word = Object.assign(document.createElement("strong"), { textContent: r.word });
+      const score = Object.assign(document.createElement("span"), { className: "pts", textContent: String(r.points) });
+      const phrase = Object.assign(document.createElement("p"), { textContent: r.phrase === undefined ? t().skipped : `“${r.phrase}”` });
+      li.append(word, score, phrase);
+      if (!marked && best > 0 && r.points === best) {
+        marked = true;
+        li.append(Object.assign(document.createElement("span"), { className: "best", textContent: t().best }));
+      }
+      return li;
+    }),
+  );
+  showFinal(true);
+  scrollTo({ top: 0 });
+  $("final-title").focus({ preventScroll: true });
+}
+
+async function copyResult() {
+  const results = game!;
+  const won = results.filter((r) => outcome(r) !== "skipped").length;
+  const local = ["localhost", "127.0.0.1"].includes(location.hostname);
+  const text = t().share(won, CARDS_PER_GAME, squares(results), total(results)) + (local ? "" : `\n${location.origin}${location.pathname}`);
+  try {
+    await navigator.clipboard.writeText(text);
+    $("copy-status").textContent = t().copied;
+    show("copy-text", false);
+  } catch {
+    $("copy-status").textContent = t().copyFailed;
+    const box = $<HTMLTextAreaElement>("copy-text");
+    box.value = text;
+    show("copy-text", true);
+    box.select();
+  }
+}
+
 /** Types the example by itself, guessing again after every word. No model needed. */
 async function playDemo() {
   const mine = ++turn;
   const { word, phrase } = DEMO[lang];
   const card = dictionary().meta.game.find((g) => g.word === word)!;
-  round = { ...card, demo: true, won: false };
+  round = { ...card, demo: true, won: false, hinted: false };
   input.value = "";
   clearAnswer();
   drawRound();
@@ -322,7 +428,13 @@ function openMode() {
   clearTimeout(timer);
   drawTexts();
   show("examples-box", mode === "find");
-  if (mode === "play") return void (ai.state === "ready" ? nextRound() : playDemo());
+  showFinal(mode === "play" && finished && !!game);
+  if (mode === "play") {
+    // Coming back to a game: same card, or the next step if it was already won.
+    if (game && finished) return endGame();
+    if (game) return round.won ? nextRound() : dealRound();
+    return void (ai.state === "ready" ? newGame() : playDemo());
+  }
   turn++;
   const examples = findExamples(lang);
   $("examples").replaceChildren(
@@ -370,11 +482,14 @@ input.addEventListener("keydown", (e) => {
 $<HTMLFormElement>("form").addEventListener("submit", (e) => e.preventDefault());
 $("start").addEventListener("click", () => {
   ai.start();
-  nextRound();
+  newGame();
 });
 $("next").addEventListener("click", nextRound);
-$("skip").addEventListener("click", nextRound);
+$("skip").addEventListener("click", skipRound);
+$("again").addEventListener("click", newGame);
+$("copy").addEventListener("click", () => void copyResult());
 $("hint").addEventListener("click", () => {
+  round.hinted = true;
   $("hint-text").textContent = t().hintText(round.hint);
   input.focus({ preventScroll: true });
 });
@@ -391,9 +506,11 @@ $("langs").addEventListener("click", (e) => {
   lang = next;
   localStorage.setItem("lang", lang);
   deck = [];
+  game = undefined;
+  finished = false;
   openMode();
 });
 
 // The first screen always explains itself with the demo.
-round = { word: "", forbidden: [], hint: "", demo: true, won: false };
+round = { word: "", forbidden: [], hint: "", demo: true, won: false, hinted: false };
 openMode();

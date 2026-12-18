@@ -10,6 +10,13 @@ Under the game it is a project about **embeddings and semantic search**. The mod
 
 <!-- Demo: add the GIF here -->
 
+A game has **5 cards**. The fewer words you use, the more points: up to 100 per card, half if you look at the hint, nothing if you skip. The best score stays on the device, and the result can be copied as a row of squares to challenge a friend:
+
+```text
+I made the AI guess 4 out of 5 🟩🟨⬛🟩🟩
+226 points. Can you beat it?
+```
+
 There is also a **Find a word** mode, a reverse dictionary: write a meaning and get the word you forgot.
 
 ## Does the search work?
@@ -50,6 +57,7 @@ flowchart LR
 
 - **The rules come from measurements.** With 54 candidate words and 3 guesses, 72% (Portuguese) and 77% (English) of the sample descriptions win on the first try. Asking for the exact word among the whole dictionary, only 28% and 34% did, which was no fun.
 - **Every card can be won.** `npm run index` only deals a word if the AI guessed it at least once from a phrase that follows the rules. That phrase is the hint. Seven words per language failed and are never dealt.
+- **No online ranking, on purpose.** It would need a server and a database, and scores sent by a browser are easy to fake. A local record and a result to share do the job for free.
 - **No vector database.** Comparing against a few hundred vectors is a plain loop in [`src/search.ts`](src/search.ts).
 - **The download is a choice.** The model is about 140 MB, so the first round plays by itself with precomputed vectors, and nothing is fetched until you press the button.
 - **The model runs in a Web Worker**, so typing never freezes, and answers to older text are discarded.
@@ -77,7 +85,7 @@ On Windows you can also double-click **`Abrir jogo.bat`**.
 
 | Command | |
 | --- | --- |
-| `npm test` | Search, game rules, data files and index freshness |
+| `npm test` | Search, game rules, score, data files and index freshness |
 | `npm run eval` | Compare all methods (downloads both models the first time) |
 | `npm run index` | Rebuild the vectors and re-check the cards after editing `data/` |
 | `npm run build` | Static site in `dist/`, ready for any static host |

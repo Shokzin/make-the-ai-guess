@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { LANGS, parseEval, parseGame, parseWords } from "../src/data.ts";
 import { DEMO, precomputed } from "../src/examples.ts";
-import { brokenRules, heat } from "../src/game.ts";
+import { brokenRules, type CardResult, cardPoints, heat, squares, total } from "../src/game.ts";
 import { indexHash, type IndexMeta } from "../src/model.ts";
 import { fuse, KeywordIndex, semanticSearch, tokenize } from "../src/search.ts";
 
@@ -70,6 +70,27 @@ describe("game rules", () => {
     expect(heat(1, 54)).toBe(1);
     expect(heat(54, 54)).toBeCloseTo(0);
     expect(heat(5, 54)).toBeGreaterThan(heat(20, 54));
+  });
+});
+
+describe("score", () => {
+  test("fewer words are worth more, with a floor", () => {
+    expect([1, 3, 4, 8, 13, 40].map((n) => cardPoints(n, false))).toEqual([100, 100, 92, 60, 20, 20]);
+  });
+
+  test("the hint halves the card, so copying it never beats a decent try", () => {
+    expect(cardPoints(3, true)).toBe(50);
+    expect(cardPoints(3, true)).toBeLessThan(cardPoints(9, false));
+  });
+
+  test("the shared result shows how each card went and gives no word away", () => {
+    const results: CardResult[] = [
+      { word: "greve", phrase: "motoristas param", hinted: false, points: 100 },
+      { word: "vacina", phrase: "picada", hinted: true, points: 50 },
+      { word: "vulcão", hinted: false, points: 0 },
+    ];
+    expect(squares(results)).toBe("🟩🟨⬛");
+    expect(total(results)).toBe(150);
   });
 });
 

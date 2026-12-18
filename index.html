@@ -29,6 +29,11 @@
 
       <div class="stage">
         <section class="yours">
+          <div class="progress" id="progress">
+            <p id="card-number"></p>
+            <ol id="steps" aria-hidden="true"></ol>
+            <p id="points"></p>
+          </div>
           <article class="card" id="card">
             <p class="tag" id="demo-tag" data-t="demo"></p>
             <h2 id="word"></h2>
@@ -51,11 +56,11 @@
 
           <div class="actions">
             <button type="button" class="primary" id="start" data-t="start"></button>
-            <button type="button" class="primary" id="next" data-t="next"></button>
+            <button type="button" class="primary" id="next"></button>
             <button type="button" class="plain" id="hint" data-t="hint"></button>
             <button type="button" class="plain" id="skip" data-t="skip"></button>
-            <span class="score" id="score"></span>
           </div>
+          <p class="note" id="scoring" data-t="scoring"></p>
           <p class="note" id="hint-text" role="status"></p>
           <div class="model">
             <p class="note" id="status" role="status"></p>
@@ -76,10 +81,26 @@
           </div>
           <div class="won" id="won" role="status">
             <p id="won-text"></p>
+            <p id="gained"></p>
             <p class="note" id="common"></p>
           </div>
         </section>
       </div>
+
+      <section class="final" id="final" hidden>
+        <div class="card">
+          <h2 id="final-title" tabindex="-1"></h2>
+          <p class="total"><strong id="final-total"></strong> <span id="final-max"></span></p>
+          <p class="record" id="record"></p>
+          <div class="actions">
+            <button type="button" class="dark" id="again" data-t="again"></button>
+            <button type="button" class="plain" id="copy" data-t="copy"></button>
+          </div>
+          <p id="copy-status" role="status"></p>
+          <textarea id="copy-text" rows="3" readonly hidden></textarea>
+        </div>
+        <ol id="recap"></ol>
+      </section>
 
       <section class="about">
         <div>
