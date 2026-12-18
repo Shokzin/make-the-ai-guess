@@ -2,13 +2,16 @@ import "@fontsource-variable/literata";
 import "@fontsource-variable/archivo/wdth.css";
 import "./style.css";
 import enWords from "../data/en/words.txt?raw";
+import esWords from "../data/es/words.txt?raw";
 import ptWords from "../data/pt/words.txt?raw";
-import { type Entry, type Lang, parseWords } from "./data.ts";
+import { type Entry, isLang, type Lang, parseWords } from "./data.ts";
 import { Embedder } from "./embedder.ts";
 import { type Demo, DEMOS, demoSteps, findExamples } from "./examples.ts";
 import { brokenRules, type CardResult, cardPoints, CARDS_PER_GAME, dealTable, gameRanking, heat, MAX_POINTS, outcome, shuffle, squares, total } from "./game.ts";
 import enEval from "./generated/en-eval.json";
 import enIndex from "./generated/en-index.json";
+import esEval from "./generated/es-eval.json";
+import esIndex from "./generated/es-index.json";
 import ptEval from "./generated/pt-eval.json";
 import ptIndex from "./generated/pt-index.json";
 import { TEXTS } from "./i18n.ts";
@@ -28,11 +31,17 @@ interface Dictionary {
   vectors: Promise<Float32Array>;
 }
 
+const SOURCES: Record<Lang, { words: string; meta: IndexMeta; results: EvalSummary }> = {
+  pt: { words: ptWords, meta: ptIndex, results: ptEval },
+  en: { words: enWords, meta: enIndex, results: enEval },
+  es: { words: esWords, meta: esIndex, results: esEval },
+};
+
 const ai = new Embedder();
 
 function loadDictionary(lang: Lang): Dictionary {
-  const meta: IndexMeta = lang === "pt" ? ptIndex : enIndex;
-  const entries = parseWords(lang === "pt" ? ptWords : enWords);
+  const { words, meta, results } = SOURCES[lang];
+  const entries = parseWords(words);
   const vectors = fetch(`${import.meta.env.BASE_URL}${lang}.bin`).then(async (res) => {
     if (!res.ok) throw new Error(`${lang}.bin: HTTP ${res.status}`);
     const all = new Float32Array(await res.arrayBuffer());
@@ -46,7 +55,7 @@ function loadDictionary(lang: Lang): Dictionary {
     entries,
     keyword: new KeywordIndex(entries),
     meta,
-    results: lang === "pt" ? ptEval : enEval,
+    results,
     pool: new Map(meta.pool.map((p) => [entries.findIndex((e) => e.word === p.word), p.bias])),
     vectors,
   };
@@ -69,7 +78,8 @@ interface Round {
 }
 
 const saved = localStorage.getItem("lang");
-let lang: Lang = saved === "pt" || saved === "en" ? saved : navigator.language.toLowerCase().startsWith("pt") ? "pt" : "en";
+const browserLang = navigator.language.slice(0, 2).toLowerCase();
+let lang: Lang = isLang(saved) ? saved : isLang(browserLang) ? browserLang : "en";
 let mode: Mode = "play";
 let round: Round;
 /** Cards still to come in this game. */
@@ -217,7 +227,7 @@ function drawProgress() {
 }
 
 function drawTexts() {
-  document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+  document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
   document.title = t().title;
   document.querySelector<HTMLMetaElement>("meta[name=description]")!.content = t().description;
   for (const el of document.querySelectorAll<HTMLElement>("[data-t]")) el.textContent = t()[el.dataset.t as "title"];

@@ -1,0 +1,8 @@
+{
+  "questions": 76,
+  "words": 251,
+  "semanticTop1": 0.5526315789473685,
+  "semanticTop5": 0.7631578947368421,
+  "keywordTop1": 0.2236842105263158,
+  "keywordTop5": 0.2631578947368421
+}

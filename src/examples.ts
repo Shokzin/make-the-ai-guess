@@ -24,11 +24,19 @@ export const DEMOS: Record<Lang, Demo[]> = {
     { word: "epidemic", phrase: "half the town has dengue" },
     { word: "plagiarise", phrase: "ctrl c ctrl v from Wikipedia" },
   ],
+  es: [
+    { word: "vacuna", phrase: "un pinchazo en el brazo contra la gripe" },
+    { word: "gravedad", phrase: "lo que hizo que la manzana golpeara a Newton" },
+    { word: "juez", phrase: "lleva toga y dicta sentencia" },
+    { word: "huelga", phrase: "hoy no hay trenes porque los maquinistas protestan" },
+    { word: "alergia", phrase: "comí gambas y se me hinchó la cara" },
+  ],
 };
 
 const FIND: Record<Lang, string[]> = {
   pt: ["medo de ficar preso em lugar apertado", "bolinhas de gelo no telhado", "contaram o fim do filme", "triste"],
   en: ["little balls of ice hitting the roof", "asking for a discount at the market", "he told me how the film ends", "feeling down all the time"],
+  es: ["hablar al oído para que nadie oiga", "bolitas de hielo golpeando el tejado", "me contó cómo acaba la película", "triste todo el tiempo"],
 };
 
 /** "a", "a b", "a b c": the AI guesses again after every word of the demo. */

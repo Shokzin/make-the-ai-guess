@@ -34,7 +34,8 @@ const STOPWORDS = new Set(
   ("a o as os um uma uns umas de do da dos das em no na nos nas por pelo pela para pra com sem e ou " +
     "que quem se ao aos eu me meu minha ele ela seu sua isso isto esse essa este esta foi ser está " +
     "the of and to in is an on at it its are was be or by for from with without who whom that this these those " +
-    "he she his her him they them their you your my we i so than then")
+    "he she his her him they them their you your my we i so than then " +
+    "el la los las lo un unos unas una del al con por su sus se quien cuando es son mi tu y muy más mas")
     .split(" "),
 );
 

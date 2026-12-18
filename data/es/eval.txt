@@ -1,0 +1,84 @@
+# group | query | accepted answers (comma separated)
+# Written BEFORE running any model, and not edited to make the numbers look better.
+
+# paraphrase: describes the meaning with words that mostly do not appear in the definition
+paraphrase|triste todo el tiempo|melancolía
+paraphrase|echo de menos a mi abuela|añoranza,nostalgia
+paraphrase|recordar con cariño la infancia|nostalgia,añoranza
+paraphrase|tan contento que doy saltos|euforia
+paraphrase|no hay nada que hacer aquí|aburrimiento
+paraphrase|después de tantos años no le perdono lo que me hizo|rencor
+paraphrase|me siento culpable por lo que hice|remordimiento,arrepentirse
+paraphrase|entender por lo que está pasando un amigo|empatía,compasión
+paraphrase|nervioso antes de un examen|ansiedad
+paraphrase|llorar en un funeral|luto
+paraphrase|no se calla nunca|charlatán
+paraphrase|es rico pero nunca invita a nada|tacaño
+paraphrase|nunca cambia de opinión|terco
+paraphrase|siempre deja los deberes para el último momento|procrastinar
+paraphrase|se pone rojo cuando le hablan|tímido,vergüenza
+paraphrase|hasta que no lo vea no lo creo|escéptico
+paraphrase|derrama el café encima de todos|torpe
+paraphrase|pánico en un ascensor|claustrofobia
+paraphrase|temblar en lo alto de una torre|acrofobia
+paraphrase|despierto hasta las cuatro de la mañana|insomnio
+paraphrase|se despertó y no sabía quién era|amnesia
+paraphrase|encontrarse fatal después de la fiesta de anoche|resaca
+paraphrase|se levantó de la cama y paseó sin despertarse|sonambulismo
+paraphrase|no veo la pizarra desde el fondo de la clase|miopía
+paraphrase|el comienzo del día|amanecer
+paraphrase|cuando la tarde se oscurece|crepúsculo
+paraphrase|no veía la carretera, todo estaba blanco|niebla
+paraphrase|bolitas de hielo golpeando el tejado|granizo
+paraphrase|los edificios temblaron y se cayeron|terremoto
+paraphrase|el bicho se vuelve del color de la hoja|camuflaje
+paraphrase|para no empaparme en la calle|paraguas
+paraphrase|saber hacia dónde ir si me pierdo en el bosque|brújula
+paraphrase|lo arreglé con cinta adhesiva y alambre|chapuza
+paraphrase|quitar el corcho|sacacorchos
+paraphrase|el fregadero está atascado, ¿a quién llamo?|fontanero
+paraphrase|mi perro está malo, ¿adónde lo llevo?|veterinario
+paraphrase|todo en el supermercado cuesta más este año|inflación
+paraphrase|la empresa se arruinó|quiebra
+paraphrase|pedir una rebaja en el mercadillo|regatear
+paraphrase|pagaron al inspector para que mirara a otro lado|soborno
+paraphrase|los trabajadores se cruzaron de brazos|huelga
+paraphrase|hablar al oído para que nadie oiga|susurrar,secreto
+paraphrase|una cabezadita en el sofá|siesta
+paraphrase|entregó el trabajo de su compañero como si fuera suyo|plagiar
+paraphrase|soltar todo lo que llevaba dentro|desahogarse
+paraphrase|mudarse al extranjero para siempre|emigrar
+paraphrase|me contó cómo acaba la película|spoiler
+paraphrase|juraría que esto ya me ha pasado|déjà vu
+paraphrase|de repente todo tuvo sentido|epifanía
+paraphrase|se acaba en un abrir y cerrar de ojos|efímero
+paraphrase|eso ya no lo usa nadie|obsoleto
+paraphrase|nunca pases por debajo de una escalera|superstición
+paraphrase|rellenar diez formularios para algo sencillo|burocracia
+paraphrase|tiene doble sentido|ambiguo
+
+# lexical: reuses words from the definition, so plain keyword search should do well
+lexical|miedo a las arañas|aracnofobia
+lexical|bolsa a la espalda|mochila
+lexical|quien apaga incendios|bombero
+lexical|lluvia fina|llovizna
+lexical|persona con el mismo nombre|tocayo
+lexical|dos hermanos del mismo parto|gemelos
+lexical|tierra rodeada de agua|isla
+lexical|lente de aumento|lupa
+lexical|dolor de cabeza fuerte|migraña
+lexical|quien vio el hecho|testigo
+
+# other language: this dictionary is only in Spanish
+english|deep sadness|melancolía
+english|fear of spiders|aracnofobia
+english|someone who never stops talking|charlatán
+english|can't sleep at night|insomnio
+english|tool for hitting nails|martillo
+english|a bribe|soborno
+portuguese|palavra igual de trás para frente|palíndromo
+portuguese|quem conserta canos|fontanero
+portuguese|subi de cargo no trabalho|ascenso
+portuguese|dor de cabeça no dia seguinte à festa|resaca
+portuguese|descoberta boa feita por acaso|serendipia
+portuguese|quem traz as cartas|cartero

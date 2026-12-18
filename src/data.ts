@@ -1,5 +1,6 @@
-export const LANGS = ["pt", "en"] as const;
+export const LANGS = ["pt", "en", "es"] as const;
 export type Lang = (typeof LANGS)[number];
+export const isLang = (value: unknown): value is Lang => LANGS.includes(value as Lang);
 
 /** One dictionary entry. */
 export interface Entry {

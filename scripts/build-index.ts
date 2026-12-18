@@ -1,4 +1,6 @@
 // Turns every dictionary entry into a vector, once. The page only embeds what the visitor types.
+//   npm run index          every language
+//   npm run index -- es    just one
 // Also checks the game: a word only enters if the AI guesses it from a phrase that follows the rules.
 import { writeFileSync } from "node:fs";
 import { LANGS } from "../src/data.ts";
@@ -18,7 +20,8 @@ const random = () => {
 const { model, style } = CHOSEN;
 const embed = await loadEmbedder(model);
 
-for (const lang of LANGS) {
+const only = process.argv.slice(2);
+for (const lang of LANGS.filter((l) => !only.length || only.includes(l))) {
   const { words, cases, offTopic, game: candidates } = loadData(lang);
   const phrases = precomputed(lang);
   const vectors = await embed([

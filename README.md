@@ -1,12 +1,12 @@
 # Make the AI guess
 
-A word game, in **English and Portuguese**: the card shows a word, you describe it without using the forbidden ones, and an AI tries to guess it **live, while you type**.
+A word game, in **English, Portuguese and Spanish**: the card shows a word, you describe it without using the forbidden ones, and an AI tries to guess it **live, while you type**.
 
 Under the game it is a project about **embeddings and semantic search**. The model runs **inside the browser**: no server, no API key, no cost, and what you type never leaves your device.
 
-> 🇧🇷 Um jogo em que você descreve uma palavra sem usar as proibidas e a IA tenta adivinhar enquanto você escreve. Por baixo é busca por significado (embeddings), rodando inteira no navegador, sem servidor e sem custo. Em português e em inglês.
+> 🇧🇷 Um jogo em que você descreve uma palavra sem usar as proibidas e a IA tenta adivinhar enquanto você escreve. Por baixo é busca por significado (embeddings), rodando inteira no navegador, sem servidor e sem custo. Em português, inglês e espanhol.
 
-![The card says "mirror"; the phrase "who is the fairest of them all on the wall" makes the AI guess it](docs/screenshot.png)
+![The card says "strike"; the phrase "no trains today because the drivers are protesting" makes the AI guess it](docs/screenshot.png)
 
 <!-- Demo: add the GIF here -->
 
@@ -25,16 +25,16 @@ There is also a **Find a word** mode, a reverse dictionary: write a meaning and 
 
 Each language has 76 test descriptions, written **before** any model was run. The table shows how often an accepted word is the first result (top 1) or among the first five (top 5), searching the whole dictionary.
 
-| | Portuguese (273 words) | English (263 words) |
-| --- | --- | --- |
-| Keyword search (BM25) | 21% / 34% | 18% / 22% |
-| **Semantic search (MiniLM), used here** | **64% / 86%** | **63% / 82%** |
-| Semantic + keyword, fused | 54% / 83% | 43% / 76% |
-| Semantic search (multilingual E5 small) | 46% / 68% | 49% / 80% |
+| | Portuguese (273 words) | English (263 words) | Spanish (251 words) |
+| --- | --- | --- | --- |
+| Keyword search (BM25) | 21% / 34% | 18% / 22% | 22% / 26% |
+| **Semantic search (MiniLM), used here** | **64% / 86%** | **63% / 82%** | **55% / 76%** |
+| Semantic + keyword, fused | 54% / 83% | 43% / 76% | 45% / 66% |
+| Semantic search (multilingual E5 small) | 46% / 68% | 49% / 80% | 46% / 67% |
 
-Questions asked in the *other* language reach the right word in the top 5 every time (12 of 12 in each), while keyword search finds none.
+Each set includes 12 questions written in *another* language. All of them reach the right word in the top 5, while keyword search only finds 3: Portuguese words that look like the Spanish ones.
 
-Full tables: [Portuguese](data/pt/eval-results.md), [English](data/en/eval-results.md). Reproduce them with `npm run eval`; add `-- --misses` to list every mistake.
+Full tables: [Portuguese](data/pt/eval-results.md), [English](data/en/eval-results.md), [Spanish](data/es/eval-results.md). Reproduce them with `npm run eval`; add `-- --misses` to list every mistake.
 
 ## How it works
 
@@ -57,9 +57,9 @@ flowchart LR
 
 ## Design decisions
 
-- **The rules come from measurements.** The AI gets 3 guesses among 50 words drawn for each game. That way 69% (Portuguese) and 75% (English) of the sample descriptions win on the first try. Choosing among all 128 Portuguese words, only 52% did, and it was frustrating.
+- **The rules come from measurements.** The AI gets 3 guesses among 50 words drawn for each game. That way 69% (Portuguese), 75% (English) and 67% (Spanish) of the sample descriptions win on the first try. Choosing among all 128 Portuguese words, only 52% did, and it was frustrating.
 - **Some words were guessed all the time.** "Gambiarra" was a wrong guess for 27% of the Portuguese phrases: its vector sits close to almost anything, a known effect called *hubness*. Each word now has its average similarity with ordinary phrases partly subtracted before ranking. In the test that led to this, "gambiarra" fell to 16% and the number of phrases that win stayed the same.
-- **Every card can be won.** `npm run index` tries each card against all the words at once, and only deals it if the AI gets it from a phrase that follows the rules. That phrase is the hint. 91 of 128 cards passed in Portuguese and 103 of 125 in English.
+- **Every card can be won.** `npm run index` tries each card against all the words at once, and only deals it if the AI gets it from a phrase that follows the rules. That phrase is the hint. 91 of 128 cards passed in Portuguese, 103 of 125 in English and 87 of 125 in Spanish.
 - **Cards don't repeat** until the player has seen them all, even after closing the page.
 - **No online ranking, on purpose.** It would need a server and a database, and scores sent by a browser are easy to fake. A local record and a result to share do the job for free.
 - **No vector database.** Comparing against a few hundred vectors is a plain loop in [`src/search.ts`](src/search.ts).
@@ -91,7 +91,7 @@ On Windows you can also double-click **`Abrir jogo.bat`**.
 | --- | --- |
 | `npm test` | Search, game rules, score, data files and index freshness |
 | `npm run eval` | Compare all methods (downloads both models the first time) |
-| `npm run index` | Rebuild the vectors and re-check the cards after editing `data/` |
+| `npm run index` | Rebuild the vectors and re-check the cards after editing `data/` (`-- es` for one language) |
 | `npm run build` | Static site in `dist/`, ready for any static host |
 
 ## Built with

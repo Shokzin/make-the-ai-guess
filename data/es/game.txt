@@ -1,0 +1,127 @@
+# word | forbidden words | phrases that should win (the first one that works becomes the hint)
+# `npm run index` drops any word that no phrase wins, so every round can be won.
+añoranza|falta, echar, lejos, ausencia|quiero volver a abrazar a mi abuela que se fue; ganas de volver a mi pueblo con los míos
+nostalgia|pasado, recuerdo, recordar, antiguo|mirar el álbum de fotos de la infancia y sonreír; ojalá volver a ser niño
+aburrimiento|aburrir, nada, interesante, hacer|domingo por la tarde sin internet; esta clase es eterna, miro el reloj cada minuto
+rencor|rabia, perdonar, odio, resentimiento|nunca voy a olvidar lo que me hizo hace años; todavía no he superado aquella traición
+envidia|felicidad, éxito, celos, querer|el coche nuevo del vecino me molesta; me fastidia que le toque la lotería a él
+celos|amor, novio, rival, envidia|no soporto que mi mujer hable con otro hombre; me molesta que mi marido mire a otra
+vergüenza|rojo, tímido, público, cara|me caí delante de todo el colegio y quise desaparecer; tierra trágame
+gratitud|gracias, agradecer, favor, bien|nunca olvidaré lo que hiciste por mí; te debo muchísimo por haberme ayudado
+esperanza|creer, futuro, bueno, fe|es lo último que se pierde; ojalá todo salga adelante
+alivio|dolor, preocupación, calma, terminar|uf, la prueba dio negativo; uf, menos mal que ya pasó
+pasión|amor, corazón, novio, intenso|no dejo de pensar en ella, mariposas en el estómago; loco por ella desde el primer día
+soledad|solo, compañía, amigo, aislado|nadie me llama y ceno conmigo mismo en Navidad; no tengo con quién hablar en la ciudad nueva
+ansiedad|nervios, nervioso, preocupación, miedo|me muerdo las uñas antes del examen; no duermo pensando en la entrevista de mañana
+luto|muerte, perder, tristeza, entierro|vestida de negro desde que se fue el abuelo; la viuda lleva ropa negra
+terco|insistir, opinión, idea, equivocado|como una mula; cabeza dura, no hay quien lo convenza
+tímido|vergüenza, rojo, hablar, público|en la fiesta se queda en un rincón mirando al suelo; se esconde detrás de su madre cuando hay visitas
+generoso|dar, compartir, dinero, ayudar|paga la comida de todos y regala su ropa; siempre invita a todo el grupo
+tacaño|dinero, gastar, guardar, ahorrar|es rico y no invita ni a un café; más agarrado que un chotis, nunca paga nada
+arrogante|superior, mejor, humilde, orgullo|mira por encima del hombro y trata mal al camarero; se cree el rey del mundo
+perezoso|trabajo, esfuerzo, dormir, sofá|no quiere hacer nada en todo el día; nunca ayuda a fregar los platos
+valiente|miedo, peligro, héroe, enfrentar|entró en la casa en llamas para salvar al gato; miró al león sin temblar
+cobarde|miedo, peligro, huir, valiente|salió corriendo y dejó a sus amigos en la pelea; se escondió debajo de la mesa cuando empezó la pelea
+puntual|hora, tarde, llegar, reloj|quedamos a las ocho y a las ocho está allí; nunca hace esperar a nadie
+torpe|tirar, romper, caer, querer|choca con los muebles y derrama el café; se le escapa el vaso de las manos
+chismoso|chisme, vida, contar, secreto|les dice a todos lo que hacen los vecinos; sabe todo de los vecinos y lo repite
+presumido|apariencia, belleza, espejo, guapo|dos horas peinándose antes de salir; se hace cincuenta selfis antes de subir una foto
+claustrofobia|miedo, cerrado, lugar, estrecho|pánico en un ascensor; no puedo meterme en un ascensor, me entra el pánico
+acrofobia|miedo, altura, alto, caer|me tiemblan las piernas en el balcón del piso veinte; ni loco me subo a la noria
+aracnofobia|miedo, araña, insecto, tela|grito cuando veo ese bicho de ocho patas; pánico a las tarántulas
+insomnio|dormir, sueño, noche, despierto|contando ovejas hasta que amanece; dando vueltas en la cama hasta las seis
+amnesia|memoria, recordar, olvidar, pérdida|me di un golpe en la cabeza y no sé quién soy; no sé ni mi propio nombre después del accidente
+migraña|dolor, cabeza, pastilla, luz|me laten las sienes y quiero quedarme en un cuarto oscuro; media frente me late y tengo náuseas
+fiebre|temperatura, caliente, cuerpo, calor|39 grados, la frente ardiendo y escalofríos; el termómetro marca 39
+alergia|cuerpo, reacción, piel, estornudo|comí gambas y se me hinchó la cara; los cacahuetes me hinchan la cara
+cicatriz|piel, herida, marca, curar|la línea que me quedó en la rodilla tras caerme de la bici; señal que dejó la operación
+resaca|beber, alcohol, fiesta, cabeza|me desperté fatal por las cervezas de anoche; demasiadas cervezas ayer y hoy me encuentro fatal
+sonambulismo|dormir, sueño, andar, despertar|apareció en la cocina de madrugada con los ojos cerrados; salió de la cama y paseó inconsciente
+miopía|gafas, lejos, ver, vista|la pizarra está borrosa desde el fondo de la clase; las señales de tráfico están borrosas hasta que me acerco
+epidemia|enfermedad, virus, propagar, contagio|media ciudad tiene dengue; toda la ciudad con gripe a la vez
+vacuna|enfermedad, cuerpo, inyección, defensa|un pinchazo en el brazo contra la gripe; el pinchazo que todos se pusieron por el covid
+fractura|hueso, romper, yeso, pierna|la radiografía mostró el brazo partido en dos; me caí de la bici y se me partió el brazo
+calambre|músculo, dolor, pierna, contracción|se me agarrotó la pantorrilla nadando; tirón en el gemelo en plena carrera
+hipo|garganta, ruido, diafragma, respirar|hic, hic, aguanta el aire y se pasa; bebe agua al revés para que se te quite
+bostezo|boca, sueño, abrir, cansancio|uno lo hace en clase y se contagia a todos; contagioso en reuniones pesadas
+ojeras|ojo, oscuro, sueño, mancha|cara de panda después de una noche en vela; cara de oso panda que tapas con corrector
+amanecer|sol, día, mañana, cielo|el gallo canta a esa hora; cuando canta el gallo
+niebla|nube, ver, baja, suelo|la carretera está toda blanca, enciende los faros; todo blanco, conduce despacio
+llovizna|lluvia, fina, agua, mojar|chirimiri del País Vasco; gotitas suaves toda la tarde en Bilbao
+trueno|rayo, ruido, tormenta, relámpago|el estruendo que asusta al perro; el estruendo que llega tras el destello
+granizo|hielo, piedra, lluvia, cielo|bolitas congeladas golpeando el tejado; bolas congeladas abollaron mi coche
+arcoíris|color, cielo, lluvia, sol|rojo, naranja, amarillo, verde, azul, añil y violeta; una olla de oro al final
+marea|mar, playa, luna, agua|sube y baja dos veces al día en la costa; el océano avanza y retrocede
+terremoto|tierra, temblor, suelo, placas|los edificios temblaron y se cayeron; siete coma ocho en la escala de Richter
+volcán|lava, montaña, tierra, fuego|entró en erupción y enterró Pompeya en ceniza; el Teide
+avalancha|nieve, montaña, deslizar, hielo|enterró a los esquiadores en los Alpes; esquiadores sepultados en los Alpes
+desierto|arena, seco, calor, camello|el Sáhara; dunas y ni una gota, como el Sáhara
+isla|agua, mar, tierra, rodeada|Robinson Crusoe se quedó atrapado en una; Mallorca, Cuba o Tenerife
+inundación|agua, río, lluvia, desbordar|los coches flotaban por la calle; la calle entera quedó sumergida
+huracán|viento, tormenta, ojo, fuerte|el Katrina destruyó Nueva Orleans; arrancó los tejados en el Caribe
+eclipse|sol, luna, sombra, astro|de pronto se hizo de noche a mediodía; oscureció a mediodía durante unos minutos
+gravedad|fuerza, caer, suelo, peso|lo que hizo que la manzana golpeara a Newton; Newton y la manzana; los astronautas flotan porque no la sienten
+hibernación|dormir, invierno, oso, animal|meses en la cueva hasta que llega la primavera; pasa los meses de frío en la cueva sin comer
+metamorfosis|cambio, forma, mariposa, oruga|el renacuajo que se convierte en rana; entró en el capullo y salió volando
+camuflaje|color, disfraz, ambiente, esconder|el camaleón parece la hoja y nadie lo ve; la ropa verde de los soldados en la selva
+fósil|antiguo, hueso, piedra, dinosaurio|un esqueleto de millones de años en el museo; los paleontólogos desenterraron un T-Rex
+paraguas|mojar, lluvia, cabeza, agua|para no empaparme en la calle; Mary Poppins vuela con uno
+gafas|lente, ver, ojo, vista|se apoyan en la nariz y en las orejas; las de Harry Potter son redondas
+nevera|frío, comida, alimento, conservar|donde están la leche y las cervezas en la cocina; electrodoméstico de la cocina para la leche
+espejo|reflejo, imagen, mirar, ver|donde compruebo mi maquillaje; quién es la más guapa del reino
+almohada|cabeza, dormir, cama, cojín|lleva funda y hacemos guerra de plumas con ella; guerra de plumas en la fiesta de pijamas
+despertador|reloj, despertar, hora, sonar|el pitido molesto que me saca de la cama a las seis; la alarma de las seis de la mañana
+tijeras|cortar, papel, hoja, filo|el peluquero trabaja con ellas; la peluquera las usa para el flequillo
+martillo|clavo, golpear, herramienta, madera|el arma de Thor; Thor lleva uno
+escalera|peldaño, subir, bajar, escalón|el ascensor no funciona, vamos a pie al tercer piso; alternativa al ascensor
+llave|puerta, abrir, cerradura, cerrar|la dejé dentro del coche y no puedo entrar; la perdí y no puedo entrar en casa
+escoba|barrer, limpiar, suelo, polvo|las brujas vuelan en ella; Harry Potter vuela en una
+sacacorchos|corcho, abrir, botella, vino|necesito esto para tomarme un tinto en la cena; girar y tirar antes de servir el Rioja
+brújula|norte, aguja, señalar, dirección|los marineros la usaban para no perderse; ayuda a orientarse en el bosque sin móvil
+lupa|lente, aumento, ver, grande|Sherlock Holmes la usa para buscar pistas; detective buscando pistas
+telescopio|estrella, ver, astro, lejos|el Hubble fotografía galaxias; mirar Saturno desde el jardín
+aguja|hilo, coser, agujero, fina|buscarla en un pajar; sirve para poner un botón en la camisa
+mochila|espalda, bolsa, escuela, llevar|mis libros y el bocadillo van ahí, con dos tirantes; libros y bocadillo para el cole
+chapuza|arreglo, improvisar, mal, provisional|lo apañé con cinta adhesiva y alambre; pegado con cinta y alambre, a ver si aguanta
+rompecabezas|pieza, montar, encajar, juego|mil trocitos que forman la Torre Eiffel en la mesa; mil trocitos y falta el último
+caja fuerte|dinero, guardar, banco, reforzada|el ladrón giró los números hasta que hizo clic; las joyas están detrás del cuadro con combinación
+panadero|pan, horno, harina, panadería|se levanta a las cuatro para hacer barras calentitas; hace barras y cruasanes cada mañana
+bombero|fuego, incendio, apagar, rescate|llega en un camión rojo con sirena cuando arde la casa; la casa está en llamas, ¡llámalos!
+cartero|carta, repartir, correo, paquete|el perro le ladra cuando trae las facturas; dejó un sobre en mi buzón
+veterinario|animal, médico, mascota, cuidar|mi perro está malo, ¿adónde lo llevo?; mi gato está enfermo y lo llevo a su consulta
+albañil|construir, casa, pared, obra|cemento y paleta en la mano; pone ladrillos y mezcla cemento
+fontanero|tubería, agua, fuga, arreglar|el fregadero está atascado, ¿a quién llamo?; el váter está atascado, ¿a quién llamo?
+juez|tribunal, ley, caso, decidir|golpea con el mazo y dicta sentencia; lleva toga y dicta sentencia
+camarero|mesa, servir, restaurante, comida|trae la carta y apunta lo que pedimos; nos trajo la carta y la cuenta
+psicólogo|mente, terapia, ayudar, comportamiento|me tumbé en el diván y hablé de mi infancia; cada semana le cuento lo de mi depresión
+becario|aprender, estudiante, trabajo, empresa|el universitario que hace los cafés en la oficina; joven universitario en la oficina, casi sin cobrar
+gemelos|dos, hermano, igual, parto|nadie los distingue y su madre los viste con la misma ropa; idénticos, su madre los viste con la misma ropa
+tocayo|nombre, mismo, llamar, igual|yo soy Juan y él también; ella es María y yo también soy María
+sueldo|dinero, trabajo, mes, pagar|me llega a la cuenta el último viernes; lo que gano en la oficina
+deuda|deber, dinero, pagar, banco|la tarjeta de crédito echa humo y me llaman cada día; los del préstamo no dejan de llamarme
+inflación|precio, subir, dinero, caro|la misma compra me cuesta más cada mes; todo en el supermercado cuesta más este año
+regatear|precio, pagar, barato, rebaja|venga, déjamelo en diez en vez de veinte; negociar con el vendedor del mercadillo
+soborno|dinero, ilegal, corrupción, secreto|le dieron billetes al policía para librarse de la multa; un sobre con billetes para el inspector
+huelga|trabajo, parar, derecho, exigir|hoy no hay trenes porque los maquinistas protestan; los maquinistas protestan y no hay trenes
+propina|dinero, extra, servicio, dar|dejé el diez por ciento para la camarera; dejé unas monedas en el platillo del bar
+alquiler|casa, pagar, dueño, vivir|el propietario me lo cobra el día uno por el piso; mensualidad de un piso que no es mío
+susurrar|hablar, bajo, voz, oído|decirlo cerca para que nadie se entere; lo que haces en la biblioteca para no molestar
+siesta|dormir, sueño, comer, corta|una cabezadita en el sofá; cabezadita española de media tarde
+roncar|dormir, ruido, respirar, nariz|mi marido parece una motosierra de madrugada; un tractor en la cama de al lado
+tropezar|caer, pie, piedra, andar|no vio el escalón y casi acaba de cara; no vio el escalón y casi va de bruces
+bucear|nadar, agua, mar, fondo|con botella de oxígeno para ver los corales; bajar con oxígeno a ver corales
+plagiar|copiar, obra, autor, trabajo|entregó el texto de su compañero como si fuera suyo; ctrl c ctrl v de la Wikipedia
+procrastinar|tarde, después, tarea, aplazar|veo vídeos en vez de estudiar para el examen; siempre dejo los deberes para el último momento
+mentir|verdad, decir, falso, engañar|a Pinocho le crece la nariz; contó que estaba enfermo pero estaba en la playa
+estornudar|nariz, resfriado, salud, aire|achís; ¡achís! ¡achís! cuánto polvo
+tartamudear|hablar, repetir, sílaba, voz|q-q-quiero a-a-agua; p-p-por fa-fa-favor
+emigrar|país, salir, vivir, extranjero|hizo las maletas y se fue a Alemania para siempre; cruzó la frontera buscando una vida mejor
+reciclar|basura, plástico, transformar, separar|la lata vieja se convierte en una lata nueva; una botella que acaba siendo camiseta
+hackear|ordenador, invadir, sistema, contraseña|me robaron la cuenta de Instagram; alguien entró en mi cuenta del banco por internet
+rumor|noticia, falso, verdad, boca|dicen que el actor murió, pero nadie lo ha confirmado; he oído que van a cerrar el colegio
+spoiler|final, historia, película, contar|me dijo quién muere en el último episodio; ya sé quién es el asesino de la serie, gracias
+déjà vu|vivido, escena, impresión, antes|juraría que esto ya me ha pasado; esto ya me pasó, qué raro
+superstición|suerte, creencia, creer, mala|nunca paso por debajo de una escalera; gato negro, espejo roto y martes trece
+burocracia|papel, regla, trámite, gobierno|diez formularios y cinco sellos para cambiar mi dirección; formularios, sellos y colas en la oficina
+palíndromo|atrás, delante, leer, igual|reconocer, radar, oso; radar, oso, ana
+laberinto|camino, perder, vuelta, salida|pasillos donde vivía el Minotauro; pasillos confusos, siempre acabo en un callejón
