@@ -17,6 +17,8 @@ I made the AI guess 4 out of 5 🟩🟨⬛🟩🟩
 226 points. Can you beat it?
 ```
 
+The button in the corner changes the colours: there are four palettes, and a test checks that the text is readable in all of them (WCAG contrast of at least 4.5).
+
 There is also a **Find a word** mode, a reverse dictionary: write a meaning and get the word you forgot.
 
 ## Does the search work?

@@ -1,5 +1,9 @@
 /* A bright game card on a dark table. Yellow is yours, blue-to-orange is how warm the AI is. */
 :root {
+  --word: "Literata Variable", Georgia, serif;
+  --ui: "Archivo Variable", system-ui, sans-serif;
+}
+:root, [data-theme="night"] {
   --table: #14182b;
   --panel: #1e2440;
   --line: #343c62;
@@ -8,15 +12,56 @@
   --card: #ffd92e;
   --on-card: #14182b;
   --cold: #6b9bff;
+  --warm: #a9a0d8;
   --hot: #ff7847;
   --good: #5fe0a0;
-  --word: "Literata Variable", Georgia, serif;
-  --ui: "Archivo Variable", system-ui, sans-serif;
+  color-scheme: dark;
+}
+[data-theme="paper"] {
+  --table: #e9ecef;
+  --panel: #ffffff;
+  --line: #c9cfd6;
+  --ink: #1a1c21;
+  --soft: #535963;
+  --card: #cf2230;
+  --on-card: #ffffff;
+  --cold: #2f63d6;
+  --warm: #a06a9c;
+  --hot: #b83a00;
+  --good: #08703f;
+  color-scheme: light;
+}
+[data-theme="forest"] {
+  --table: #0f2a22;
+  --panel: #183a30;
+  --line: #316050;
+  --ink: #f0f6ee;
+  --soft: #abc6ba;
+  --card: #f7edcf;
+  --on-card: #14342a;
+  --cold: #7db4ff;
+  --warm: #b9b48f;
+  --hot: #ff9a5f;
+  --good: #8fe67f;
+  color-scheme: dark;
+}
+[data-theme="neon"] {
+  --table: #09090b;
+  --panel: #18181d;
+  --line: #373742;
+  --ink: #f8f8fb;
+  --soft: #acacba;
+  --card: #ff4fa0;
+  --on-card: #16040d;
+  --cold: #4dc9ff;
+  --warm: #a86bff;
+  --hot: #ffb020;
+  --good: #55f0a5;
   color-scheme: dark;
 }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
-html { background: var(--table); }
+html { background: var(--table); transition: background 0.25s; }
 body {
   color: var(--ink);
   font: 400 1rem/1.5 var(--ui);
@@ -35,6 +80,12 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem;
 .switch button { min-height: 2.5rem; padding: 0 0.95rem; border-radius: 0.55rem; color: var(--soft); font-weight: 600; transition: background 0.2s, color 0.2s; }
 .switch button:hover { color: var(--ink); }
 .switch button[aria-pressed="true"] { background: var(--ink); color: var(--table); }
+
+#theme { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 0.7rem; background: var(--panel); }
+#theme:hover { background: var(--line); }
+/* A small card on its table: shows the colours in use. */
+#theme span { width: 1.05rem; height: 1.4rem; border-radius: 0.25rem; background: var(--card); transform: rotate(-8deg); transition: transform 0.25s cubic-bezier(0.2, 1.4, 0.4, 1); }
+#theme:hover span { transform: rotate(8deg); }
 
 /* ---- lead ---- */
 .lead { padding: clamp(1.4rem, 4vw, 3rem) 0 clamp(1.2rem, 3vw, 2.2rem); }
@@ -119,7 +170,7 @@ progress::-moz-progress-bar { background: var(--card); }
 .weak { margin-top: 0.7rem; }
 
 .heat { margin-top: auto; padding-top: 1rem; }
-.track { position: relative; height: 0.8rem; border-radius: 1rem; background: linear-gradient(90deg, var(--cold), #a9a0d8 45%, var(--hot)); }
+.track { position: relative; height: 0.8rem; border-radius: 1rem; background: linear-gradient(90deg, var(--cold), var(--warm) 45%, var(--hot)); }
 #needle { position: absolute; top: 50%; left: calc(var(--heat, 0) * (100% - 1.7rem)); width: 1.7rem; height: 1.7rem; margin-top: -0.85rem; border-radius: 50%; background: var(--ink); border: 5px solid var(--panel); transition: left 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .ends { display: flex; justify-content: space-between; margin-top: 0.5rem; color: var(--soft); }
 #rank { font-weight: 600; margin-top: 0.3rem; }
@@ -166,9 +217,10 @@ footer { margin-top: 3rem; color: var(--soft); }
 
 @media (max-width: 52rem) {
   .about, .final { grid-template-columns: minmax(0, 1fr); }
-  header { display: grid; grid-template-columns: 1fr auto; gap: 0.6rem; }
+  header { display: grid; grid-template-columns: 1fr auto auto; gap: 0.6rem; }
   .name { grid-column: 1; }
   #langs { grid-area: 1 / 2; }
+  #theme { grid-area: 1 / 3; }
   #modes { grid-column: 1 / -1; }
   #modes button { flex: 1; }
   .lead { padding: 1.2rem 0 1rem; }
@@ -182,7 +234,7 @@ footer { margin-top: 3rem; color: var(--soft); }
   .stage .card { order: 1; }
   .card { border-radius: 1.1rem; padding: 0.9rem 1.1rem; }
   .card h2 { font-size: min(2.6rem, calc(136cqw / var(--letters, 8))); }
-  .card .tag { right: 1rem; }
+  .card .tag { position: static; width: fit-content; margin-bottom: 0.4rem; padding: 0.1rem 0.6rem; border-radius: 0.4rem; }
   .rules { margin-top: 0.5rem; padding-top: 0.45rem; border-top-width: 2px; }
   .rules ul { font-size: 1.05rem; }
   .theirs { order: 2; min-height: 0; border-radius: 1.1rem; padding: 0.9rem 1.1rem; }

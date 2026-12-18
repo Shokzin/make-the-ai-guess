@@ -6,6 +6,10 @@
     <title>Adivinha, IA</title>
     <meta name="description" content="Descreva a palavra sem dizer qual é. A IA tenta adivinhar enquanto você escreve." />
     <meta name="theme-color" content="#14182b" />
+    <script>
+      // Before the first paint, so the page does not flash in the wrong colours.
+      try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "night"; } catch {}
+    </script>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='4' y='2' width='24' height='28' rx='4' fill='%23ffd92e'/><rect x='9' y='9' width='14' height='5' fill='%2314182b'/><rect x='9' y='18' width='14' height='2' fill='%2314182b'/><rect x='9' y='22' width='9' height='2' fill='%2314182b'/></svg>" />
   </head>
   <body data-mode="play">
@@ -19,6 +23,7 @@
         <button type="button" data-lang="pt" lang="pt-BR" aria-label="Português">PT</button>
         <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
       </div>
+      <button type="button" id="theme"><span></span></button>
     </header>
 
     <main>

@@ -14,6 +14,7 @@ import ptIndex from "./generated/pt-index.json";
 import { TEXTS } from "./i18n.ts";
 import { type EvalSummary, GUESSES, type IndexMeta, WEAK } from "./model.ts";
 import { type Hit, KeywordIndex, semanticSearch } from "./search.ts";
+import { isTheme, nextTheme, type Theme } from "./themes.ts";
 
 // -------------------------------------------------------------------- data
 
@@ -88,6 +89,20 @@ const input = $<HTMLTextAreaElement>("q");
 const t = () => TEXTS[lang];
 const positionOf = (word: string) => dictionary().entries.findIndex((e) => e.word === word);
 const countWords = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
+
+// ------------------------------------------------------------------ colours
+
+const storedTheme = localStorage.getItem("theme");
+let theme: Theme = isTheme(storedTheme) ? storedTheme : "night";
+
+function drawTheme() {
+  document.documentElement.dataset.theme = theme;
+  const background = getComputedStyle(document.documentElement).getPropertyValue("--table").trim();
+  document.querySelector<HTMLMetaElement>("meta[name=theme-color]")!.content = background;
+  const label = t().themeButton(t().themes[theme], t().themes[nextTheme(theme)]);
+  $("theme").setAttribute("aria-label", label);
+  $("theme").title = label;
+}
 
 // ----------------------------------------------------------------- drawing
 
@@ -210,6 +225,7 @@ function drawTexts() {
   $("langs").setAttribute("aria-label", t().languages);
   for (const b of document.querySelectorAll<HTMLButtonElement>("#langs button")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
   for (const b of document.querySelectorAll<HTMLButtonElement>("#modes button")) b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
+  drawTheme();
   const play = mode === "play";
   document.body.dataset.mode = mode;
   $("headline").textContent = play ? t().playHeadline : t().findHeadline;
@@ -527,6 +543,11 @@ $("modes").addEventListener("click", (e) => {
   if (!next || next === mode) return;
   mode = next;
   openMode();
+});
+$("theme").addEventListener("click", () => {
+  theme = nextTheme(theme);
+  localStorage.setItem("theme", theme);
+  drawTheme();
 });
 $("langs").addEventListener("click", (e) => {
   const next = (e.target as HTMLElement).closest<HTMLElement>("[data-lang]")?.dataset.lang as Lang | undefined;

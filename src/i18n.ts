@@ -1,4 +1,5 @@
 import type { Lang } from "./data.ts";
+import type { Theme } from "./themes.ts";
 
 const pt = {
   title: "Adivinha, IA",
@@ -7,6 +8,8 @@ const pt = {
   find: "Procurar palavra",
   modes: "Modo",
   languages: "Idioma",
+  themes: { night: "Noite", paper: "Papel", forest: "Mata", neon: "Neon" } as Record<Theme, string>,
+  themeButton: (now: string, next: string) => `Cores: ${now}. Trocar para ${next}`,
   playHeadline: "Faça a IA adivinhar",
   playIntro: "Descreva a palavra da carta sem usar as proibidas. A IA dá 3 palpites enquanto você escreve. São 5 cartas por partida.",
   findHeadline: "Esqueceu a palavra?",
@@ -76,6 +79,8 @@ const en: typeof pt = {
   find: "Find a word",
   modes: "Mode",
   languages: "Language",
+  themes: { night: "Night", paper: "Paper", forest: "Forest", neon: "Neon" },
+  themeButton: (now, next) => `Colours: ${now}. Change to ${next}`,
   playHeadline: "Make the AI guess",
   playIntro: "Describe the word on the card without using the forbidden ones. The AI makes 3 guesses while you type. Each game has 5 cards.",
   findHeadline: "Forgot the word?",
