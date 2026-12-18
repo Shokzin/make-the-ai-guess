@@ -54,3 +54,77 @@ palíndromo|trás, frente, ler, igual|ovo, arara, radar; tanto faz começar pelo
 labirinto|caminho, perder, volta, saída|corredores confusos onde morava o Minotauro; ando, ando e sempre chego em um beco
 camuflagem|cor, disfarce, ambiente, esconder|o camaleão fica igual à folha e ninguém nota; roupa verde do exército na mata
 metamorfose|mudança, forma, borboleta, lagarta|o girino que vira sapo; entrou no casulo e saiu voando
+nostalgia|saudade, passado, lembrar, antigo|olhar o álbum de fotos da infância e sorrir; queria voltar a ser criança
+tédio|chato, nada, desânimo, fazer|domingo à tarde sem internet; não aguento mais esta aula, que monótono
+rancor|mágoa, raiva, perdoar, ódio|nunca vou desculpar o que ela me fez anos atrás; ainda não engoli aquilo que ele aprontou
+inveja|felicidade, sucesso, ciúme, querer|o carro novo do vizinho me incomoda; olho gordo na conquista alheia
+vergonha|vermelho, tímido, público, rosto|tropecei na frente da escola inteira e quis sumir; que mico, todo mundo viu
+gratidão|obrigado, agradecer, favor, reconhecer|nunca vou esquecer o bem que você me fez; devo tudo a você por ter me ajudado
+esperança|acreditar, futuro, bom, fé|a última que morre; tomara que dê tudo certo
+alívio|dor, preocupação, calma, passar|ufa, o exame deu negativo; ufa, ainda bem que acabou
+paixão|amor, coração, namorado, intenso|não paro de pensar nela, borboletas no estômago; só penso nela o dia inteiro
+solidão|sozinho, companhia, amigo, só|ninguém me liga, passo o Natal comigo mesmo; moro isolado e ninguém me visita
+ansiedade|nervoso, preocupação, medo, futuro|roendo as unhas antes da prova; não durmo pensando na entrevista de amanhã
+luto|morte, perder, tristeza, enterro|roupa preta depois que o avô se foi; a dor de quem ficou viúvo há pouco
+teimoso|insistir, opinião, ideia, errado|cabeça-dura, não adianta argumentar; empacou feito uma mula
+tímido|vergonha, vermelho, falar, público|fica no canto da festa olhando para o chão; tem dificuldade de puxar papo com desconhecidos
+generoso|dar, dividir, dinheiro, ajudar|paga o almoço de todo mundo e ainda doa roupas; coração grande, reparte tudo
+arrogante|superior, melhor, humilde, orgulho|nariz empinado, trata o garçom mal; se acha o rei do mundo
+corajoso|medo, perigo, enfrentar, herói|entrou na casa em chamas para salvar o gato; encarou o leão sem tremer
+covarde|medo, fugir, coragem, perigo|saiu correndo e deixou os amigos na briga; na hora da briga se escondeu
+puxa-saco|chefe, elogio, bajular, vantagem|leva café e diz que o patrão é lindo; vive adulando o gerente para subir na empresa
+vaidoso|aparência, beleza, espelho, bonito|duas horas arrumando o cabelo antes de sair; não sai sem maquiagem e foto perfeita
+acrofobia|medo, altura, alto, cair|minhas pernas tremem na varanda do vigésimo andar; não subo em roda-gigante de jeito nenhum
+aracnofobia|medo, aranha, inseto, teia|grito quando vejo aquele bicho de oito patas; pavor de tarântula
+enxaqueca|dor, cabeça, remédio, luz|minhas têmporas latejam e quero ficar no quarto escuro; latejando de um lado só, com enjoo
+febre|temperatura, quente, corpo, calor|39 graus, testa pelando e calafrios; o termômetro marcou 39
+sonambulismo|dormir, sono, andar, acordar|levantou de madrugada e foi até a cozinha de olhos fechados; caminhou pela casa inconsciente de madrugada
+miopia|óculos, longe, enxergar, ver|o quadro fica borrado do fundo da sala; placa distante fica embaçada
+epidemia|doença, vírus, espalhar, contágio|metade da cidade está com dengue; todo mundo da cidade pegou gripe ao mesmo tempo
+fratura|osso, quebrar, gesso, perna|caiu da bicicleta e o braço partiu em dois; o raio X mostrou o braço partido
+cãibra|músculo, dor, perna, contração|a panturrilha travou no meio da natação; a panturrilha endureceu de repente
+olheira|olho, escuro, sono, mancha|cara de panda depois de virar a noite; o corretivo cobre isso embaixo da vista
+garoa|chuva, fina, água, molhar|pinguinhos leves a tarde toda em São Paulo; gotinhas leves e constantes, nem precisa correr
+trovão|raio, barulho, tempestade, relâmpago|o estrondo que assusta o cachorro no temporal; o estrondo que vem depois do clarão
+maré|mar, praia, lua, água|sobe e desce duas vezes por dia no litoral; o oceano recua e avança no litoral
+avalanche|neve, montanha, deslizar, gelo|soterrou os esquiadores nos Alpes; esquiadores soterrados
+deserto|areia, seco, quente, camelo|o Saara; Saara, dunas e nenhuma gota
+ilha|água, mar, terra, cercada|Fernando de Noronha; Robinson Crusoé ficou preso em uma
+furacão|vento, tempestade, olho, forte|o Katrina destruiu Nova Orleans; arrancou os telhados e girava sem parar
+eclipse|sol, lua, sombra, astro|de repente ficou noite ao meio-dia; a claridade some por uns minutos porque um corpo celeste tapou o outro
+gravidade|força, cair, chão, peso|o que fez a maçã despencar em cima do Newton; a maçã do Newton; os astronautas flutuam porque não sentem isso
+hibernação|dormir, inverno, urso, animal|meses na toca até a primavera chegar; passa os meses gelados na caverna sem comer
+fóssil|antigo, osso, pedra, dinossauro|um esqueleto de milhões de anos no museu; o paleontólogo desenterrou um T-Rex
+óculos|lente, ver, olho, enxergar|tem duas hastes que ficam nas orelhas; armação que apoia no nariz
+travesseiro|cabeça, dormir, cama, almofada|fronha vai nele; guerra de penas na festa do pijama
+tesoura|cortar, papel, lâmina, ponta|o cabeleireiro trabalha com ela; apara a franja no salão; instrumento da costureira para o tecido
+martelo|prego, bater, ferramenta, madeira|a arma do Thor; o Thor carrega um; pendurar o quadro na parede
+escada|degrau, subir, descer, andar|o elevador quebrou, vamos a pé até o terceiro piso; de piso em piso quando falta elevador
+chave|porta, abrir, fechadura, trancar|esqueci dentro do carro e fiquei para fora; perdi e não consigo entrar em casa
+vassoura|varrer, limpar, chão, sujeira|a bruxa voa nela; as bruxas voam montadas nela
+lupa|lente, aumento, ver, grande|o Sherlock Holmes usa para achar pistas; detetive procurando pistas
+telescópio|estrela, ver, astro, longe|o Hubble fotografa galáxias; observar Saturno do quintal
+ampulheta|areia, tempo, relógio, vidro|vira de cabeça para baixo quando acaba; grãos caem de cima para baixo e marcam três minutos
+agulha|linha, costurar, furo, fina|procurar no palheiro; usada para pregar botão; pregar o botão da camisa
+mochila|costas, bolsa, escola, carregar|levo cadernos e o lanche para a aula nela; cadernos e lanche dentro, duas alças
+quebra-cabeça|peça, montar, encaixar, jogo|mil pedacinhos formam a Torre Eiffel na mesa; mil pedacinhos e falta justo o último
+cofre|dinheiro, guardar, banco, segredo|o ladrão girou os números até abrir; as joias ficam trancadas atrás do quadro
+padeiro|pão, forno, farinha, padaria|acorda às quatro para fazer a baguete quentinha; faz baguete e croissant
+carteiro|carta, entregar, correio, encomenda|o cachorro late para ele quando chega a conta; deixou um envelope na minha casa
+pedreiro|construir, casa, parede, obra|tijolo, cimento e colher na mão; assenta tijolo e faz massa de cimento
+juiz|tribunal, lei, processo, decidir|bate o martelinho e dá a sentença; deu a sentença e mandou prender
+psicólogo|mente, terapia, ajudar, conversa|deitei no divã e falei da minha infância; consulta toda semana para tratar minha depressão
+caçula|filho, novo, irmão, família|o mais mimado, todos os outros nasceram antes dele; os mais velhos dizem que ele é o mimado da mamãe
+salário|dinheiro, trabalho, mês, pagar|cai na conta todo dia cinco; quinto dia útil, finalmente caiu na conta
+dívida|dever, dinheiro, pagar, banco|o cartão estourou e me ligam cobrando; meu nome está sujo no Serasa
+aluguel|casa, pagar, dono, morar|o proprietário cobra todo mês pelo apartamento; mensalidade do apartamento que não é meu
+roncar|dormir, barulho, sono, nariz|parece um trator na cama ao lado; meu marido parece uma motosserra de madrugada
+tropeçar|cair, pé, pedra, andar|não viu o degrau e quase foi de cara; topada na calçada
+mergulhar|água, mar, fundo, nadar|com cilindro de oxigênio para ver os corais; pulou de ponta na piscina
+mentir|verdade, falar, falso, enganar|o nariz do Pinóquio cresce; disse que estava doente mas foi à praia
+espirrar|nariz, gripe, saúde, ar|atchim; atchim! atchim! o pó me dá isso
+gaguejar|falar, repetir, sílaba, voz|e-e-eu que-quero á-água; travando nas letras: p-p-pa-pai
+paquerar|namorar, olhar, flerte, amor|piscou para a moça e pediu o telefone; mandou uma cantada na balada
+reciclar|lixo, plástico, transformar, separar|a latinha vira outra latinha; garrafa pet que vira camiseta
+hackear|computador, invadir, sistema, senha|roubaram meu Instagram; entraram na minha conta do banco pela internet
+boato|notícia, falso, verdade, espalhar|dizem por aí que o ator morreu, mas ninguém confirmou; ouvi dizer que vão fechar a escola

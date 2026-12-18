@@ -5,8 +5,8 @@ import enWords from "../data/en/words.txt?raw";
 import ptWords from "../data/pt/words.txt?raw";
 import { type Entry, type Lang, parseWords } from "./data.ts";
 import { Embedder } from "./embedder.ts";
-import { DEMO, demoSteps, findExamples } from "./examples.ts";
-import { brokenRules, type CardResult, cardPoints, CARDS_PER_GAME, heat, MAX_POINTS, outcome, squares, total } from "./game.ts";
+import { type Demo, DEMOS, demoSteps, findExamples } from "./examples.ts";
+import { brokenRules, type CardResult, cardPoints, CARDS_PER_GAME, dealTable, gameRanking, heat, MAX_POINTS, outcome, shuffle, squares, total } from "./game.ts";
 import enEval from "./generated/en-eval.json";
 import enIndex from "./generated/en-index.json";
 import ptEval from "./generated/pt-eval.json";
@@ -23,7 +23,7 @@ interface Dictionary {
   meta: IndexMeta;
   results: EvalSummary;
   /** Positions of the words that take part in the game. */
-  pool: Set<number>;
+  pool: Map<number, number>;
   vectors: Promise<Float32Array>;
 }
 
@@ -46,7 +46,7 @@ function loadDictionary(lang: Lang): Dictionary {
     keyword: new KeywordIndex(entries),
     meta,
     results: lang === "pt" ? ptEval : enEval,
-    pool: new Set(meta.pool.map((w) => entries.findIndex((e) => e.word === w))),
+    pool: new Map(meta.pool.map((p) => [entries.findIndex((e) => e.word === p.word), p.bias])),
     vectors,
   };
 }
@@ -71,7 +71,11 @@ const saved = localStorage.getItem("lang");
 let lang: Lang = saved === "pt" || saved === "en" ? saved : navigator.language.toLowerCase().startsWith("pt") ? "pt" : "en";
 let mode: Mode = "play";
 let round: Round;
-let deck: Round[] = [];
+/** Cards still to come in this game. */
+let hand: Round[] = [];
+/** The words the AI may say in this game, with their bias. */
+let table = new Map<number, number>();
+let demo: Demo;
 /** Cards already played in this game. Undefined: no game going on. */
 let game: CardResult[] | undefined;
 let finished = false;
@@ -82,6 +86,7 @@ let turn = 0;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const input = $<HTMLTextAreaElement>("q");
 const t = () => TEXTS[lang];
+const positionOf = (word: string) => dictionary().entries.findIndex((e) => e.word === word);
 const countWords = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
 
 // ----------------------------------------------------------------- drawing
@@ -129,7 +134,7 @@ function drawGuesses(hits: Hit[], answer = -1) {
 }
 
 function drawHeat(rank: number | undefined) {
-  const { size } = dictionary().pool;
+  const { size } = table;
   const value = rank === undefined ? 0 : heat(rank, size);
   $("heat").style.setProperty("--heat", String(value));
   $("heat").classList.toggle("idle", rank === undefined);
@@ -232,14 +237,14 @@ function clearAnswer() {
 
 // --------------------------------------------------------------- searching
 
-async function rankAll(text: string): Promise<Hit[] | undefined> {
+async function vectorFor(text: string): Promise<{ vector: Float32Array; all: Float32Array } | undefined> {
   const asked = turn;
   const dict = dictionary();
   const all = await dict.vectors; // also preloads the examples
   const vector = await ai.embed(text);
   // Discarded if the screen changed or the visitor kept typing meanwhile.
   if (asked !== turn || input.value.trim() !== text) return undefined;
-  return semanticSearch(vector, all, dict.entries.length);
+  return { vector, all };
 }
 
 async function guess(text: string) {
@@ -251,15 +256,15 @@ async function guess(text: string) {
     drawHeat(undefined);
     return;
   }
-  const ranking = await rankAll(text);
-  if (!ranking) return;
+  const found = await vectorFor(text);
+  if (!found) return;
   const dict = dictionary();
-  const inGame = ranking.filter((h) => dict.pool.has(h.index));
-  const answer = dict.entries.findIndex((e) => e.word === round.word);
+  const inGame = gameRanking(found.vector, found.all, table);
+  const answer = positionOf(round.word);
   const rank = inGame.findIndex((h) => h.index === answer) + 1;
   drawGuesses(inGame.slice(0, GUESSES), answer);
   drawHeat(rank);
-  if (rank <= GUESSES && (!round.demo || text === DEMO[lang].phrase)) win(text);
+  if (rank <= GUESSES && (!round.demo || text === demo.phrase)) win(text);
 }
 
 function win(text: string) {
@@ -284,28 +289,45 @@ function win(text: string) {
 
 async function find(text: string) {
   if (!text) return clearAnswer();
-  const ranking = await rankAll(text);
-  if (!ranking) return;
-  show("weak", ranking[0]!.score < WEAK);
-  drawGuesses(ranking.slice(0, 5));
+  const found = await vectorFor(text);
+  if (!found) return;
+  const closest = semanticSearch(found.vector, found.all, 5);
+  show("weak", closest[0]!.score < WEAK);
+  drawGuesses(closest);
 }
 
 const search = () => void (mode === "play" ? guess(input.value.trim()) : find(input.value.trim()));
 
 // ------------------------------------------------------------------ rounds
 
-function shuffledDeck(): Round[] {
-  const cards = dictionary().meta.game.filter((g) => g.word !== DEMO[lang].word).map((g) => ({ ...g, demo: false, won: false, hinted: false }));
-  for (let i = cards.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [cards[i], cards[j]] = [cards[j]!, cards[i]!];
+const seenKey = () => `seen-${lang}`;
+function seenWords(): string[] {
+  try {
+    const list: unknown = JSON.parse(localStorage.getItem(seenKey()) ?? "[]");
+    return Array.isArray(list) ? list.filter((w) => typeof w === "string") : [];
+  } catch {
+    return [];
   }
-  return cards;
+}
+const markSeen = (word: string) => localStorage.setItem(seenKey(), JSON.stringify([...new Set([...seenWords(), word])]));
+
+/** Five cards the player has not seen yet, even after closing the page. Starts over when they run out. */
+function drawHand(): Round[] {
+  const cards = dictionary().meta.game;
+  const seen = new Set(seenWords());
+  let fresh = cards.filter((g) => !seen.has(g.word));
+  if (fresh.length < CARDS_PER_GAME) {
+    localStorage.removeItem(seenKey());
+    fresh = cards;
+  }
+  return shuffle(fresh)
+    .slice(0, CARDS_PER_GAME)
+    .map((g) => ({ ...g, demo: false, won: false, hinted: false }));
 }
 
 function newGame() {
-  // Refilled only between games, so the same card never shows up twice in one.
-  if (deck.length < CARDS_PER_GAME) deck = shuffledDeck();
+  hand = drawHand();
+  table = dealTable(hand.map((r) => positionOf(r.word)), dictionary().pool);
   game = [];
   showFinal(false);
   nextRound();
@@ -313,7 +335,8 @@ function newGame() {
 
 function nextRound() {
   if (game && game.length >= CARDS_PER_GAME) return endGame();
-  round = deck.pop()!;
+  round = hand.pop()!;
+  markSeen(round.word);
   dealRound();
 }
 
@@ -401,8 +424,13 @@ async function copyResult() {
 /** Types the example by itself, guessing again after every word. No model needed. */
 async function playDemo() {
   const mine = ++turn;
-  const { word, phrase } = DEMO[lang];
+  const turnKey = `demo-${lang}`;
+  const visit = Number(localStorage.getItem(turnKey)) || 0;
+  localStorage.setItem(turnKey, String(visit + 1));
+  demo = DEMOS[lang][visit % DEMOS[lang].length]!;
+  const { word, phrase } = demo;
   const card = dictionary().meta.game.find((g) => g.word === word)!;
+  table = dealTable([positionOf(word)], dictionary().pool);
   round = { ...card, demo: true, won: false, hinted: false };
   input.value = "";
   clearAnswer();
@@ -411,7 +439,7 @@ async function playDemo() {
   await dictionary().vectors;
   const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
   await pause(900);
-  const steps = demoSteps(lang);
+  const steps = demoSteps(demo);
   for (const step of steps) {
     while (input.value.length < step.length) {
       if (mine !== turn) return;
@@ -505,7 +533,6 @@ $("langs").addEventListener("click", (e) => {
   if (!next || next === lang) return;
   lang = next;
   localStorage.setItem("lang", lang);
-  deck = [];
   game = undefined;
   finished = false;
   openMode();

@@ -11,66 +11,552 @@
     "picada no braço que protege contra",
     "picada no braço que protege contra a",
     "picada no braço que protege contra a gripe",
+    "os",
+    "os ônibus",
+    "os ônibus não",
+    "os ônibus não saem",
+    "os ônibus não saem porque",
+    "os ônibus não saem porque os",
+    "os ônibus não saem porque os motoristas",
+    "os ônibus não saem porque os motoristas protestam",
+    "preciso",
+    "preciso disso",
+    "preciso disso para",
+    "preciso disso para tomar",
+    "preciso disso para tomar um",
+    "preciso disso para tomar um tinto",
+    "preciso disso para tomar um tinto no",
+    "preciso disso para tomar um tinto no jantar",
+    "pulou",
+    "pulou de",
+    "pulou de ponta",
+    "pulou de ponta na",
+    "pulou de ponta na piscina",
+    "sinal",
+    "sinal que",
+    "sinal que sobrou",
+    "sinal que sobrou do",
+    "sinal que sobrou do corte",
+    "sinal que sobrou do corte da",
+    "sinal que sobrou do corte da cirurgia",
     "medo de ficar preso em lugar apertado",
     "bolinhas de gelo no telhado",
     "contaram o fim do filme",
     "triste"
   ],
   "pool": [
-    "gambiarra",
-    "ressaca",
-    "saudade",
-    "ciúme",
-    "cafuné",
-    "preguiçoso",
-    "avarento",
-    "fofoqueiro",
-    "tagarela",
-    "pontual",
-    "desastrado",
-    "claustrofobia",
-    "insônia",
-    "amnésia",
-    "alergia",
-    "vacina",
-    "cicatriz",
-    "soluço",
-    "terremoto",
-    "arco-íris",
-    "granizo",
-    "vulcão",
-    "enchente",
-    "neblina",
-    "guarda-chuva",
-    "despertador",
-    "espelho",
-    "geladeira",
-    "bússola",
-    "saca-rolhas",
-    "encanador",
-    "veterinário",
-    "bombeiro",
-    "garçom",
-    "estagiário",
-    "xará",
-    "inflação",
-    "pechinchar",
-    "suborno",
-    "greve",
-    "gorjeta",
-    "sussurrar",
-    "cochilar",
-    "bocejo",
-    "plagiar",
-    "procrastinar",
-    "spoiler",
-    "déjà-vu",
-    "superstição",
-    "burocracia",
-    "palíndromo",
-    "labirinto",
-    "camuflagem",
-    "metamorfose"
+    {
+      "word": "gambiarra",
+      "bias": 0.3026
+    },
+    {
+      "word": "ressaca",
+      "bias": 0.1616
+    },
+    {
+      "word": "saudade",
+      "bias": 0.2619
+    },
+    {
+      "word": "ciúme",
+      "bias": 0.1735
+    },
+    {
+      "word": "cafuné",
+      "bias": 0.2678
+    },
+    {
+      "word": "preguiçoso",
+      "bias": 0.1917
+    },
+    {
+      "word": "avarento",
+      "bias": 0.219
+    },
+    {
+      "word": "fofoqueiro",
+      "bias": 0.2598
+    },
+    {
+      "word": "tagarela",
+      "bias": 0.2319
+    },
+    {
+      "word": "pontual",
+      "bias": 0.2523
+    },
+    {
+      "word": "desastrado",
+      "bias": 0.275
+    },
+    {
+      "word": "claustrofobia",
+      "bias": 0.1953
+    },
+    {
+      "word": "insônia",
+      "bias": 0.1491
+    },
+    {
+      "word": "amnésia",
+      "bias": 0.1813
+    },
+    {
+      "word": "alergia",
+      "bias": 0.1091
+    },
+    {
+      "word": "vacina",
+      "bias": 0.0471
+    },
+    {
+      "word": "cicatriz",
+      "bias": 0.0971
+    },
+    {
+      "word": "soluço",
+      "bias": 0.2008
+    },
+    {
+      "word": "terremoto",
+      "bias": 0.1059
+    },
+    {
+      "word": "arco-íris",
+      "bias": 0.1596
+    },
+    {
+      "word": "granizo",
+      "bias": 0.2281
+    },
+    {
+      "word": "vulcão",
+      "bias": 0.126
+    },
+    {
+      "word": "enchente",
+      "bias": 0.1596
+    },
+    {
+      "word": "neblina",
+      "bias": 0.1499
+    },
+    {
+      "word": "guarda-chuva",
+      "bias": 0.2145
+    },
+    {
+      "word": "despertador",
+      "bias": 0.1705
+    },
+    {
+      "word": "espelho",
+      "bias": 0.1493
+    },
+    {
+      "word": "geladeira",
+      "bias": 0.0776
+    },
+    {
+      "word": "bússola",
+      "bias": 0.234
+    },
+    {
+      "word": "saca-rolhas",
+      "bias": 0.1355
+    },
+    {
+      "word": "encanador",
+      "bias": 0.193
+    },
+    {
+      "word": "veterinário",
+      "bias": 0.1398
+    },
+    {
+      "word": "bombeiro",
+      "bias": 0.2082
+    },
+    {
+      "word": "garçom",
+      "bias": 0.1864
+    },
+    {
+      "word": "estagiário",
+      "bias": 0.1498
+    },
+    {
+      "word": "xará",
+      "bias": 0.2178
+    },
+    {
+      "word": "inflação",
+      "bias": 0.073
+    },
+    {
+      "word": "pechinchar",
+      "bias": 0.1268
+    },
+    {
+      "word": "suborno",
+      "bias": 0.1417
+    },
+    {
+      "word": "greve",
+      "bias": 0.1289
+    },
+    {
+      "word": "gorjeta",
+      "bias": 0.2098
+    },
+    {
+      "word": "sussurrar",
+      "bias": 0.3113
+    },
+    {
+      "word": "cochilar",
+      "bias": 0.2228
+    },
+    {
+      "word": "bocejo",
+      "bias": 0.2241
+    },
+    {
+      "word": "plagiar",
+      "bias": 0.0952
+    },
+    {
+      "word": "procrastinar",
+      "bias": 0.1329
+    },
+    {
+      "word": "spoiler",
+      "bias": 0.2375
+    },
+    {
+      "word": "déjà-vu",
+      "bias": 0.232
+    },
+    {
+      "word": "superstição",
+      "bias": 0.182
+    },
+    {
+      "word": "burocracia",
+      "bias": 0.1423
+    },
+    {
+      "word": "palíndromo",
+      "bias": 0.2409
+    },
+    {
+      "word": "labirinto",
+      "bias": 0.2483
+    },
+    {
+      "word": "camuflagem",
+      "bias": 0.1765
+    },
+    {
+      "word": "metamorfose",
+      "bias": 0.1099
+    },
+    {
+      "word": "nostalgia",
+      "bias": 0.2282
+    },
+    {
+      "word": "tédio",
+      "bias": 0.261
+    },
+    {
+      "word": "rancor",
+      "bias": 0.2905
+    },
+    {
+      "word": "inveja",
+      "bias": 0.1739
+    },
+    {
+      "word": "vergonha",
+      "bias": 0.2257
+    },
+    {
+      "word": "gratidão",
+      "bias": 0.1927
+    },
+    {
+      "word": "esperança",
+      "bias": 0.1885
+    },
+    {
+      "word": "alívio",
+      "bias": 0.1913
+    },
+    {
+      "word": "paixão",
+      "bias": 0.2033
+    },
+    {
+      "word": "solidão",
+      "bias": 0.1971
+    },
+    {
+      "word": "ansiedade",
+      "bias": 0.1535
+    },
+    {
+      "word": "luto",
+      "bias": 0.1634
+    },
+    {
+      "word": "teimoso",
+      "bias": 0.2193
+    },
+    {
+      "word": "tímido",
+      "bias": 0.1951
+    },
+    {
+      "word": "generoso",
+      "bias": 0.2089
+    },
+    {
+      "word": "arrogante",
+      "bias": 0.1681
+    },
+    {
+      "word": "corajoso",
+      "bias": 0.2239
+    },
+    {
+      "word": "covarde",
+      "bias": 0.2211
+    },
+    {
+      "word": "puxa-saco",
+      "bias": 0.2325
+    },
+    {
+      "word": "vaidoso",
+      "bias": 0.2119
+    },
+    {
+      "word": "acrofobia",
+      "bias": 0.1894
+    },
+    {
+      "word": "aracnofobia",
+      "bias": 0.1784
+    },
+    {
+      "word": "enxaqueca",
+      "bias": 0.1686
+    },
+    {
+      "word": "febre",
+      "bias": 0.1144
+    },
+    {
+      "word": "sonambulismo",
+      "bias": 0.2069
+    },
+    {
+      "word": "miopia",
+      "bias": 0.2438
+    },
+    {
+      "word": "epidemia",
+      "bias": 0.1219
+    },
+    {
+      "word": "fratura",
+      "bias": 0.1876
+    },
+    {
+      "word": "cãibra",
+      "bias": 0.1276
+    },
+    {
+      "word": "olheira",
+      "bias": 0.2184
+    },
+    {
+      "word": "garoa",
+      "bias": 0.2231
+    },
+    {
+      "word": "trovão",
+      "bias": 0.2112
+    },
+    {
+      "word": "maré",
+      "bias": 0.1537
+    },
+    {
+      "word": "avalanche",
+      "bias": 0.1458
+    },
+    {
+      "word": "deserto",
+      "bias": 0.1255
+    },
+    {
+      "word": "ilha",
+      "bias": 0.148
+    },
+    {
+      "word": "furacão",
+      "bias": 0.1715
+    },
+    {
+      "word": "eclipse",
+      "bias": 0.1586
+    },
+    {
+      "word": "gravidade",
+      "bias": 0.1556
+    },
+    {
+      "word": "hibernação",
+      "bias": 0.143
+    },
+    {
+      "word": "fóssil",
+      "bias": 0.1389
+    },
+    {
+      "word": "óculos",
+      "bias": 0.1101
+    },
+    {
+      "word": "travesseiro",
+      "bias": 0.1825
+    },
+    {
+      "word": "tesoura",
+      "bias": 0.1119
+    },
+    {
+      "word": "martelo",
+      "bias": 0.1407
+    },
+    {
+      "word": "escada",
+      "bias": 0.1947
+    },
+    {
+      "word": "chave",
+      "bias": 0.1676
+    },
+    {
+      "word": "vassoura",
+      "bias": 0.0932
+    },
+    {
+      "word": "lupa",
+      "bias": 0.1858
+    },
+    {
+      "word": "telescópio",
+      "bias": 0.1003
+    },
+    {
+      "word": "ampulheta",
+      "bias": 0.1985
+    },
+    {
+      "word": "agulha",
+      "bias": 0.2052
+    },
+    {
+      "word": "mochila",
+      "bias": 0.1854
+    },
+    {
+      "word": "quebra-cabeça",
+      "bias": 0.1791
+    },
+    {
+      "word": "cofre",
+      "bias": 0.1387
+    },
+    {
+      "word": "padeiro",
+      "bias": 0.1737
+    },
+    {
+      "word": "carteiro",
+      "bias": 0.1846
+    },
+    {
+      "word": "pedreiro",
+      "bias": 0.1752
+    },
+    {
+      "word": "juiz",
+      "bias": 0.1287
+    },
+    {
+      "word": "psicólogo",
+      "bias": 0.1665
+    },
+    {
+      "word": "caçula",
+      "bias": 0.1969
+    },
+    {
+      "word": "salário",
+      "bias": 0.0999
+    },
+    {
+      "word": "dívida",
+      "bias": 0.0988
+    },
+    {
+      "word": "aluguel",
+      "bias": 0.076
+    },
+    {
+      "word": "roncar",
+      "bias": 0.174
+    },
+    {
+      "word": "tropeçar",
+      "bias": 0.2655
+    },
+    {
+      "word": "mergulhar",
+      "bias": 0.2014
+    },
+    {
+      "word": "mentir",
+      "bias": 0.1713
+    },
+    {
+      "word": "espirrar",
+      "bias": 0.2528
+    },
+    {
+      "word": "gaguejar",
+      "bias": 0.2279
+    },
+    {
+      "word": "paquerar",
+      "bias": 0.2155
+    },
+    {
+      "word": "reciclar",
+      "bias": 0.105
+    },
+    {
+      "word": "hackear",
+      "bias": 0.115
+    },
+    {
+      "word": "boato",
+      "bias": 0.2558
+    }
   ],
   "game": [
     {
@@ -114,16 +600,6 @@
       "hint": "não gosto quando minha esposa conversa com outro homem"
     },
     {
-      "word": "cafuné",
-      "forbidden": [
-        "cabeça",
-        "cabelo",
-        "carinho",
-        "dedos"
-      ],
-      "hint": "mexer nos fios de quem a gente gosta"
-    },
-    {
       "word": "preguiçoso",
       "forbidden": [
         "trabalho",
@@ -151,7 +627,7 @@
         "falar",
         "segredo"
       ],
-      "hint": "conta para todo mundo o que os vizinhos fazem"
+      "hint": "espalha notícias dos vizinhos"
     },
     {
       "word": "pontual",
@@ -194,16 +670,6 @@
       "hint": "fico rolando na cama até de manhã"
     },
     {
-      "word": "amnésia",
-      "forbidden": [
-        "memória",
-        "lembrar",
-        "esquecer",
-        "perda"
-      ],
-      "hint": "não sei mais quem eu sou nem meu nome"
-    },
-    {
       "word": "alergia",
       "forbidden": [
         "corpo",
@@ -231,17 +697,7 @@
         "marca",
         "sarar"
       ],
-      "hint": "ficou um risco no joelho depois do corte"
-    },
-    {
-      "word": "soluço",
-      "forbidden": [
-        "garganta",
-        "barulho",
-        "diafragma",
-        "respirar"
-      ],
-      "hint": "bebi água rápido e fiquei dando pulinhos com \"hic\""
+      "hint": "sinal que sobrou do corte da cirurgia"
     },
     {
       "word": "terremoto",
@@ -311,7 +767,7 @@
         "abrir",
         "água"
       ],
-      "hint": "levo na bolsa quando o tempo está feio"
+      "hint": "para não ficar ensopado na rua"
     },
     {
       "word": "despertador",
@@ -342,16 +798,6 @@
         "gelado"
       ],
       "hint": "onde fica o leite e a cerveja na cozinha"
-    },
-    {
-      "word": "bússola",
-      "forbidden": [
-        "norte",
-        "agulha",
-        "apontar",
-        "direção"
-      ],
-      "hint": "usada por marinheiros para não se perder no mar"
     },
     {
       "word": "saca-rolhas",
@@ -484,16 +930,6 @@
       "hint": "tirar uma soneca depois do almoço"
     },
     {
-      "word": "bocejo",
-      "forbidden": [
-        "boca",
-        "sono",
-        "abrir",
-        "cansaço"
-      ],
-      "hint": "aaaah, é contagioso quando alguém faz na aula chata"
-    },
-    {
       "word": "plagiar",
       "forbidden": [
         "copiar",
@@ -502,6 +938,16 @@
         "trabalho"
       ],
       "hint": "entregou o texto do colega como se fosse seu"
+    },
+    {
+      "word": "procrastinar",
+      "forbidden": [
+        "adiar",
+        "depois",
+        "tarefa",
+        "amanhã"
+      ],
+      "hint": "enrolar e deixar tudo para a última hora"
     },
     {
       "word": "spoiler",
@@ -524,16 +970,6 @@
       "hint": "parece que isso já aconteceu comigo"
     },
     {
-      "word": "labirinto",
-      "forbidden": [
-        "caminho",
-        "perder",
-        "volta",
-        "saída"
-      ],
-      "hint": "corredores confusos onde morava o Minotauro"
-    },
-    {
       "word": "camuflagem",
       "forbidden": [
         "cor",
@@ -542,7 +978,497 @@
         "esconder"
       ],
       "hint": "roupa verde do exército na mata"
+    },
+    {
+      "word": "nostalgia",
+      "forbidden": [
+        "saudade",
+        "passado",
+        "lembrar",
+        "antigo"
+      ],
+      "hint": "queria voltar a ser criança"
+    },
+    {
+      "word": "tédio",
+      "forbidden": [
+        "chato",
+        "nada",
+        "desânimo",
+        "fazer"
+      ],
+      "hint": "domingo à tarde sem internet"
+    },
+    {
+      "word": "rancor",
+      "forbidden": [
+        "mágoa",
+        "raiva",
+        "perdoar",
+        "ódio"
+      ],
+      "hint": "nunca vou desculpar o que ela me fez anos atrás"
+    },
+    {
+      "word": "vergonha",
+      "forbidden": [
+        "vermelho",
+        "tímido",
+        "público",
+        "rosto"
+      ],
+      "hint": "tropecei na frente da escola inteira e quis sumir"
+    },
+    {
+      "word": "gratidão",
+      "forbidden": [
+        "obrigado",
+        "agradecer",
+        "favor",
+        "reconhecer"
+      ],
+      "hint": "nunca vou esquecer o bem que você me fez"
+    },
+    {
+      "word": "paixão",
+      "forbidden": [
+        "amor",
+        "coração",
+        "namorado",
+        "intenso"
+      ],
+      "hint": "só penso nela o dia inteiro"
+    },
+    {
+      "word": "solidão",
+      "forbidden": [
+        "sozinho",
+        "companhia",
+        "amigo",
+        "só"
+      ],
+      "hint": "moro isolado e ninguém me visita"
+    },
+    {
+      "word": "luto",
+      "forbidden": [
+        "morte",
+        "perder",
+        "tristeza",
+        "enterro"
+      ],
+      "hint": "a dor de quem ficou viúvo há pouco"
+    },
+    {
+      "word": "teimoso",
+      "forbidden": [
+        "insistir",
+        "opinião",
+        "ideia",
+        "errado"
+      ],
+      "hint": "cabeça-dura, não adianta argumentar"
+    },
+    {
+      "word": "tímido",
+      "forbidden": [
+        "vergonha",
+        "vermelho",
+        "falar",
+        "público"
+      ],
+      "hint": "tem dificuldade de puxar papo com desconhecidos"
+    },
+    {
+      "word": "generoso",
+      "forbidden": [
+        "dar",
+        "dividir",
+        "dinheiro",
+        "ajudar"
+      ],
+      "hint": "paga o almoço de todo mundo e ainda doa roupas"
+    },
+    {
+      "word": "arrogante",
+      "forbidden": [
+        "superior",
+        "melhor",
+        "humilde",
+        "orgulho"
+      ],
+      "hint": "se acha o rei do mundo"
+    },
+    {
+      "word": "covarde",
+      "forbidden": [
+        "medo",
+        "fugir",
+        "coragem",
+        "perigo"
+      ],
+      "hint": "saiu correndo e deixou os amigos na briga"
+    },
+    {
+      "word": "puxa-saco",
+      "forbidden": [
+        "chefe",
+        "elogio",
+        "bajular",
+        "vantagem"
+      ],
+      "hint": "vive adulando o gerente para subir na empresa"
+    },
+    {
+      "word": "vaidoso",
+      "forbidden": [
+        "aparência",
+        "beleza",
+        "espelho",
+        "bonito"
+      ],
+      "hint": "não sai sem maquiagem e foto perfeita"
+    },
+    {
+      "word": "acrofobia",
+      "forbidden": [
+        "medo",
+        "altura",
+        "alto",
+        "cair"
+      ],
+      "hint": "não subo em roda-gigante de jeito nenhum"
+    },
+    {
+      "word": "febre",
+      "forbidden": [
+        "temperatura",
+        "quente",
+        "corpo",
+        "calor"
+      ],
+      "hint": "39 graus, testa pelando e calafrios"
+    },
+    {
+      "word": "sonambulismo",
+      "forbidden": [
+        "dormir",
+        "sono",
+        "andar",
+        "acordar"
+      ],
+      "hint": "caminhou pela casa inconsciente de madrugada"
+    },
+    {
+      "word": "epidemia",
+      "forbidden": [
+        "doença",
+        "vírus",
+        "espalhar",
+        "contágio"
+      ],
+      "hint": "metade da cidade está com dengue"
+    },
+    {
+      "word": "fratura",
+      "forbidden": [
+        "osso",
+        "quebrar",
+        "gesso",
+        "perna"
+      ],
+      "hint": "caiu da bicicleta e o braço partiu em dois"
+    },
+    {
+      "word": "olheira",
+      "forbidden": [
+        "olho",
+        "escuro",
+        "sono",
+        "mancha"
+      ],
+      "hint": "cara de panda depois de virar a noite"
+    },
+    {
+      "word": "trovão",
+      "forbidden": [
+        "raio",
+        "barulho",
+        "tempestade",
+        "relâmpago"
+      ],
+      "hint": "o estrondo que assusta o cachorro no temporal"
+    },
+    {
+      "word": "maré",
+      "forbidden": [
+        "mar",
+        "praia",
+        "lua",
+        "água"
+      ],
+      "hint": "sobe e desce duas vezes por dia no litoral"
+    },
+    {
+      "word": "avalanche",
+      "forbidden": [
+        "neve",
+        "montanha",
+        "deslizar",
+        "gelo"
+      ],
+      "hint": "soterrou os esquiadores nos Alpes"
+    },
+    {
+      "word": "deserto",
+      "forbidden": [
+        "areia",
+        "seco",
+        "quente",
+        "camelo"
+      ],
+      "hint": "o Saara"
+    },
+    {
+      "word": "furacão",
+      "forbidden": [
+        "vento",
+        "tempestade",
+        "olho",
+        "forte"
+      ],
+      "hint": "o Katrina destruiu Nova Orleans"
+    },
+    {
+      "word": "eclipse",
+      "forbidden": [
+        "sol",
+        "lua",
+        "sombra",
+        "astro"
+      ],
+      "hint": "a claridade some por uns minutos porque um corpo celeste tapou o outro"
+    },
+    {
+      "word": "gravidade",
+      "forbidden": [
+        "força",
+        "cair",
+        "chão",
+        "peso"
+      ],
+      "hint": "o que fez a maçã despencar em cima do Newton"
+    },
+    {
+      "word": "hibernação",
+      "forbidden": [
+        "dormir",
+        "inverno",
+        "urso",
+        "animal"
+      ],
+      "hint": "passa os meses gelados na caverna sem comer"
+    },
+    {
+      "word": "fóssil",
+      "forbidden": [
+        "antigo",
+        "osso",
+        "pedra",
+        "dinossauro"
+      ],
+      "hint": "um esqueleto de milhões de anos no museu"
+    },
+    {
+      "word": "travesseiro",
+      "forbidden": [
+        "cabeça",
+        "dormir",
+        "cama",
+        "almofada"
+      ],
+      "hint": "guerra de penas na festa do pijama"
+    },
+    {
+      "word": "tesoura",
+      "forbidden": [
+        "cortar",
+        "papel",
+        "lâmina",
+        "ponta"
+      ],
+      "hint": "instrumento da costureira para o tecido"
+    },
+    {
+      "word": "escada",
+      "forbidden": [
+        "degrau",
+        "subir",
+        "descer",
+        "andar"
+      ],
+      "hint": "o elevador quebrou, vamos a pé até o terceiro piso"
+    },
+    {
+      "word": "telescópio",
+      "forbidden": [
+        "estrela",
+        "ver",
+        "astro",
+        "longe"
+      ],
+      "hint": "o Hubble fotografa galáxias"
+    },
+    {
+      "word": "padeiro",
+      "forbidden": [
+        "pão",
+        "forno",
+        "farinha",
+        "padaria"
+      ],
+      "hint": "faz baguete e croissant"
+    },
+    {
+      "word": "carteiro",
+      "forbidden": [
+        "carta",
+        "entregar",
+        "correio",
+        "encomenda"
+      ],
+      "hint": "deixou um envelope na minha casa"
+    },
+    {
+      "word": "pedreiro",
+      "forbidden": [
+        "construir",
+        "casa",
+        "parede",
+        "obra"
+      ],
+      "hint": "tijolo, cimento e colher na mão"
+    },
+    {
+      "word": "juiz",
+      "forbidden": [
+        "tribunal",
+        "lei",
+        "processo",
+        "decidir"
+      ],
+      "hint": "deu a sentença e mandou prender"
+    },
+    {
+      "word": "psicólogo",
+      "forbidden": [
+        "mente",
+        "terapia",
+        "ajudar",
+        "conversa"
+      ],
+      "hint": "consulta toda semana para tratar minha depressão"
+    },
+    {
+      "word": "caçula",
+      "forbidden": [
+        "filho",
+        "novo",
+        "irmão",
+        "família"
+      ],
+      "hint": "o mais mimado, todos os outros nasceram antes dele"
+    },
+    {
+      "word": "dívida",
+      "forbidden": [
+        "dever",
+        "dinheiro",
+        "pagar",
+        "banco"
+      ],
+      "hint": "o cartão estourou e me ligam cobrando"
+    },
+    {
+      "word": "aluguel",
+      "forbidden": [
+        "casa",
+        "pagar",
+        "dono",
+        "morar"
+      ],
+      "hint": "o proprietário cobra todo mês pelo apartamento"
+    },
+    {
+      "word": "tropeçar",
+      "forbidden": [
+        "cair",
+        "pé",
+        "pedra",
+        "andar"
+      ],
+      "hint": "não viu o degrau e quase foi de cara"
+    },
+    {
+      "word": "mergulhar",
+      "forbidden": [
+        "água",
+        "mar",
+        "fundo",
+        "nadar"
+      ],
+      "hint": "pulou de ponta na piscina"
+    },
+    {
+      "word": "espirrar",
+      "forbidden": [
+        "nariz",
+        "gripe",
+        "saúde",
+        "ar"
+      ],
+      "hint": "atchim! atchim! o pó me dá isso"
+    },
+    {
+      "word": "gaguejar",
+      "forbidden": [
+        "falar",
+        "repetir",
+        "sílaba",
+        "voz"
+      ],
+      "hint": "travando nas letras: p-p-pa-pai"
+    },
+    {
+      "word": "paquerar",
+      "forbidden": [
+        "namorar",
+        "olhar",
+        "flerte",
+        "amor"
+      ],
+      "hint": "piscou para a moça e pediu o telefone"
+    },
+    {
+      "word": "hackear",
+      "forbidden": [
+        "computador",
+        "invadir",
+        "sistema",
+        "senha"
+      ],
+      "hint": "roubaram meu Instagram"
+    },
+    {
+      "word": "boato",
+      "forbidden": [
+        "notícia",
+        "falso",
+        "verdade",
+        "espalhar"
+      ],
+      "hint": "ouvi dizer que vão fechar a escola"
     }
   ],
-  "dataHash": "b8faeeed"
+  "dataHash": "ae0c36e9"
 }

@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { LANGS, parseEval, parseGame, parseWords } from "../src/data.ts";
-import { DEMO, precomputed } from "../src/examples.ts";
-import { brokenRules, type CardResult, cardPoints, heat, squares, total } from "../src/game.ts";
-import { indexHash, type IndexMeta } from "../src/model.ts";
+import { DEMOS, precomputed } from "../src/examples.ts";
+import { brokenRules, type CardResult, cardPoints, dealTable, gameRanking, heat, measureBias, squares, TABLE_SIZE, total } from "../src/game.ts";
+import { GUESSES, indexHash, type IndexMeta } from "../src/model.ts";
 import { fuse, KeywordIndex, semanticSearch, tokenize } from "../src/search.ts";
 
 const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
@@ -73,6 +73,32 @@ describe("game rules", () => {
   });
 });
 
+describe("the words on the table", () => {
+  const pool = new Map(Array.from({ length: 120 }, (_, i) => [i, i / 1000]));
+
+  test("has the right size, no repeats, always the answers, and keeps each bias", () => {
+    for (let n = 0; n < 50; n++) {
+      const table = dealTable([3, 77, 119], pool);
+      expect(table.size).toBe(TABLE_SIZE);
+      for (const answer of [3, 77, 119]) expect(table.get(answer)).toBe(answer / 1000);
+    }
+  });
+
+  test("a small pool is used whole", () => {
+    expect(dealTable([1], new Map([[0, 0], [1, 0], [2, 0]])).size).toBe(3);
+  });
+
+  test("a word close to everything stops beating the right answer", () => {
+    // Word 0 sits between the phrases (a hub); word 1 is about the second number.
+    const index = new Float32Array([0.8, 0.6, /**/ 0.1, 0.995]);
+    const query = new Float32Array([0.5, 0.866]);
+    const flat = new Map([[0, 0], [1, 0]]);
+    const bias = measureBias([new Float32Array([1, 0]), new Float32Array([0.8, 0.6])], index, [0, 1]);
+    expect(gameRanking(new Float32Array([0.55, 0.835]), index, flat)[0]!.index).toBe(0);
+    expect(gameRanking(query, index, bias)[0]!.index).toBe(1);
+  });
+});
+
 describe("score", () => {
   test("fewer words are worth more, with a floor", () => {
     expect([1, 3, 4, 8, 13, 40].map((n) => cardPoints(n, false))).toEqual([100, 100, 92, 60, 20, 20]);
@@ -118,7 +144,19 @@ describe.each(LANGS)("data files: %s", (lang) => {
   test("every round can be won: its hint follows the rules", () => {
     expect(meta.game.length).toBeGreaterThan(30);
     for (const g of meta.game) expect(brokenRules(g.hint, g.word, g.forbidden), g.word).toEqual([]);
-    expect(meta.game.map((g) => g.word)).toContain(DEMO[lang].word);
+  });
+
+  test("every demo ends with the AI guessing, whatever words are on the table", () => {
+    const bytes = readFileSync(new URL(`../public/${lang}.bin`, import.meta.url));
+    const all = new Float32Array(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
+    const index = all.subarray(0, words.length * meta.dim);
+    const pool = new Map(meta.pool.map((p) => [words.findIndex((w) => w.word === p.word), p.bias]));
+    for (const { word, phrase } of DEMOS[lang]) {
+      expect(meta.game.map((g) => g.word)).toContain(word);
+      const start = (words.length + meta.precomputed.indexOf(phrase)) * meta.dim;
+      const ranking = gameRanking(all.subarray(start, start + meta.dim), index, pool);
+      expect(ranking.slice(0, GUESSES).map((h) => words[h.index]!.word), phrase).toContain(word);
+    }
   });
 });
 

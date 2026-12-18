@@ -55,8 +55,10 @@ flowchart LR
 
 ## Design decisions
 
-- **The rules come from measurements.** With 54 candidate words and 3 guesses, 72% (Portuguese) and 77% (English) of the sample descriptions win on the first try. Asking for the exact word among the whole dictionary, only 28% and 34% did, which was no fun.
-- **Every card can be won.** `npm run index` only deals a word if the AI guessed it at least once from a phrase that follows the rules. That phrase is the hint. Seven words per language failed and are never dealt.
+- **The rules come from measurements.** The AI gets 3 guesses among 50 words drawn for each game. That way 69% (Portuguese) and 75% (English) of the sample descriptions win on the first try. Choosing among all 128 Portuguese words, only 52% did, and it was frustrating.
+- **Some words were guessed all the time.** "Gambiarra" was a wrong guess for 27% of the Portuguese phrases: its vector sits close to almost anything, a known effect called *hubness*. Each word now has its average similarity with ordinary phrases partly subtracted before ranking. In the test that led to this, "gambiarra" fell to 16% and the number of phrases that win stayed the same.
+- **Every card can be won.** `npm run index` tries each card against all the words at once, and only deals it if the AI gets it from a phrase that follows the rules. That phrase is the hint. 91 of 128 cards passed in Portuguese and 103 of 125 in English.
+- **Cards don't repeat** until the player has seen them all, even after closing the page.
 - **No online ranking, on purpose.** It would need a server and a database, and scores sent by a browser are easy to fake. A local record and a result to share do the job for free.
 - **No vector database.** Comparing against a few hundred vectors is a plain loop in [`src/search.ts`](src/search.ts).
 - **The download is a choice.** The model is about 140 MB, so the first round plays by itself with precomputed vectors, and nothing is fetched until you press the button.

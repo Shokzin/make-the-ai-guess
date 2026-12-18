@@ -3,76 +3,544 @@
   "dim": 384,
   "words": 263,
   "precomputed": [
-    "who",
-    "who is",
-    "who is the",
-    "who is the fairest",
-    "who is the fairest of",
-    "who is the fairest of them",
-    "who is the fairest of them all",
-    "who is the fairest of them all on",
-    "who is the fairest of them all on the",
-    "who is the fairest of them all on the wall",
+    "no",
+    "no trains",
+    "no trains today",
+    "no trains today because",
+    "no trains today because the",
+    "no trains today because the drivers",
+    "no trains today because the drivers are",
+    "no trains today because the drivers are protesting",
+    "everything",
+    "everything is",
+    "everything is white,",
+    "everything is white, drive",
+    "everything is white, drive slowly",
+    "a",
+    "a jab",
+    "a jab in",
+    "a jab in the",
+    "a jab in the arm",
+    "a jab in the arm against",
+    "a jab in the arm against the",
+    "a jab in the arm against the flu",
+    "half",
+    "half the",
+    "half the town",
+    "half the town has",
+    "half the town has dengue",
+    "ctrl",
+    "ctrl c",
+    "ctrl c ctrl",
+    "ctrl c ctrl v",
+    "ctrl c ctrl v from",
+    "ctrl c ctrl v from Wikipedia",
     "little balls of ice hitting the roof",
     "asking for a discount at the market",
     "he told me how the film ends",
     "feeling down all the time"
   ],
   "pool": [
-    "hangover",
-    "nostalgia",
-    "jealousy",
-    "homesickness",
-    "chatterbox",
-    "miser",
-    "gossip",
-    "lazy",
-    "punctual",
-    "clumsy",
-    "claustrophobia",
-    "insomnia",
-    "amnesia",
-    "allergy",
-    "vaccine",
-    "scar",
-    "hiccup",
-    "yawn",
-    "earthquake",
-    "rainbow",
-    "hail",
-    "volcano",
-    "flood",
-    "fog",
-    "umbrella",
-    "alarm clock",
-    "mirror",
-    "fridge",
-    "compass",
-    "corkscrew",
-    "plumber",
-    "vet",
-    "firefighter",
-    "waiter",
-    "intern",
-    "namesake",
-    "inflation",
-    "haggle",
-    "bribe",
-    "strike",
-    "tip",
-    "whisper",
-    "nap",
-    "plagiarise",
-    "procrastinate",
-    "spoiler",
-    "déjà vu",
-    "superstition",
-    "bureaucracy",
-    "palindrome",
-    "maze",
-    "camouflage",
-    "metamorphosis",
-    "hourglass"
+    {
+      "word": "hangover",
+      "bias": 0.1247
+    },
+    {
+      "word": "nostalgia",
+      "bias": 0.1365
+    },
+    {
+      "word": "jealousy",
+      "bias": 0.0961
+    },
+    {
+      "word": "homesickness",
+      "bias": 0.1318
+    },
+    {
+      "word": "chatterbox",
+      "bias": 0.1421
+    },
+    {
+      "word": "miser",
+      "bias": 0.115
+    },
+    {
+      "word": "gossip",
+      "bias": 0.1037
+    },
+    {
+      "word": "lazy",
+      "bias": 0.1264
+    },
+    {
+      "word": "punctual",
+      "bias": 0.1728
+    },
+    {
+      "word": "clumsy",
+      "bias": 0.1788
+    },
+    {
+      "word": "claustrophobia",
+      "bias": 0.1452
+    },
+    {
+      "word": "insomnia",
+      "bias": 0.109
+    },
+    {
+      "word": "amnesia",
+      "bias": 0.1214
+    },
+    {
+      "word": "allergy",
+      "bias": 0.1058
+    },
+    {
+      "word": "vaccine",
+      "bias": 0.0216
+    },
+    {
+      "word": "scar",
+      "bias": 0.0648
+    },
+    {
+      "word": "hiccup",
+      "bias": 0.1188
+    },
+    {
+      "word": "yawn",
+      "bias": 0.1535
+    },
+    {
+      "word": "earthquake",
+      "bias": 0.0962
+    },
+    {
+      "word": "rainbow",
+      "bias": 0.1297
+    },
+    {
+      "word": "hail",
+      "bias": 0.1594
+    },
+    {
+      "word": "volcano",
+      "bias": 0.0943
+    },
+    {
+      "word": "flood",
+      "bias": 0.1116
+    },
+    {
+      "word": "fog",
+      "bias": 0.1011
+    },
+    {
+      "word": "umbrella",
+      "bias": 0.149
+    },
+    {
+      "word": "alarm clock",
+      "bias": 0.1334
+    },
+    {
+      "word": "mirror",
+      "bias": 0.0984
+    },
+    {
+      "word": "fridge",
+      "bias": 0.033
+    },
+    {
+      "word": "compass",
+      "bias": 0.1326
+    },
+    {
+      "word": "corkscrew",
+      "bias": 0.0864
+    },
+    {
+      "word": "plumber",
+      "bias": 0.1275
+    },
+    {
+      "word": "vet",
+      "bias": 0.0686
+    },
+    {
+      "word": "firefighter",
+      "bias": 0.132
+    },
+    {
+      "word": "waiter",
+      "bias": 0.104
+    },
+    {
+      "word": "intern",
+      "bias": 0.0725
+    },
+    {
+      "word": "namesake",
+      "bias": 0.0935
+    },
+    {
+      "word": "inflation",
+      "bias": 0.0433
+    },
+    {
+      "word": "haggle",
+      "bias": 0.1
+    },
+    {
+      "word": "bribe",
+      "bias": 0.0894
+    },
+    {
+      "word": "strike",
+      "bias": 0.0781
+    },
+    {
+      "word": "tip",
+      "bias": 0.0977
+    },
+    {
+      "word": "whisper",
+      "bias": 0.1492
+    },
+    {
+      "word": "nap",
+      "bias": 0.1134
+    },
+    {
+      "word": "plagiarise",
+      "bias": 0.0649
+    },
+    {
+      "word": "procrastinate",
+      "bias": 0.0971
+    },
+    {
+      "word": "spoiler",
+      "bias": 0.1438
+    },
+    {
+      "word": "déjà vu",
+      "bias": 0.159
+    },
+    {
+      "word": "superstition",
+      "bias": 0.1221
+    },
+    {
+      "word": "bureaucracy",
+      "bias": 0.0809
+    },
+    {
+      "word": "palindrome",
+      "bias": 0.1098
+    },
+    {
+      "word": "maze",
+      "bias": 0.1289
+    },
+    {
+      "word": "camouflage",
+      "bias": 0.106
+    },
+    {
+      "word": "metamorphosis",
+      "bias": 0.0656
+    },
+    {
+      "word": "hourglass",
+      "bias": 0.1251
+    },
+    {
+      "word": "boredom",
+      "bias": 0.1487
+    },
+    {
+      "word": "grudge",
+      "bias": 0.1142
+    },
+    {
+      "word": "envy",
+      "bias": 0.1378
+    },
+    {
+      "word": "shame",
+      "bias": 0.1334
+    },
+    {
+      "word": "gratitude",
+      "bias": 0.1251
+    },
+    {
+      "word": "hope",
+      "bias": 0.1287
+    },
+    {
+      "word": "relief",
+      "bias": 0.147
+    },
+    {
+      "word": "passion",
+      "bias": 0.1218
+    },
+    {
+      "word": "loneliness",
+      "bias": 0.1352
+    },
+    {
+      "word": "anxiety",
+      "bias": 0.1238
+    },
+    {
+      "word": "grief",
+      "bias": 0.1376
+    },
+    {
+      "word": "stubborn",
+      "bias": 0.1182
+    },
+    {
+      "word": "shy",
+      "bias": 0.1166
+    },
+    {
+      "word": "generous",
+      "bias": 0.1048
+    },
+    {
+      "word": "arrogant",
+      "bias": 0.0887
+    },
+    {
+      "word": "brave",
+      "bias": 0.1369
+    },
+    {
+      "word": "coward",
+      "bias": 0.1643
+    },
+    {
+      "word": "suck-up",
+      "bias": 0.1334
+    },
+    {
+      "word": "vain",
+      "bias": 0.1258
+    },
+    {
+      "word": "acrophobia",
+      "bias": 0.1332
+    },
+    {
+      "word": "arachnophobia",
+      "bias": 0.1069
+    },
+    {
+      "word": "migraine",
+      "bias": 0.0827
+    },
+    {
+      "word": "fever",
+      "bias": 0.0829
+    },
+    {
+      "word": "sleepwalking",
+      "bias": 0.1268
+    },
+    {
+      "word": "short-sightedness",
+      "bias": 0.1426
+    },
+    {
+      "word": "epidemic",
+      "bias": 0.0817
+    },
+    {
+      "word": "fracture",
+      "bias": 0.0881
+    },
+    {
+      "word": "cramp",
+      "bias": 0.063
+    },
+    {
+      "word": "drizzle",
+      "bias": 0.1071
+    },
+    {
+      "word": "thunder",
+      "bias": 0.1289
+    },
+    {
+      "word": "tide",
+      "bias": 0.1237
+    },
+    {
+      "word": "avalanche",
+      "bias": 0.1081
+    },
+    {
+      "word": "desert",
+      "bias": 0.0798
+    },
+    {
+      "word": "island",
+      "bias": 0.0984
+    },
+    {
+      "word": "hurricane",
+      "bias": 0.116
+    },
+    {
+      "word": "eclipse",
+      "bias": 0.1092
+    },
+    {
+      "word": "gravity",
+      "bias": 0.105
+    },
+    {
+      "word": "hibernation",
+      "bias": 0.104
+    },
+    {
+      "word": "fossil",
+      "bias": 0.1027
+    },
+    {
+      "word": "glasses",
+      "bias": 0.0859
+    },
+    {
+      "word": "pillow",
+      "bias": 0.1142
+    },
+    {
+      "word": "scissors",
+      "bias": 0.0776
+    },
+    {
+      "word": "hammer",
+      "bias": 0.0918
+    },
+    {
+      "word": "stairs",
+      "bias": 0.125
+    },
+    {
+      "word": "key",
+      "bias": 0.1129
+    },
+    {
+      "word": "broom",
+      "bias": 0.0928
+    },
+    {
+      "word": "magnifying glass",
+      "bias": 0.0583
+    },
+    {
+      "word": "telescope",
+      "bias": 0.0611
+    },
+    {
+      "word": "needle",
+      "bias": 0.0973
+    },
+    {
+      "word": "backpack",
+      "bias": 0.1015
+    },
+    {
+      "word": "jigsaw",
+      "bias": 0.1089
+    },
+    {
+      "word": "safe",
+      "bias": 0.1017
+    },
+    {
+      "word": "baker",
+      "bias": 0.0991
+    },
+    {
+      "word": "postman",
+      "bias": 0.1398
+    },
+    {
+      "word": "bricklayer",
+      "bias": 0.1059
+    },
+    {
+      "word": "judge",
+      "bias": 0.0917
+    },
+    {
+      "word": "psychologist",
+      "bias": 0.1037
+    },
+    {
+      "word": "twins",
+      "bias": 0.0747
+    },
+    {
+      "word": "salary",
+      "bias": 0.0161
+    },
+    {
+      "word": "debt",
+      "bias": 0.0572
+    },
+    {
+      "word": "rent",
+      "bias": 0.0321
+    },
+    {
+      "word": "snore",
+      "bias": 0.1104
+    },
+    {
+      "word": "stumble",
+      "bias": 0.1708
+    },
+    {
+      "word": "dive",
+      "bias": 0.0843
+    },
+    {
+      "word": "lie",
+      "bias": 0.109
+    },
+    {
+      "word": "sneeze",
+      "bias": 0.1493
+    },
+    {
+      "word": "stutter",
+      "bias": 0.1111
+    },
+    {
+      "word": "flirt",
+      "bias": 0.0698
+    },
+    {
+      "word": "recycle",
+      "bias": 0.0732
+    },
+    {
+      "word": "hack",
+      "bias": 0.0774
+    },
+    {
+      "word": "rumour",
+      "bias": 0.1244
+    }
   ],
   "game": [
     {
@@ -503,7 +971,7 @@
         "government",
         "request"
       ],
-      "hint": "ten forms and five stamps to change my address"
+      "hint": "forms, stamps and long queues at the office"
     },
     {
       "word": "maze",
@@ -513,7 +981,7 @@
         "way",
         "turn"
       ],
-      "hint": "corridors where the Minotaur lived"
+      "hint": "hedge corridors with dead ends"
     },
     {
       "word": "camouflage",
@@ -544,7 +1012,567 @@
         "timer"
       ],
       "hint": "two bulbs of glass, turn it upside down when it runs out"
+    },
+    {
+      "word": "boredom",
+      "forbidden": [
+        "bored",
+        "nothing",
+        "interesting",
+        "do"
+      ],
+      "hint": "this lecture is so dull I keep checking my watch"
+    },
+    {
+      "word": "grudge",
+      "forbidden": [
+        "anger",
+        "forgive",
+        "resent",
+        "hate"
+      ],
+      "hint": "he never let it go after the fight"
+    },
+    {
+      "word": "envy",
+      "forbidden": [
+        "jealous",
+        "want",
+        "success",
+        "happy"
+      ],
+      "hint": "I can't stand that he got the prize and I didn't"
+    },
+    {
+      "word": "hope",
+      "forbidden": [
+        "believe",
+        "future",
+        "good",
+        "wish"
+      ],
+      "hint": "fingers crossed, it might still work out"
+    },
+    {
+      "word": "relief",
+      "forbidden": [
+        "pain",
+        "worry",
+        "calm",
+        "end"
+      ],
+      "hint": "phew, thank goodness that's over"
+    },
+    {
+      "word": "passion",
+      "forbidden": [
+        "love",
+        "heart",
+        "intense",
+        "romance"
+      ],
+      "hint": "I can't stop thinking about her, butterflies in my stomach"
+    },
+    {
+      "word": "loneliness",
+      "forbidden": [
+        "alone",
+        "company",
+        "friend",
+        "sad"
+      ],
+      "hint": "nobody calls me and I eat Christmas dinner by myself"
+    },
+    {
+      "word": "grief",
+      "forbidden": [
+        "death",
+        "sad",
+        "loss",
+        "cry"
+      ],
+      "hint": "she hasn't been the same since her husband's funeral"
+    },
+    {
+      "word": "stubborn",
+      "forbidden": [
+        "insist",
+        "idea",
+        "mind",
+        "wrong"
+      ],
+      "hint": "you can't convince him, he won't budge"
+    },
+    {
+      "word": "shy",
+      "forbidden": [
+        "quiet",
+        "people",
+        "red",
+        "afraid"
+      ],
+      "hint": "hides behind his mum when guests come"
+    },
+    {
+      "word": "generous",
+      "forbidden": [
+        "give",
+        "share",
+        "money",
+        "kind"
+      ],
+      "hint": "pays for everybody's lunch and donates his clothes"
+    },
+    {
+      "word": "arrogant",
+      "forbidden": [
+        "superior",
+        "better",
+        "proud",
+        "humble"
+      ],
+      "hint": "thinks he is the king of the world"
+    },
+    {
+      "word": "brave",
+      "forbidden": [
+        "fear",
+        "danger",
+        "hero",
+        "courage"
+      ],
+      "hint": "faced the lion without trembling"
+    },
+    {
+      "word": "coward",
+      "forbidden": [
+        "fear",
+        "danger",
+        "brave",
+        "run"
+      ],
+      "hint": "left his friends in the fight and hid"
+    },
+    {
+      "word": "vain",
+      "forbidden": [
+        "appearance",
+        "beauty",
+        "mirror",
+        "look"
+      ],
+      "hint": "takes fifty selfies before posting one"
+    },
+    {
+      "word": "arachnophobia",
+      "forbidden": [
+        "fear",
+        "spider",
+        "web",
+        "insect"
+      ],
+      "hint": "terrified of tarantulas"
+    },
+    {
+      "word": "migraine",
+      "forbidden": [
+        "headache",
+        "pain",
+        "pill",
+        "light"
+      ],
+      "hint": "half my skull is throbbing and I feel sick"
+    },
+    {
+      "word": "fever",
+      "forbidden": [
+        "temperature",
+        "hot",
+        "body",
+        "warm"
+      ],
+      "hint": "39 degrees, burning forehead and chills"
+    },
+    {
+      "word": "epidemic",
+      "forbidden": [
+        "disease",
+        "virus",
+        "spread",
+        "sick"
+      ],
+      "hint": "half the town has dengue"
+    },
+    {
+      "word": "fracture",
+      "forbidden": [
+        "bone",
+        "break",
+        "broken",
+        "cast"
+      ],
+      "hint": "fell off the bike and my arm snapped"
+    },
+    {
+      "word": "drizzle",
+      "forbidden": [
+        "rain",
+        "fine",
+        "water",
+        "wet"
+      ],
+      "hint": "typical London weather, barely worth an umbrella"
+    },
+    {
+      "word": "thunder",
+      "forbidden": [
+        "lightning",
+        "sound",
+        "storm",
+        "loud"
+      ],
+      "hint": "the boom that scares the dog"
+    },
+    {
+      "word": "tide",
+      "forbidden": [
+        "sea",
+        "water",
+        "moon",
+        "beach"
+      ],
+      "hint": "the ocean goes out and comes back twice a day"
+    },
+    {
+      "word": "avalanche",
+      "forbidden": [
+        "snow",
+        "mountain",
+        "slide",
+        "ice"
+      ],
+      "hint": "it buried the skiers in the Alps"
+    },
+    {
+      "word": "desert",
+      "forbidden": [
+        "sand",
+        "dry",
+        "hot",
+        "camel"
+      ],
+      "hint": "the Sahara"
+    },
+    {
+      "word": "island",
+      "forbidden": [
+        "water",
+        "sea",
+        "land",
+        "surround"
+      ],
+      "hint": "Hawaii, Cuba or Madagascar"
+    },
+    {
+      "word": "hurricane",
+      "forbidden": [
+        "wind",
+        "storm",
+        "eye",
+        "strong"
+      ],
+      "hint": "Katrina"
+    },
+    {
+      "word": "eclipse",
+      "forbidden": [
+        "sun",
+        "moon",
+        "shadow",
+        "light"
+      ],
+      "hint": "suddenly it was night at noon"
+    },
+    {
+      "word": "gravity",
+      "forbidden": [
+        "force",
+        "fall",
+        "ground",
+        "weight"
+      ],
+      "hint": "what made the apple land on Newton"
+    },
+    {
+      "word": "hibernation",
+      "forbidden": [
+        "sleep",
+        "winter",
+        "bear",
+        "animal"
+      ],
+      "hint": "spends the cold months in a cave without eating"
+    },
+    {
+      "word": "fossil",
+      "forbidden": [
+        "old",
+        "bone",
+        "rock",
+        "dinosaur"
+      ],
+      "hint": "a skeleton from millions of years ago in the museum"
+    },
+    {
+      "word": "glasses",
+      "forbidden": [
+        "lens",
+        "see",
+        "eye",
+        "vision"
+      ],
+      "hint": "they sit on your nose and ears"
+    },
+    {
+      "word": "pillow",
+      "forbidden": [
+        "head",
+        "sleep",
+        "bed",
+        "cushion"
+      ],
+      "hint": "feathers everywhere after the fight at the slumber party"
+    },
+    {
+      "word": "scissors",
+      "forbidden": [
+        "cut",
+        "paper",
+        "blade",
+        "sharp"
+      ],
+      "hint": "the hairdresser uses them"
+    },
+    {
+      "word": "stairs",
+      "forbidden": [
+        "step",
+        "up",
+        "down",
+        "climb"
+      ],
+      "hint": "the lift is broken, so we walk to the third floor"
+    },
+    {
+      "word": "key",
+      "forbidden": [
+        "door",
+        "open",
+        "lock",
+        "close"
+      ],
+      "hint": "I left it in the car and can't get in"
+    },
+    {
+      "word": "telescope",
+      "forbidden": [
+        "star",
+        "see",
+        "space",
+        "far"
+      ],
+      "hint": "Hubble photographs galaxies"
+    },
+    {
+      "word": "needle",
+      "forbidden": [
+        "thread",
+        "sew",
+        "thin",
+        "hole"
+      ],
+      "hint": "used to put a button back on a shirt"
+    },
+    {
+      "word": "backpack",
+      "forbidden": [
+        "back",
+        "bag",
+        "school",
+        "carry"
+      ],
+      "hint": "my books and lunch go in it, with two straps"
+    },
+    {
+      "word": "jigsaw",
+      "forbidden": [
+        "piece",
+        "puzzle",
+        "fit",
+        "game"
+      ],
+      "hint": "a thousand bits that make the Eiffel Tower on my table"
+    },
+    {
+      "word": "baker",
+      "forbidden": [
+        "bread",
+        "oven",
+        "flour",
+        "sell"
+      ],
+      "hint": "up at four to make fresh baguettes"
+    },
+    {
+      "word": "postman",
+      "forbidden": [
+        "letter",
+        "deliver",
+        "mail",
+        "parcel"
+      ],
+      "hint": "he left an envelope at my house"
+    },
+    {
+      "word": "bricklayer",
+      "forbidden": [
+        "build",
+        "wall",
+        "house",
+        "brick"
+      ],
+      "hint": "cement and a trowel in his hands"
+    },
+    {
+      "word": "psychologist",
+      "forbidden": [
+        "mind",
+        "therapy",
+        "help",
+        "behaviour"
+      ],
+      "hint": "every week I tell her about my depression"
+    },
+    {
+      "word": "twins",
+      "forbidden": [
+        "two",
+        "birth",
+        "same",
+        "brother"
+      ],
+      "hint": "nobody can tell them apart, their mum dresses them alike"
+    },
+    {
+      "word": "salary",
+      "forbidden": [
+        "money",
+        "work",
+        "month",
+        "pay"
+      ],
+      "hint": "what I earn at the office"
+    },
+    {
+      "word": "debt",
+      "forbidden": [
+        "owe",
+        "money",
+        "pay",
+        "bank"
+      ],
+      "hint": "maxed out my credit card and they keep calling"
+    },
+    {
+      "word": "rent",
+      "forbidden": [
+        "house",
+        "pay",
+        "landlord",
+        "live"
+      ],
+      "hint": "the owner of my flat asks for it on the first of the month"
+    },
+    {
+      "word": "snore",
+      "forbidden": [
+        "sleep",
+        "noise",
+        "breath",
+        "nose"
+      ],
+      "hint": "my husband sounds like a chainsaw at 3 a.m."
+    },
+    {
+      "word": "stumble",
+      "forbidden": [
+        "fall",
+        "foot",
+        "trip",
+        "walk"
+      ],
+      "hint": "didn't see the step and nearly landed on his face"
+    },
+    {
+      "word": "dive",
+      "forbidden": [
+        "water",
+        "swim",
+        "deep",
+        "sea"
+      ],
+      "hint": "jumped off the board into the pool"
+    },
+    {
+      "word": "lie",
+      "forbidden": [
+        "true",
+        "truth",
+        "false",
+        "say"
+      ],
+      "hint": "he told her he was sick but he was at the beach"
+    },
+    {
+      "word": "flirt",
+      "forbidden": [
+        "love",
+        "romantic",
+        "look",
+        "date"
+      ],
+      "hint": "winked at her and asked for her number"
+    },
+    {
+      "word": "recycle",
+      "forbidden": [
+        "rubbish",
+        "plastic",
+        "waste",
+        "again"
+      ],
+      "hint": "the old can becomes a new can"
+    },
+    {
+      "word": "hack",
+      "forbidden": [
+        "computer",
+        "system",
+        "password",
+        "break"
+      ],
+      "hint": "somebody stole my Instagram account"
+    },
+    {
+      "word": "rumour",
+      "forbidden": [
+        "news",
+        "gossip",
+        "true",
+        "spread"
+      ],
+      "hint": "I heard they might close the school"
     }
   ],
-  "dataHash": "80d971cd"
+  "dataHash": "405611bb"
 }

@@ -49,7 +49,7 @@ export interface IndexMeta {
   words: number;
   precomputed: string[];
   /** In the game the AI chooses among these words only. */
-  pool: string[];
+  pool: { word: string; bias: number }[];
   /** Only words the AI already guessed once, from a phrase that follows the rules: that phrase is the hint. */
   game: { word: string; forbidden: string[]; hint: string }[];
   dataHash: string;

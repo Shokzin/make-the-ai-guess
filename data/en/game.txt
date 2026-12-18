@@ -54,3 +54,74 @@ maze|lost, path, way, turn|corridors where the Minotaur lived; hedge corridors w
 camouflage|colour, hide, disguise, blend|a chameleon looks just like the leaf; the green clothes soldiers wear in the jungle
 metamorphosis|change, form, butterfly, caterpillar|a tadpole becoming a frog; went into the cocoon and came out flying
 hourglass|sand, time, clock, timer|two bulbs of glass, turn it upside down when it runs out; grains falling from the top half to the bottom half
+boredom|bored, nothing, interesting, do|Sunday afternoon with no internet; this lecture is so dull I keep checking my watch
+grudge|anger, forgive, resent, hate|I still haven't got over what she did ten years ago; he never let it go after the fight
+envy|jealous, want, success, happy|my neighbour's new car annoys me; I can't stand that he got the prize and I didn't
+shame|embarrass, red, guilty, face|I tripped in front of the whole school and wanted to disappear; wishing the ground would swallow me up
+gratitude|thank, grateful, kind, appreciate|I will never forget what you did for me; I owe you so much for your help
+hope|believe, future, good, wish|fingers crossed, it might still work out; there is light at the end of the tunnel
+relief|pain, worry, calm, end|phew, the test came back negative; phew, thank goodness that's over
+passion|love, heart, intense, romance|I can't stop thinking about her, butterflies in my stomach; crazy about him since day one
+loneliness|alone, company, friend, sad|nobody calls me and I eat Christmas dinner by myself; nobody to talk to in the new city
+anxiety|nervous, worry, fear, stress|biting my nails before the exam; my heart races the night before the interview
+grief|death, sad, loss, cry|dressed in black after grandpa passed away; she hasn't been the same since her husband's funeral
+stubborn|insist, idea, mind, wrong|as a mule; you can't convince him, he won't budge
+shy|quiet, people, red, afraid|hides behind his mum when guests come; stands in the corner at parties staring at the floor
+generous|give, share, money, kind|pays for everybody's lunch and donates his clothes; always picks up the bill for the whole group
+arrogant|superior, better, proud, humble|nose in the air, rude to the waiter; thinks he is the king of the world
+brave|fear, danger, hero, courage|ran into the burning house to save the cat; faced the lion without trembling
+coward|fear, danger, brave, run|left his friends in the fight and hid; hid under the table when the fight started
+suck-up|boss, flatter, praise, advantage|brings the manager coffee and says he looks great; teacher's pet
+vain|appearance, beauty, mirror, look|two hours doing his hair before going out; takes fifty selfies before posting one
+acrophobia|fear, height, high, fall|my legs shake on the balcony of the twentieth floor; no way I'm going on that Ferris wheel
+arachnophobia|fear, spider, web, insect|I scream when I see that thing with eight legs; terrified of tarantulas
+migraine|headache, pain, pill, light|my temples are throbbing and I need a dark room; half my skull is throbbing and I feel sick
+fever|temperature, hot, body, warm|39 degrees, burning forehead and chills; shivering in bed with the flu, the thermometer says 39
+sleepwalking|sleep, walk, wake, night|found him in the kitchen at 3 a.m. with his eyes shut; got out of bed and wandered around unconscious
+short-sightedness|glasses, far, see, distance|the board is blurry from the back of the class; road signs are blurry until I get close
+epidemic|disease, virus, spread, sick|half the town has dengue; the whole city caught the flu at once
+fracture|bone, break, broken, cast|the X-ray showed my arm in two pieces; fell off the bike and my arm snapped
+cramp|muscle, pain, leg, tight|my calf locked while I was swimming; my calf suddenly seized up during the race
+drizzle|rain, fine, water, wet|typical London weather, barely worth an umbrella; light sprinkle all afternoon
+thunder|lightning, sound, storm, loud|the boom that scares the dog; Thor makes it, boom after the flash
+tide|sea, water, moon, beach|it comes in and goes out twice a day; the ocean goes out and comes back twice a day
+avalanche|snow, mountain, slide, ice|it buried the skiers in the Alps; skiers buried in the Alps
+desert|sand, dry, hot, camel|the Sahara; dunes and not a drop for miles, like the Sahara
+island|water, sea, land, surround|Robinson Crusoe was stuck on one; Hawaii, Cuba or Madagascar
+hurricane|wind, storm, eye, strong|Katrina destroyed New Orleans; Katrina
+eclipse|sun, moon, shadow, light|suddenly it was night at noon; it got dark in the middle of the day for a few minutes
+gravity|force, fall, ground, weight|what made the apple land on Newton; Newton and the apple; astronauts float because they don't feel it
+hibernation|sleep, winter, bear, animal|months in the cave until spring arrives; spends the cold months in a cave without eating
+fossil|old, bone, rock, dinosaur|a skeleton from millions of years ago in the museum; palaeontologists dug up a T-Rex
+glasses|lens, see, eye, vision|they sit on your nose and ears; Harry Potter's are round
+pillow|head, sleep, bed, cushion|feathers everywhere after the fight at the slumber party; it goes in a case and you fluff it up
+scissors|cut, paper, blade, sharp|the hairdresser uses them; rock, stone and these; Edward had them for hands
+hammer|nail, hit, tool, wood|Thor's weapon; Thor carries one
+stairs|step, up, down, climb|the lift is broken, so we walk to the third floor; take these if the lift is broken
+key|door, open, lock, close|I left it in the car and can't get in; I lost mine and now I am stuck outside my flat
+broom|sweep, clean, floor, dust|witches fly on it; Harry Potter rides one in Quidditch
+magnifying glass|lens, big, see, zoom|Sherlock Holmes uses it to look for clues; detective searching for clues
+telescope|star, see, space, far|Hubble photographs galaxies; looking at Saturn from the garden
+needle|thread, sew, thin, hole|looking for it in a haystack; used to put a button back on a shirt
+backpack|back, bag, school, carry|my books and lunch go in it, with two straps; hikers take one up the mountain
+jigsaw|piece, puzzle, fit, game|a thousand bits that make the Eiffel Tower on my table; a thousand bits and the last one is missing
+safe|money, keep, bank, lock|the thief turned the dial until it clicked; the jewels are behind the painting, you need the combination
+baker|bread, oven, flour, sell|up at four to make fresh baguettes; makes croissants and baguettes every morning
+postman|letter, deliver, mail, parcel|the dog barks at him when the bills arrive; he left an envelope at my house
+bricklayer|build, wall, house, brick|cement and a trowel in his hands; cement, trowel, and a construction site
+judge|court, law, case, decide|bangs the gavel and gives the sentence; wears a robe and gives the sentence
+psychologist|mind, therapy, help, behaviour|I lay on the couch and told him about my childhood; every week I tell her about my depression
+twins|two, birth, same, brother|nobody can tell them apart, their mum dresses them alike; identical siblings dressed alike
+salary|money, work, month, pay|it lands in my account on the last Friday; what I earn at the office
+debt|owe, money, pay, bank|maxed out my credit card and they keep calling; the credit card company keeps calling me
+rent|house, pay, landlord, live|the owner of my flat asks for it on the first of the month; monthly cost of a flat that isn't mine
+snore|sleep, noise, breath, nose|my husband sounds like a chainsaw at 3 a.m.; like a tractor in the bed next to me
+stumble|fall, foot, trip, walk|didn't see the step and nearly landed on his face; missed a step and nearly went down
+dive|water, swim, deep, sea|with an oxygen tank to see the coral reef; jumped off the board into the pool
+lie|true, truth, false, say|Pinocchio's nose grows; he told her he was sick but he was at the beach
+sneeze|nose, cold, bless, air|achoo; achoo! achoo! all this dust
+stutter|speak, repeat, word, voice|I-I-I w-want s-some w-water; p-p-please c-c-call me
+flirt|love, romantic, look, date|winked at her and asked for her number; used a cheesy pick-up line at the bar
+recycle|rubbish, plastic, waste, again|the old can becomes a new can; a bottle that becomes a T-shirt
+hack|computer, system, password, break|somebody stole my Instagram account; someone got into my bank account online
+rumour|news, gossip, true, spread|they say the actor died, but nobody has confirmed it; I heard they might close the school

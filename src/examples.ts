@@ -1,9 +1,29 @@
 import type { Lang } from "./data.ts";
 
-/** The round that plays by itself on the first visit, before the model is downloaded. */
-export const DEMO: Record<Lang, { word: string; phrase: string }> = {
-  pt: { word: "vacina", phrase: "picada no braço que protege contra a gripe" },
-  en: { word: "mirror", phrase: "who is the fairest of them all on the wall" },
+export interface Demo {
+  word: string;
+  phrase: string;
+}
+
+/**
+ * Rounds that play by themselves before the model is downloaded, a different one on each visit.
+ * Chosen for the suspense: the AI is lost until the last word.
+ */
+export const DEMOS: Record<Lang, Demo[]> = {
+  pt: [
+    { word: "vacina", phrase: "picada no braço que protege contra a gripe" },
+    { word: "greve", phrase: "os ônibus não saem porque os motoristas protestam" },
+    { word: "saca-rolhas", phrase: "preciso disso para tomar um tinto no jantar" },
+    { word: "mergulhar", phrase: "pulou de ponta na piscina" },
+    { word: "cicatriz", phrase: "sinal que sobrou do corte da cirurgia" },
+  ],
+  en: [
+    { word: "strike", phrase: "no trains today because the drivers are protesting" },
+    { word: "fog", phrase: "everything is white, drive slowly" },
+    { word: "vaccine", phrase: "a jab in the arm against the flu" },
+    { word: "epidemic", phrase: "half the town has dengue" },
+    { word: "plagiarise", phrase: "ctrl c ctrl v from Wikipedia" },
+  ],
 };
 
 const FIND: Record<Lang, string[]> = {
@@ -12,12 +32,14 @@ const FIND: Record<Lang, string[]> = {
 };
 
 /** "a", "a b", "a b c": the AI guesses again after every word of the demo. */
-export const demoSteps = (lang: Lang): string[] => {
-  const parts = DEMO[lang].phrase.split(" ");
+export const demoSteps = ({ phrase }: Demo): string[] => {
+  const parts = phrase.split(" ");
   return parts.map((_, i) => parts.slice(0, i + 1).join(" "));
 };
 
 export const findExamples = (lang: Lang): string[] => FIND[lang];
 
 /** Every phrase whose vector is precomputed, so it works without the model. */
-export const precomputed = (lang: Lang): string[] => [...demoSteps(lang), ...FIND[lang]];
+export const precomputed = (lang: Lang): string[] => [
+  ...new Set([...DEMOS[lang].flatMap(demoSteps), ...FIND[lang]]),
+];
