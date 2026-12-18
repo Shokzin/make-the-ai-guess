@@ -1,15 +1,22 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { env, pipeline } from "@huggingface/transformers";
-import { parseEval, parseWords } from "../src/data.ts";
+import { type Lang, parseEval, parseGame, parseLines, parseWords } from "../src/data.ts";
 import type { ModelConfig } from "../src/model.ts";
 
 export const path = (p: string) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 
 env.cacheDir = path(".cache");
 
-export const words = parseWords(readFileSync(path("data/words.txt"), "utf8"));
-export const cases = parseEval(readFileSync(path("data/eval.txt"), "utf8"));
+export function loadData(lang: Lang) {
+  const read = (name: string) => readFileSync(path(`data/${lang}/${name}.txt`), "utf8");
+  return {
+    words: parseWords(read("words")),
+    cases: parseEval(read("eval")),
+    game: parseGame(read("game")),
+    offTopic: parseLines(read("off-topic")),
+  };
+}
 
 /** Returns a function that turns texts into one flat array of normalised vectors. */
 export async function loadEmbedder(model: ModelConfig) {

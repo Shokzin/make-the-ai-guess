@@ -1,0 +1,23 @@
+# Things people type that do not describe any word in the dictionary.
+# Used only to choose when the page should warn that nothing matches.
+hello
+hi, how are you?
+good morning
+test
+asdf
+hahaha
+who are you?
+what is your name?
+what time is it?
+123
+olá
+tell me a joke
+carrot cake recipe
+who won the match yesterday?
+capital of France
+python
+help me with my homework
+I want to buy a new phone
+thank you
+john
+yes

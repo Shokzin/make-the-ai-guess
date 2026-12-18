@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title Dicionario ao contrario - deixe esta janela aberta
+title Adivinha, IA - deixe esta janela aberta
 cd /d "%~dp0"
 if not exist node_modules (
   echo Instalando dependencias, so na primeira vez...

@@ -1,3 +1,6 @@
+export const LANGS = ["pt", "en"] as const;
+export type Lang = (typeof LANGS)[number];
+
 /** One dictionary entry. */
 export interface Entry {
   word: string;
@@ -12,6 +15,13 @@ export interface EvalCase {
   accepted: string[];
 }
 
+/** A word of the game, the obvious words nobody may use, and phrases that should win. */
+export interface GameWord {
+  word: string;
+  forbidden: string[];
+  hints: string[];
+}
+
 function rows(text: string): string[][] {
   return text
     .split(/\r?\n/)
@@ -20,6 +30,8 @@ function rows(text: string): string[][] {
     .map((line) => line.split("|").map((cell) => cell.trim()));
 }
 
+export const parseLines = (text: string): string[] => rows(text).map((cells) => cells.join("|"));
+
 export function parseWords(text: string): Entry[] {
   return rows(text).map((cells) => {
     const [word, cls, def] = cells;
@@ -27,6 +39,14 @@ export function parseWords(text: string): Entry[] {
       throw new Error(`Bad dictionary line: ${cells.join("|")}`);
     }
     return { word, cls, def };
+  });
+}
+
+export function parseGame(text: string): GameWord[] {
+  return rows(text).map((cells) => {
+    const [word, forbidden, hints] = cells;
+    if (cells.length !== 3 || !word || !forbidden || !hints) throw new Error(`Bad game line: ${cells.join("|")}`);
+    return { word, forbidden: forbidden.split(",").map((w) => w.trim()), hints: hints.split(";").map((h) => h.trim()) };
   });
 }
 

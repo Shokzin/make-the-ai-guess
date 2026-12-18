@@ -1,0 +1,56 @@
+# word | forbidden words | phrases that should win (the first one that works becomes the hint)
+# `npm run index` drops any word that no phrase wins, so every round can be won.
+gambiarra|conserto, improviso, jeito, provisório|arrumei com fita adesiva e arame
+ressaca|beber, álcool, festa, cabeça|acordei enjoado porque exagerei na cerveja ontem; mal-estar de manhã por causa da cerveja de ontem
+saudade|falta, sentir, longe, passado|vontade de rever quem foi embora; queria abraçar de novo minha avó que partiu
+ciúme|amor, namorado, rival, perder|não gosto quando minha esposa conversa com outro homem; raiva porque minha mulher olhou para outro
+cafuné|cabeça, cabelo, carinho, dedos|passar a mão devagar até a pessoa dormir; mexer nos fios de quem a gente gosta
+preguiçoso|trabalho, esforço, dormir, sofá|não quer fazer nada o dia inteiro; pessoa que não quer fazer nada
+avarento|dinheiro, gastar, guardar, economizar|rico que não paga nem um café para ninguém; pessoa que não solta um centavo
+fofoqueiro|fofoca, vida, falar, segredo|conta para todo mundo o que os vizinhos fazem; espalha notícias dos vizinhos
+tagarela|falar, conversa, parar, calar|não fica quieto um minuto, só blá-blá-blá; a boca dele não descansa
+pontual|hora, atraso, chegar, relógio|marcou às oito, às oito está lá; nunca faz os outros esperarem
+desastrado|derrubar, quebrar, cair, querer|esbarra em todos os móveis e deixa o copo escapar; deixa tudo escapar da mão
+claustrofobia|medo, fechado, lugar, apertado|pânico dentro do elevador; não consigo entrar em elevador, dá pavor
+insônia|dormir, sono, noite, acordado|fico rolando na cama até de manhã; não consigo pegar no travesseiro e apagar
+amnésia|memória, lembrar, esquecer, perda|não sei mais quem eu sou nem meu nome; bati a cabeça e não sei quem sou
+alergia|corpo, reação, pele, espirro|comi camarão e fiquei todo inchado; não posso comer amendoim; pólen me faz mal
+vacina|doença, corpo, injeção, defesa|picada no braço que protege contra a gripe; agulhada no posto contra a gripe
+cicatriz|pele, ferida, marca, sarar|ficou um risco no joelho depois do corte; sinal que sobrou do corte da cirurgia
+soluço|garganta, barulho, diafragma, respirar|bebi água rápido e fiquei dando pulinhos com "hic"; hic hic, prende o ar que passa
+terremoto|terra, tremor, solo, placas|o chão balançou e os prédios caíram
+arco-íris|cor, céu, chuva, sol|sete tons em curva depois do temporal; faixas vermelha, amarela, verde e azul lá no alto
+granizo|gelo, pedra, chuva, céu|bolinhas congeladas batendo no telhado; bolinhas congeladas amassaram meu carro
+vulcão|lava, montanha, Terra, fogo|entrou em erupção e cobriu a cidade de cinzas; erupção
+enchente|água, rio, chuva, alagar|a cidade ficou debaixo do temporal e os carros boiaram; inundação na rua
+neblina|nuvem, ver, visão, chão|fumaça branca na estrada de manhã cedo, dirija devagar; tudo branco na estrada, acenda o farol
+guarda-chuva|molhar, cabeça, abrir, água|para não ficar ensopado na rua; levo na bolsa quando o tempo está feio; proteção contra temporal que carrego na mão
+despertador|relógio, acordar, hora, tocar|o barulho chato que me tira da cama às seis; alarme de manhã
+espelho|reflexo, imagem, olhar, ver|onde eu me vejo para fazer a barba; onde confiro a maquiagem; vidro em que apareço eu mesmo
+geladeira|frio, comida, alimento, gelado|onde fica o leite e a cerveja na cozinha; eletrodoméstico da cozinha que deixa a bebida gelando
+bússola|norte, agulha, apontar, direção|usada por marinheiros para não se perder no mar; ajuda a achar o caminho na floresta sem celular
+saca-rolhas|rolha, abrir, garrafa, vinho|preciso disso para tomar um tinto no jantar; serve para puxar a cortiça
+encanador|cano, água, vazamento, consertar|a pia entupiu, chama esse profissional; profissional que desentope a pia
+veterinário|animal, médico, bicho, cuidar|meu cachorro está doente, quem eu procuro?
+bombeiro|fogo, incêndio, apagar, resgate|vem de caminhão vermelho com sirene quando a casa queima; a casa está em chamas, ligue 193
+garçom|mesa, servir, restaurante, comida|traz o cardápio e anota o pedido; pago dez por cento para ele no bar
+estagiário|aprender, estudante, trabalho, empresa|o novato da faculdade que ganha pouco no escritório; universitário no primeiro emprego
+xará|nome, mesmo, igual, chamar|eu sou João e ele também é; ela é Maria e eu também sou Maria
+inflação|preço, aumento, dinheiro, caro|o mercado pesa mais no bolso todo mês; a mesma compra custa mais neste ano
+pechinchar|preço, pagar, barato, desconto|negociar com o vendedor na feira; faz por menos, moço?
+suborno|dinheiro, ilegal, corrupção, propina|deram uma nota para o fiscal fingir que não viu; pagar o guarda para escapar da multa
+greve|trabalho, parar, direito, funcionário|os ônibus não saem porque os motoristas protestam; motoristas cruzam os braços por salário melhor
+gorjeta|dinheiro, extra, serviço, garçom|deixei dez por cento para quem me atendeu bem; caixinha para quem atendeu
+sussurrar|falar, baixo, voz, ouvido|dizer pertinho para ninguém escutar; contar em silêncio na biblioteca
+cochilar|dormir, sono, leve, cama|tirar uma soneca depois do almoço; soneca no sofá
+bocejo|boca, sono, abrir, cansaço|aaaah, é contagioso quando alguém faz na aula chata; reação de quem quer cama
+plagiar|copiar, obra, autor, trabalho|entregou o texto do colega como se fosse seu; ctrl c ctrl v da redação do amigo
+procrastinar|adiar, depois, tarefa, amanhã|fico vendo vídeo em vez de estudar para a prova; enrolar e deixar tudo para a última hora
+spoiler|final, história, filme, contar|me falou quem morre no último episódio da série; já revelou quem é o assassino da série
+déjà-vu|vivido, cena, impressão, antes|parece que isso já aconteceu comigo; já passei por isso, que estranho
+superstição|sorte, azar, crença, acreditar|não passo embaixo de escada; bater na madeira três vezes; gato preto e sexta-feira treze
+burocracia|papel, regra, pedido, governo|carimbo, formulário e fila no cartório; três formulários e cinco carimbos para resolver algo simples
+palíndromo|trás, frente, ler, igual|ovo, arara, radar; tanto faz começar pelo fim: arara, ovo
+labirinto|caminho, perder, volta, saída|corredores confusos onde morava o Minotauro; ando, ando e sempre chego em um beco
+camuflagem|cor, disfarce, ambiente, esconder|o camaleão fica igual à folha e ninguém nota; roupa verde do exército na mata
+metamorfose|mudança, forma, borboleta, lagarta|o girino que vira sapo; entrou no casulo e saiu voando

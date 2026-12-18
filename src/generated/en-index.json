@@ -1,0 +1,550 @@
+{
+  "model": "Xenova/paraphrase-multilingual-MiniLM-L12-v2",
+  "dim": 384,
+  "words": 263,
+  "precomputed": [
+    "who",
+    "who is",
+    "who is the",
+    "who is the fairest",
+    "who is the fairest of",
+    "who is the fairest of them",
+    "who is the fairest of them all",
+    "who is the fairest of them all on",
+    "who is the fairest of them all on the",
+    "who is the fairest of them all on the wall",
+    "little balls of ice hitting the roof",
+    "asking for a discount at the market",
+    "he told me how the film ends",
+    "feeling down all the time"
+  ],
+  "pool": [
+    "hangover",
+    "nostalgia",
+    "jealousy",
+    "homesickness",
+    "chatterbox",
+    "miser",
+    "gossip",
+    "lazy",
+    "punctual",
+    "clumsy",
+    "claustrophobia",
+    "insomnia",
+    "amnesia",
+    "allergy",
+    "vaccine",
+    "scar",
+    "hiccup",
+    "yawn",
+    "earthquake",
+    "rainbow",
+    "hail",
+    "volcano",
+    "flood",
+    "fog",
+    "umbrella",
+    "alarm clock",
+    "mirror",
+    "fridge",
+    "compass",
+    "corkscrew",
+    "plumber",
+    "vet",
+    "firefighter",
+    "waiter",
+    "intern",
+    "namesake",
+    "inflation",
+    "haggle",
+    "bribe",
+    "strike",
+    "tip",
+    "whisper",
+    "nap",
+    "plagiarise",
+    "procrastinate",
+    "spoiler",
+    "déjà vu",
+    "superstition",
+    "bureaucracy",
+    "palindrome",
+    "maze",
+    "camouflage",
+    "metamorphosis",
+    "hourglass"
+  ],
+  "game": [
+    {
+      "word": "hangover",
+      "forbidden": [
+        "drink",
+        "alcohol",
+        "party",
+        "head"
+      ],
+      "hint": "woke up feeling awful because of last night's beers"
+    },
+    {
+      "word": "nostalgia",
+      "forbidden": [
+        "past",
+        "memory",
+        "remember",
+        "old"
+      ],
+      "hint": "looking at my childhood photos and smiling"
+    },
+    {
+      "word": "jealousy",
+      "forbidden": [
+        "love",
+        "rival",
+        "boyfriend",
+        "girlfriend"
+      ],
+      "hint": "I hate it when my wife talks to other men"
+    },
+    {
+      "word": "homesickness",
+      "forbidden": [
+        "home",
+        "miss",
+        "far",
+        "away"
+      ],
+      "hint": "I moved abroad and cry thinking of my mum's kitchen"
+    },
+    {
+      "word": "chatterbox",
+      "forbidden": [
+        "talk",
+        "speak",
+        "quiet",
+        "stop"
+      ],
+      "hint": "he never shuts up"
+    },
+    {
+      "word": "miser",
+      "forbidden": [
+        "money",
+        "spend",
+        "save",
+        "cheap"
+      ],
+      "hint": "rich but never buys anyone a coffee"
+    },
+    {
+      "word": "gossip",
+      "forbidden": [
+        "rumour",
+        "secret",
+        "talk",
+        "story"
+      ],
+      "hint": "tells everyone what the neighbours are up to"
+    },
+    {
+      "word": "lazy",
+      "forbidden": [
+        "work",
+        "effort",
+        "sofa",
+        "sleep"
+      ],
+      "hint": "never helps with the dishes"
+    },
+    {
+      "word": "punctual",
+      "forbidden": [
+        "time",
+        "late",
+        "arrive",
+        "clock"
+      ],
+      "hint": "the meeting is at eight and she is there at eight"
+    },
+    {
+      "word": "claustrophobia",
+      "forbidden": [
+        "fear",
+        "closed",
+        "space",
+        "tight"
+      ],
+      "hint": "panic in a lift"
+    },
+    {
+      "word": "allergy",
+      "forbidden": [
+        "body",
+        "reaction",
+        "skin",
+        "sneeze"
+      ],
+      "hint": "peanuts make my face swell up"
+    },
+    {
+      "word": "vaccine",
+      "forbidden": [
+        "disease",
+        "body",
+        "injection",
+        "protect"
+      ],
+      "hint": "a jab in the arm against the flu"
+    },
+    {
+      "word": "scar",
+      "forbidden": [
+        "skin",
+        "wound",
+        "mark",
+        "heal"
+      ],
+      "hint": "the line left after surgery"
+    },
+    {
+      "word": "earthquake",
+      "forbidden": [
+        "earth",
+        "ground",
+        "shake",
+        "plate"
+      ],
+      "hint": "the buildings trembled and collapsed"
+    },
+    {
+      "word": "rainbow",
+      "forbidden": [
+        "colour",
+        "sky",
+        "rain",
+        "sun"
+      ],
+      "hint": "red, orange, yellow, green, blue, indigo, violet"
+    },
+    {
+      "word": "hail",
+      "forbidden": [
+        "ice",
+        "rain",
+        "sky",
+        "stone"
+      ],
+      "hint": "little frozen balls hitting the roof"
+    },
+    {
+      "word": "volcano",
+      "forbidden": [
+        "lava",
+        "mountain",
+        "earth",
+        "fire"
+      ],
+      "hint": "it erupted and buried Pompeii in ash"
+    },
+    {
+      "word": "flood",
+      "forbidden": [
+        "water",
+        "river",
+        "rain",
+        "overflow"
+      ],
+      "hint": "cars were floating down the street"
+    },
+    {
+      "word": "fog",
+      "forbidden": [
+        "cloud",
+        "see",
+        "low",
+        "ground"
+      ],
+      "hint": "everything is white, drive slowly"
+    },
+    {
+      "word": "umbrella",
+      "forbidden": [
+        "rain",
+        "wet",
+        "head",
+        "open"
+      ],
+      "hint": "so I don't get soaked in the street"
+    },
+    {
+      "word": "alarm clock",
+      "forbidden": [
+        "wake",
+        "ring",
+        "time",
+        "morning"
+      ],
+      "hint": "the annoying beep that gets me out of bed at six"
+    },
+    {
+      "word": "mirror",
+      "forbidden": [
+        "reflect",
+        "image",
+        "look",
+        "see"
+      ],
+      "hint": "where I check my make-up"
+    },
+    {
+      "word": "fridge",
+      "forbidden": [
+        "cold",
+        "food",
+        "cool",
+        "keep"
+      ],
+      "hint": "where the milk and the beer are in the kitchen"
+    },
+    {
+      "word": "compass",
+      "forbidden": [
+        "north",
+        "needle",
+        "point",
+        "direction"
+      ],
+      "hint": "helps hikers find their way in the forest"
+    },
+    {
+      "word": "corkscrew",
+      "forbidden": [
+        "cork",
+        "open",
+        "bottle",
+        "wine"
+      ],
+      "hint": "I need this to have a glass of red with dinner"
+    },
+    {
+      "word": "plumber",
+      "forbidden": [
+        "pipe",
+        "water",
+        "leak",
+        "fix"
+      ],
+      "hint": "the sink is blocked, who do I call?"
+    },
+    {
+      "word": "vet",
+      "forbidden": [
+        "animal",
+        "doctor",
+        "pet",
+        "care"
+      ],
+      "hint": "my dog is sick, where do I take him?"
+    },
+    {
+      "word": "firefighter",
+      "forbidden": [
+        "fire",
+        "flame",
+        "rescue",
+        "put"
+      ],
+      "hint": "the house is burning, call them"
+    },
+    {
+      "word": "waiter",
+      "forbidden": [
+        "table",
+        "serve",
+        "restaurant",
+        "food"
+      ],
+      "hint": "brings the menu and takes your order"
+    },
+    {
+      "word": "intern",
+      "forbidden": [
+        "learn",
+        "student",
+        "work",
+        "company"
+      ],
+      "hint": "the college kid who makes the coffee in the office"
+    },
+    {
+      "word": "namesake",
+      "forbidden": [
+        "name",
+        "same",
+        "call",
+        "share"
+      ],
+      "hint": "I'm John and so is he"
+    },
+    {
+      "word": "inflation",
+      "forbidden": [
+        "price",
+        "rise",
+        "money",
+        "expensive"
+      ],
+      "hint": "my shopping costs more every month"
+    },
+    {
+      "word": "haggle",
+      "forbidden": [
+        "price",
+        "pay",
+        "low",
+        "discount"
+      ],
+      "hint": "negotiating with the seller at the market"
+    },
+    {
+      "word": "bribe",
+      "forbidden": [
+        "money",
+        "illegal",
+        "secret",
+        "corrupt"
+      ],
+      "hint": "slipping cash to the policeman to avoid a fine"
+    },
+    {
+      "word": "strike",
+      "forbidden": [
+        "work",
+        "stop",
+        "right",
+        "demand"
+      ],
+      "hint": "no trains today because the drivers are protesting"
+    },
+    {
+      "word": "tip",
+      "forbidden": [
+        "money",
+        "extra",
+        "service",
+        "give"
+      ],
+      "hint": "I left ten per cent for the waitress"
+    },
+    {
+      "word": "whisper",
+      "forbidden": [
+        "speak",
+        "soft",
+        "quiet",
+        "voice"
+      ],
+      "hint": "saying it in your ear so nobody hears"
+    },
+    {
+      "word": "nap",
+      "forbidden": [
+        "sleep",
+        "short",
+        "light",
+        "bed"
+      ],
+      "hint": "forty winks on the sofa after lunch"
+    },
+    {
+      "word": "plagiarise",
+      "forbidden": [
+        "copy",
+        "work",
+        "author",
+        "steal"
+      ],
+      "hint": "handed in his classmate's essay as his own"
+    },
+    {
+      "word": "procrastinate",
+      "forbidden": [
+        "later",
+        "task",
+        "delay",
+        "tomorrow"
+      ],
+      "hint": "always leaves homework to the last minute"
+    },
+    {
+      "word": "spoiler",
+      "forbidden": [
+        "end",
+        "story",
+        "film",
+        "reveal"
+      ],
+      "hint": "he told me who dies in the last episode"
+    },
+    {
+      "word": "déjà vu",
+      "forbidden": [
+        "before",
+        "scene",
+        "impression",
+        "lived"
+      ],
+      "hint": "I swear this has happened to me already"
+    },
+    {
+      "word": "bureaucracy",
+      "forbidden": [
+        "paper",
+        "rule",
+        "government",
+        "request"
+      ],
+      "hint": "ten forms and five stamps to change my address"
+    },
+    {
+      "word": "maze",
+      "forbidden": [
+        "lost",
+        "path",
+        "way",
+        "turn"
+      ],
+      "hint": "corridors where the Minotaur lived"
+    },
+    {
+      "word": "camouflage",
+      "forbidden": [
+        "colour",
+        "hide",
+        "disguise",
+        "blend"
+      ],
+      "hint": "the green clothes soldiers wear in the jungle"
+    },
+    {
+      "word": "metamorphosis",
+      "forbidden": [
+        "change",
+        "form",
+        "butterfly",
+        "caterpillar"
+      ],
+      "hint": "a tadpole becoming a frog"
+    },
+    {
+      "word": "hourglass",
+      "forbidden": [
+        "sand",
+        "time",
+        "clock",
+        "timer"
+      ],
+      "hint": "two bulbs of glass, turn it upside down when it runs out"
+    }
+  ],
+  "dataHash": "80d971cd"
+}

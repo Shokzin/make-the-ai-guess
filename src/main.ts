@@ -1,260 +1,399 @@
 import "@fontsource-variable/literata";
-import "@fontsource-variable/literata/wght-italic.css";
-import "@fontsource-variable/archivo";
+import "@fontsource-variable/archivo/wdth.css";
 import "./style.css";
-import evalText from "../data/eval.txt?raw";
-import wordsText from "../data/words.txt?raw";
-import { type Entry, parseEval, parseWords } from "./data.ts";
-import { ALL_EXAMPLES, EXAMPLES } from "./examples.ts";
-import { type Lang, TEXTS } from "./i18n.ts";
-import results from "./eval-results.json";
-import meta from "./index-meta.json";
+import enWords from "../data/en/words.txt?raw";
+import ptWords from "../data/pt/words.txt?raw";
+import { type Entry, type Lang, parseWords } from "./data.ts";
+import { Embedder } from "./embedder.ts";
+import { DEMO, demoSteps, findExamples } from "./examples.ts";
+import { brokenRules, heat } from "./game.ts";
+import enEval from "./generated/en-eval.json";
+import enIndex from "./generated/en-index.json";
+import ptEval from "./generated/pt-eval.json";
+import ptIndex from "./generated/pt-index.json";
+import { TEXTS } from "./i18n.ts";
+import { type EvalSummary, GUESSES, type IndexMeta, WEAK } from "./model.ts";
 import { type Hit, KeywordIndex, semanticSearch } from "./search.ts";
-import type { FromWorker, ToWorker } from "./worker.ts";
+
+// -------------------------------------------------------------------- data
+
+interface Dictionary {
+  entries: Entry[];
+  keyword: KeywordIndex;
+  meta: IndexMeta;
+  results: EvalSummary;
+  /** Positions of the words that take part in the game. */
+  pool: Set<number>;
+  vectors: Promise<Float32Array>;
+}
+
+const ai = new Embedder();
+
+function loadDictionary(lang: Lang): Dictionary {
+  const meta: IndexMeta = lang === "pt" ? ptIndex : enIndex;
+  const entries = parseWords(lang === "pt" ? ptWords : enWords);
+  const vectors = fetch(`${import.meta.env.BASE_URL}${lang}.bin`).then(async (res) => {
+    if (!res.ok) throw new Error(`${lang}.bin: HTTP ${res.status}`);
+    const all = new Float32Array(await res.arrayBuffer());
+    meta.precomputed.forEach((text, i) => {
+      const start = (meta.words + i) * meta.dim;
+      ai.preload(text, all.subarray(start, start + meta.dim));
+    });
+    return all.subarray(0, meta.words * meta.dim);
+  });
+  return {
+    entries,
+    keyword: new KeywordIndex(entries),
+    meta,
+    results: lang === "pt" ? ptEval : enEval,
+    pool: new Set(meta.pool.map((w) => entries.findIndex((e) => e.word === w))),
+    vectors,
+  };
+}
+
+const loaded: Partial<Record<Lang, Dictionary>> = {};
+const dictionary = (): Dictionary => (loaded[lang] ??= loadDictionary(lang));
+
+// ------------------------------------------------------------------- state
+
+type Mode = "play" | "find";
+interface Round {
+  word: string;
+  forbidden: string[];
+  hint: string;
+  /** The first round plays by itself, with vectors computed in advance. */
+  demo: boolean;
+  won: boolean;
+}
+
+const saved = localStorage.getItem("lang");
+let lang: Lang = saved === "pt" || saved === "en" ? saved : navigator.language.toLowerCase().startsWith("pt") ? "pt" : "en";
+let mode: Mode = "play";
+let round: Round;
+let deck: Round[] = [];
+let score = 0;
+let timer = 0;
+/** Changes whenever the screen changes, so late answers and the demo know they are no longer wanted. */
+let turn = 0;
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const input = $<HTMLInputElement>("q");
-const status = $("status");
-const bar = $<HTMLProgressElement>("bar");
-const retry = $<HTMLButtonElement>("retry");
-
-const SHOWN = 5;
-/**
- * Below this the page says it is not sure. Measured with data/eval.txt and data/off-topic.txt:
- * it flags 16 of 22 off-topic phrases, but also 11 of 65 right answers. So it warns, never hides.
- */
-const WEAK = 0.55;
-
-const words = parseWords(wordsText);
-const questions = parseEval(evalText).length;
-const keywordIndex = new KeywordIndex(words);
-
-const vectors = fetch(`${import.meta.env.BASE_URL}index.bin`).then(async (res) => {
-  if (!res.ok) throw new Error(`index.bin: HTTP ${res.status}`);
-  return new Float32Array(await res.arrayBuffer());
-});
-
-let lang: Lang = navigator.language.toLowerCase().startsWith("pt") ? "pt" : "en";
+const input = $<HTMLTextAreaElement>("q");
 const t = () => TEXTS[lang];
+const countWords = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
 
-// ---------------------------------------------------------------- drawing
+// ----------------------------------------------------------------- drawing
 
-type State = "idle" | "starting" | "loading" | "thinking" | "ready" | "failed";
-let state: State = "idle";
-let lastMs = 0;
-let progress = 0;
+const show = (id: string, visible: boolean) => ($(id).hidden = !visible);
 
-function drawStatus() {
-  const text = {
-    idle: t().note,
-    starting: t().starting,
-    loading: t().loading,
-    thinking: t().thinking,
-    ready: t().ready(lastMs),
-    failed: t().failed,
-  }[state];
+/** Words already on screen slide to their new place; new ones rise in. */
+function drawGuesses(hits: Hit[], answer = -1) {
+  const list = $("guesses");
+  const { entries } = dictionary();
+  const before = new Map([...list.children].map((li) => [(li as HTMLElement).dataset.index, li]));
+  const tops = new Map([...before].map(([key, li]) => [key, li.getBoundingClientRect().top]));
+  const items = hits.map((hit) => {
+    const key = String(hit.index);
+    const entry = entries[hit.index]!;
+    let li = before.get(key) as HTMLLIElement | undefined;
+    if (!li) {
+      li = document.createElement("li");
+      li.dataset.index = key;
+      const word = document.createElement("strong");
+      word.textContent = entry.word;
+      const bar = document.createElement("span");
+      bar.className = "bar";
+      li.append(word, bar);
+      if (mode === "find") {
+        const def = document.createElement("p");
+        def.textContent = entry.def;
+        li.append(def);
+      }
+    }
+    li.classList.toggle("right", hit.index === answer);
+    li.style.setProperty("--score", String(Math.max(0, Math.min(1, hit.score))));
+    return li;
+  });
+  list.replaceChildren(...items);
+  for (const li of items) {
+    const old = tops.get(li.dataset.index);
+    const now = li.getBoundingClientRect().top;
+    if (old === undefined) {
+      li.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "ease-out" });
+    } else if (old !== now) {
+      li.animate([{ transform: `translateY(${old - now}px)` }, { transform: "none" }], { duration: 320, easing: "cubic-bezier(.2,.8,.2,1)" });
+    }
+  }
+}
+
+function drawHeat(rank: number | undefined) {
+  const { size } = dictionary().pool;
+  const value = rank === undefined ? 0 : heat(rank, size);
+  $("heat").style.setProperty("--heat", String(value));
+  $("heat").classList.toggle("idle", rank === undefined);
+  $("rank").textContent = rank === undefined ? t().noGuess : t().rank(rank, size);
+}
+
+function drawModel() {
+  const playing = mode === "play" && !round.demo;
+  const busy = ai.state === "loading" || ai.state === "starting";
+  const waiting = playing || (mode === "find" && ai.state !== "off");
+  const text =
+    ai.state === "failed" ? t().failed
+    : !waiting ? (ai.state === "ready" ? "" : t().startNote)
+    : ai.state === "loading" ? t().loading
+    : ai.state === "starting" ? t().starting
+    : "";
   // Written only when it changes, so screen readers don't repeat it at every percent.
-  if (status.textContent !== text) status.textContent = text;
-  bar.hidden = state !== "loading";
-  bar.value = progress;
-  $("percent").hidden = state !== "loading";
-  $("percent").textContent = `${progress}%`;
-  retry.hidden = state !== "failed";
+  if ($("status").textContent !== text) $("status").textContent = text;
+  show("percent", waiting && ai.state === "loading");
+  $("percent").textContent = `${ai.percent}%`;
+  const bar = $<HTMLProgressElement>("bar");
+  bar.hidden = !(waiting && busy);
+  if (ai.state === "starting") bar.removeAttribute("value");
+  else bar.value = ai.percent;
+  show("retry", ai.state === "failed");
 }
 
-function setState(next: State) {
-  state = next;
-  drawStatus();
+function drawRound() {
+  $("word").textContent = round.word;
+  // Long words shrink to fit the card.
+  $("word").style.setProperty("--letters", String(Math.max(8, ...round.word.split(/[\s-]/).map((w) => w.length))));
+  $("forbidden").replaceChildren(
+    ...round.forbidden.map((w) => Object.assign(document.createElement("li"), { textContent: w })),
+  );
+  show("demo-tag", round.demo);
+  drawButtons();
 }
 
-function drawEntry(entry: Entry, strength?: number): HTMLLIElement {
-  const li = document.createElement("li");
-  const head = document.createElement("p");
-  head.className = "head";
-  const word = document.createElement("strong");
-  word.lang = "pt-BR";
-  word.textContent = entry.word;
-  const cls = document.createElement("em");
-  cls.textContent = entry.cls;
-  head.append(word, " ", cls);
-  if (strength !== undefined) {
-    word.style.setProperty("--strength", String(Math.min(1, Math.max(0, strength))));
-    const score = document.createElement("span");
-    score.className = "score";
-    score.textContent = `${Math.round(strength * 100)}%`;
-    head.append(" ", score);
-  }
-  const def = document.createElement("p");
-  def.lang = "pt-BR";
-  def.textContent = entry.def;
-  li.append(head, def);
-  return li;
-}
-
-function drawSemantic(hits: Hit[]) {
-  $("weak").hidden = !hits.length || hits[0]!.score >= WEAK;
-  $("semantic").replaceChildren(...hits.map((h) => drawEntry(words[h.index]!, h.score)));
-}
-
-function clearResults() {
-  for (const id of ["semantic", "keyword"]) $(id).replaceChildren();
-  for (const id of ["weak", "none"]) $(id).hidden = true;
-}
-
-function drawKeyword(query: string) {
-  const hits = keywordIndex.search(query, SHOWN);
-  $("keyword").replaceChildren(...hits.map((h) => drawEntry(words[h.index]!)));
-  $("none").hidden = hits.length > 0;
-}
-
-// --------------------------------------------------------------- searching
-
-let worker: Worker | undefined;
-let latest = 0;
-let latestQuery = "";
-let modelReady = false;
-const cache = new Map<string, Float32Array>();
-
-function startWorker(): Worker {
-  const w = new Worker(new URL("./worker.ts", import.meta.url), { type: "module" });
-  w.onmessage = async ({ data }: MessageEvent<FromWorker>) => {
-    if (data.type === "progress") {
-      if (modelReady) return;
-      progress = data.percent;
-      setState(progress >= 100 ? "starting" : "loading");
-      return;
-    }
-    if (data.type === "error") {
-      console.error(data.message);
-      if (data.id === latest || !modelReady) setState("failed");
-      return;
-    }
-    const firstAnswer = !modelReady;
-    modelReady = true;
-    lastMs = Math.round(data.ms);
-    // The text changed during the download: search for what is written now.
-    if (firstAnswer && data.id !== latest) return void search(input.value);
-    // Answers to older keystrokes arrive late: only the latest one counts.
-    if (data.id !== latest) return;
-    // Not input.value: the text may have changed while the model was working.
-    cache.set(latestQuery, data.vector);
-    await show(data.vector, data.id);
-    setState("ready");
-  };
-  w.onerror = () => setState("failed");
-  return w;
-}
-
-async function show(query: Float32Array, id: number) {
-  const all = await vectors;
-  if (id !== latest) return;
-  drawSemantic(semanticSearch(query, all.subarray(0, meta.words * meta.dim), SHOWN));
-}
-
-async function search(raw: string) {
-  const query = raw.trim();
-  const id = ++latest;
-  latestQuery = query;
-  if (!query) {
-    clearResults();
-    if (state !== "loading" && state !== "starting") setState(modelReady ? "ready" : "idle");
-    return;
-  }
-  drawKeyword(query);
-
-  const example = ALL_EXAMPLES.indexOf(query);
-  if (example >= 0) {
-    const start = (meta.words + example) * meta.dim;
-    await show((await vectors).subarray(start, start + meta.dim), id);
-    if (id === latest) setState(modelReady ? "ready" : "idle");
-    return;
-  }
-  const known = cache.get(query);
-  if (known) {
-    await show(known, id);
-    if (id === latest) setState("ready");
-    return;
-  }
-  // Nothing on screen may look like an answer to a question it did not receive.
-  drawSemantic([]);
-  setState(modelReady ? "thinking" : state === "loading" ? "loading" : "starting");
-  worker ??= startWorker();
-  worker.postMessage({ id, text: query } satisfies ToWorker);
-}
-
-// ------------------------------------------------------------------ events
-
-let timer = 0;
-input.addEventListener("input", () => {
-  clearTimeout(timer);
-  markExample();
-  // Before the model exists, wait for Enter: typing one letter should not cost a 140 MB download.
-  if (modelReady) {
-    timer = window.setTimeout(() => void search(input.value), 250);
-  } else {
-    latest++; // results of the previous phrase must not sit under the new one
-    clearResults();
-  }
-});
-$<HTMLFormElement>("form").addEventListener("submit", (e) => {
-  e.preventDefault();
-  clearTimeout(timer);
-  void search(input.value);
-});
-retry.addEventListener("click", () => {
-  worker?.terminate();
-  worker = undefined;
-  void search(input.value);
-});
-$("lang").addEventListener("click", () => {
-  const wasExample = ALL_EXAMPLES.includes(input.value);
-  lang = lang === "pt" ? "en" : "pt";
-  drawTexts();
-  if (wasExample) pick(EXAMPLES[lang][0]!);
-});
-
-function markExample() {
-  for (const b of document.querySelectorAll<HTMLButtonElement>("#examples button")) {
-    b.setAttribute("aria-pressed", String(b.textContent === input.value));
-  }
-}
-
-function pick(example: string) {
-  clearTimeout(timer);
-  input.value = example;
-  markExample();
-  void search(example);
+function drawButtons() {
+  const play = mode === "play";
+  show("start", play && round.demo);
+  show("next", play && !round.demo && round.won);
+  show("hint", play && !round.demo && !round.won);
+  show("skip", play && !round.demo && !round.won);
+  show("score", play && score > 0);
+  $("score").textContent = t().score(score);
+  input.readOnly = play && (round.demo || round.won);
+  document.body.classList.toggle("playing", play && !round.demo);
 }
 
 function drawTexts() {
   document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
   document.title = t().title;
-  for (const el of document.querySelectorAll<HTMLElement>("[data-t]")) {
-    el.textContent = t()[el.dataset.t as "title"];
-  }
-  input.placeholder = t().placeholder;
-  $("lang").textContent = t().switchTo;
-  $("lang").lang = lang === "pt" ? "en" : "pt-BR";
-  $("weak").textContent = t().weak(words.length);
-  $("numbers").textContent = t().numbers(questions, words.length);
-  for (const [id, share] of [["share-sense", results.semantic.top5], ["share-words", results.keyword.top5]] as const) {
+  document.querySelector<HTMLMetaElement>("meta[name=description]")!.content = t().description;
+  for (const el of document.querySelectorAll<HTMLElement>("[data-t]")) el.textContent = t()[el.dataset.t as "title"];
+  $("modes").setAttribute("aria-label", t().modes);
+  $("langs").setAttribute("aria-label", t().languages);
+  for (const b of document.querySelectorAll<HTMLButtonElement>("#langs button")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+  for (const b of document.querySelectorAll<HTMLButtonElement>("#modes button")) b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
+  const play = mode === "play";
+  document.body.dataset.mode = mode;
+  $("headline").textContent = play ? t().playHeadline : t().findHeadline;
+  $("intro").textContent = play ? t().playIntro : t().findIntro;
+  $("label").textContent = play ? t().playLabel : t().findLabel;
+  input.placeholder = play ? t().playPlaceholder : t().findPlaceholder;
+  $("guess-title").textContent = play ? t().guesses : t().results;
+  const { results } = dictionary();
+  $("weak").textContent = t().weak(results.words);
+  $("numbers").textContent = t().numbers(results.questions, results.words);
+  for (const [id, share] of [["share-ai", results.semanticTop5], ["share-common", results.keywordTop5]] as const) {
     $(id).textContent = `${Math.round(share * 100)}%`;
     $(id).style.setProperty("--v", String(share));
   }
+}
+
+function clearAnswer() {
+  $("guesses").replaceChildren();
+  $("broken").textContent = "";
+  $("hint-text").textContent = "";
+  for (const id of ["weak", "won"]) show(id, false);
+  show("heat", mode === "play");
+  if (mode === "play") drawHeat(undefined);
+}
+
+// --------------------------------------------------------------- searching
+
+async function rankAll(text: string): Promise<Hit[] | undefined> {
+  const asked = turn;
+  const dict = dictionary();
+  const all = await dict.vectors; // also preloads the examples
+  const vector = await ai.embed(text);
+  // Discarded if the screen changed or the visitor kept typing meanwhile.
+  if (asked !== turn || input.value.trim() !== text) return undefined;
+  return semanticSearch(vector, all, dict.entries.length);
+}
+
+async function guess(text: string) {
+  if (round.won) return;
+  const broken = brokenRules(text, round.word, round.forbidden);
+  $("broken").textContent = broken.length ? t().broken([...new Set(broken)].join(", ")) : "";
+  if (!text || broken.length) {
+    drawGuesses([]);
+    drawHeat(undefined);
+    return;
+  }
+  const ranking = await rankAll(text);
+  if (!ranking) return;
+  const dict = dictionary();
+  const inGame = ranking.filter((h) => dict.pool.has(h.index));
+  const answer = dict.entries.findIndex((e) => e.word === round.word);
+  const rank = inGame.findIndex((h) => h.index === answer) + 1;
+  drawGuesses(inGame.slice(0, GUESSES), answer);
+  drawHeat(rank);
+  if (rank <= GUESSES && (!round.demo || text === DEMO[lang].phrase)) win(text);
+}
+
+function win(text: string) {
+  clearTimeout(timer);
+  round.won = true;
+  if (!round.demo) score++;
+  $("won-text").textContent = t().won(countWords(text));
+  const common = dictionary().keyword.search(text, 1)[0];
+  const commonWord = common && dictionary().entries[common.index]!.word;
+  $("common").textContent = !commonWord ? t().common.none : commonWord === round.word ? t().common.first : t().common.other(commonWord);
+  $("hint-text").textContent = "";
+  show("won", true);
+  show("heat", false);
+  drawButtons();
+  if (!round.demo) $("next").focus({ preventScroll: true });
+}
+
+async function find(text: string) {
+  if (!text) return clearAnswer();
+  const ranking = await rankAll(text);
+  if (!ranking) return;
+  show("weak", ranking[0]!.score < WEAK);
+  drawGuesses(ranking.slice(0, 5));
+}
+
+const search = () => void (mode === "play" ? guess(input.value.trim()) : find(input.value.trim()));
+
+// ------------------------------------------------------------------ rounds
+
+function shuffledDeck(): Round[] {
+  const cards = dictionary().meta.game.filter((g) => g.word !== DEMO[lang].word).map((g) => ({ ...g, demo: false, won: false }));
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cards[i], cards[j]] = [cards[j]!, cards[i]!];
+  }
+  return cards;
+}
+
+function nextRound() {
+  turn++;
+  clearTimeout(timer);
+  if (!deck.length) deck = shuffledDeck();
+  round = deck.pop()!;
+  input.value = "";
+  clearAnswer();
+  drawRound();
+  drawModel();
+  $("card").animate([{ transform: "translateY(-14px) rotate(-1.5deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 380, easing: "cubic-bezier(.2,.8,.2,1)" });
+  input.focus({ preventScroll: true });
+}
+
+/** Types the example by itself, guessing again after every word. No model needed. */
+async function playDemo() {
+  const mine = ++turn;
+  const { word, phrase } = DEMO[lang];
+  const card = dictionary().meta.game.find((g) => g.word === word)!;
+  round = { ...card, demo: true, won: false };
+  input.value = "";
+  clearAnswer();
+  drawRound();
+  drawModel();
+  await dictionary().vectors;
+  const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  await pause(900);
+  const steps = demoSteps(lang);
+  for (const step of steps) {
+    while (input.value.length < step.length) {
+      if (mine !== turn) return;
+      input.value = phrase.slice(0, input.value.length + 1);
+      await pause(45);
+    }
+    if (mine !== turn) return;
+    await guess(step);
+    await pause(260);
+  }
+}
+
+function openMode() {
+  clearTimeout(timer);
+  drawTexts();
+  show("examples-box", mode === "find");
+  if (mode === "play") return void (ai.state === "ready" ? nextRound() : playDemo());
+  turn++;
+  const examples = findExamples(lang);
   $("examples").replaceChildren(
-    ...EXAMPLES[lang].map((text) => {
+    ...examples.map((text) => {
       const li = document.createElement("li");
-      const b = document.createElement("button");
-      b.type = "button";
-      b.textContent = text;
-      b.addEventListener("click", () => pick(text));
+      const b = Object.assign(document.createElement("button"), { type: "button", textContent: text });
+      b.addEventListener("click", () => {
+        clearTimeout(timer);
+        input.value = text;
+        search();
+      });
       li.append(b);
       return li;
     }),
   );
-  markExample();
-  drawStatus();
+  clearAnswer();
+  drawButtons();
+  drawModel();
+  input.value = examples[0]!;
+  search();
 }
 
-drawTexts();
-pick(EXAMPLES[lang][0]!);
+// ------------------------------------------------------------------ events
+
+ai.onState = () => {
+  if (!round) return;
+  drawModel();
+};
+
+input.addEventListener("input", () => {
+  clearTimeout(timer);
+  // Before the model exists, "find" waits for Enter: one letter should not cost a 140 MB download.
+  if (mode === "find" && ai.state === "off") {
+    clearAnswer();
+    return;
+  }
+  timer = window.setTimeout(search, 200);
+});
+input.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" || e.isComposing) return;
+  e.preventDefault();
+  clearTimeout(timer);
+  search();
+});
+$<HTMLFormElement>("form").addEventListener("submit", (e) => e.preventDefault());
+$("start").addEventListener("click", () => {
+  ai.start();
+  nextRound();
+});
+$("next").addEventListener("click", nextRound);
+$("skip").addEventListener("click", nextRound);
+$("hint").addEventListener("click", () => {
+  $("hint-text").textContent = t().hintText(round.hint);
+  input.focus({ preventScroll: true });
+});
+$("retry").addEventListener("click", () => ai.retry());
+$("modes").addEventListener("click", (e) => {
+  const next = (e.target as HTMLElement).closest<HTMLElement>("[data-mode]")?.dataset.mode as Mode | undefined;
+  if (!next || next === mode) return;
+  mode = next;
+  openMode();
+});
+$("langs").addEventListener("click", (e) => {
+  const next = (e.target as HTMLElement).closest<HTMLElement>("[data-lang]")?.dataset.lang as Lang | undefined;
+  if (!next || next === lang) return;
+  lang = next;
+  localStorage.setItem("lang", lang);
+  deck = [];
+  openMode();
+});
+
+// The first screen always explains itself with the demo.
+round = { word: "", forbidden: [], hint: "", demo: true, won: false };
+openMode();

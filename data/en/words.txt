@@ -1,0 +1,283 @@
+# word | class | definition
+# Original definitions, written for this project. One entry per line.
+
+# feelings
+melancholy|noun|deep and lasting sadness, often with no clear cause
+longing|noun|aching wish for a person, place or time that is gone
+nostalgia|noun|sweet and painful attachment to memories of the past
+anguish|noun|tightness in the chest caused by distress or uncertainty
+euphoria|noun|intense, overflowing joy that is hard to contain
+boredom|noun|weariness of finding nothing interesting to do
+grudge|noun|resentment kept against someone for a long time
+envy|noun|bitterness at the happiness or success of others
+jealousy|noun|fear of losing a loved one's affection to a rival
+remorse|noun|pain in the conscience for having done wrong
+shame|noun|discomfort of feeling exposed or judged
+pride|noun|satisfaction with one's own worth or achievements
+gratitude|noun|appreciation for a kindness received
+hope|noun|trust that something good will happen
+despair|noun|total loss of faith in any way out
+serenity|noun|inner calm that is not easily shaken
+relief|noun|good feeling when a pain or worry ends
+empathy|noun|ability to put yourself in another person's place and feel what they feel
+compassion|noun|sorrow for the suffering of others with a wish to help
+contempt|noun|feeling that someone deserves no respect or attention
+tenderness|noun|gentle and delicate affection
+passion|noun|intense love that takes over the mind
+terror|noun|extreme fear that paralyses
+anxiety|noun|unease about something that has not happened yet
+frustration|noun|disappointment at not getting what was expected
+outrage|noun|anger caused by an injustice
+loneliness|noun|state of feeling without company
+admiration|noun|respect and delight at someone's qualities
+apathy|noun|lack of interest or emotion about everything
+ecstasy|noun|pleasure so great it seems to lift a person out of the world
+grief|noun|pain that follows the death of someone dear
+enthusiasm|noun|energy and eagerness for something you enjoy
+disgust|noun|physical repulsion at something dirty or unpleasant
+surprise|noun|reaction to something that was not expected
+homesickness|noun|sadness of being far from where you grew up
+
+# personality
+stubborn|adj.|who insists on their own idea even when wrong
+chatterbox|noun|person who talks without stopping
+shy|adj.|who finds it hard to open up in front of other people
+generous|adj.|who likes to give and share what they have
+miser|noun|person obsessed with keeping money who hates to spend it
+arrogant|adj.|who feels superior and treats others with disdain
+humble|adj.|who knows their own limits and does not show off
+lazy|adj.|who avoids any effort or work
+brave|adj.|who faces danger despite being afraid
+coward|noun|person who runs away from danger or responsibility
+naive|adj.|who believes everything and does not notice bad intentions
+cunning|adj.|who uses cleverness to get what they want
+hypocrite|noun|person who pretends to have virtues they lack
+punctual|adj.|who always arrives at the agreed time
+clumsy|adj.|who is always dropping, breaking or bumping into things by accident
+perfectionist|noun|person never satisfied while one detail is out of place
+impulsive|adj.|who acts without thinking about the consequences
+long-winded|adj.|who uses too many words to say very little
+laconic|adj.|who expresses themselves in very few words
+resilient|adj.|who recovers after going through hard times
+sceptic|noun|person who doubts until they see proof
+selfless|adj.|who puts the good of others above their own
+selfish|adj.|who only thinks of themselves
+curious|adj.|who wants to know and discover
+grumpy|adj.|who complains about everything and is always in a bad mood
+charismatic|adj.|who naturally attracts and charms people
+introvert|noun|person who recharges by being alone
+hospitable|adj.|who gives a warm welcome to people who come to their home
+suck-up|noun|person who flatters the boss to gain an advantage
+gossip|noun|person who spreads stories about other people's lives
+procrastinator|noun|person who leaves for later what should be done now
+vain|adj.|who cares too much about their own appearance
+
+# fears and health
+claustrophobia|noun|fear of closed or tight spaces
+acrophobia|noun|fear of heights
+arachnophobia|noun|fear of spiders
+agoraphobia|noun|fear of open or crowded places
+insomnia|noun|difficulty falling or staying asleep
+amnesia|noun|partial or total loss of memory
+migraine|noun|strong headache with nausea and sensitivity to light
+vertigo|noun|sensation that everything is spinning around you
+fever|noun|body temperature above normal
+allergy|noun|exaggerated reaction of the body to a harmless substance
+scar|noun|mark left on the skin after a wound heals
+hangover|noun|feeling sick the day after drinking too much alcohol
+hypochondria|noun|unhealthy worry about always being ill
+sleepwalking|noun|walking or acting while asleep
+short-sightedness|noun|difficulty seeing things that are far away
+anaesthesia|noun|loss of feeling induced for surgery
+epidemic|noun|disease that spreads quickly through many people
+vaccine|noun|preparation that teaches the body to defend itself from a disease
+fracture|noun|break in a bone
+cramp|noun|sudden and painful tightening of a muscle
+hiccup|noun|repeated spasm of the diaphragm that makes a little sound in the throat
+yawn|noun|involuntary opening of the mouth from sleepiness
+dark circles|noun|shadows under the eyes
+
+# nature and weather
+dawn|noun|light that appears in the sky before the sun rises
+dusk|noun|faint light in the sky just after sunset
+fog|noun|low cloud that makes it hard to see near the ground
+drizzle|noun|fine and steady rain
+storm|noun|violent rain with wind, lightning and thunder
+thunder|noun|loud boom heard after lightning
+dew|noun|droplets of water that cover plants in the morning
+hail|noun|lumps of ice that fall from the sky
+rainbow|noun|coloured arc in the sky when there is sun and rain
+tide|noun|rise and fall of the sea level
+current|noun|strong movement of water in a river or sea
+earthquake|noun|shaking of the ground caused by moving plates
+volcano|noun|mountain from which lava comes out of the Earth
+avalanche|noun|mass of snow sliding down a mountain
+desert|noun|very dry region with almost no rain or plants
+oasis|noun|place with water and plants in the middle of the sand
+cliff|noun|high and steep rock face
+spring|noun|point where water comes out of the ground and a river begins
+waterfall|noun|water of a river dropping from a high rock
+island|noun|land surrounded by water on all sides
+drought|noun|long period without rain
+flood|noun|overflow of a river that covers the town
+breeze|noun|light and pleasant wind
+hurricane|noun|giant storm with winds spinning around an eye
+eclipse|noun|moment when one celestial body hides the light of another
+comet|noun|body of ice that forms a bright tail near the Sun
+gravity|noun|force that pulls bodies together and keeps us on the ground
+hibernation|noun|deep sleep of some animals during winter
+metamorphosis|noun|complete change of form, like a caterpillar into a butterfly
+camouflage|noun|disguise that lets a creature blend into its surroundings
+fossil|noun|remains of a very old living thing preserved in rock
+
+# house and objects
+umbrella|noun|object opened over the head to avoid getting wet
+glasses|noun|pair of lenses worn on the face to see better
+fridge|noun|appliance that keeps food cold
+lamp|noun|small light that stands on a table or bedside
+mirror|noun|smooth surface that reflects the image of whoever looks
+pillow|noun|cushion where the head rests to sleep
+alarm clock|noun|clock that rings at a set time to wake you
+scissors|noun|two-bladed tool used to cut paper or fabric
+hammer|noun|tool used to hit nails
+stairs|noun|series of steps for going up or down
+key|noun|piece of metal that opens and closes a lock
+padlock|noun|portable lock for gates and suitcases
+broom|noun|long-handled tool used to sweep
+saucepan|noun|metal container used for cooking
+sieve|noun|utensil with tiny holes that separates fine from coarse
+corkscrew|noun|tool used to open bottles of wine
+compass|noun|instrument whose needle points north
+thermometer|noun|instrument that measures temperature
+magnifying glass|noun|hand-held lens that makes things look bigger
+telescope|noun|instrument for observing distant stars
+microscope|noun|instrument for seeing things too small for the eye
+hourglass|noun|timer in which sand runs from one glass to another
+needle|noun|thin pointed stick with a hole for the thread
+lighter|noun|pocket device that makes a flame
+backpack|noun|bag carried on the back
+makeshift|adj.|put together in a hurry with whatever is at hand
+walking stick|noun|stick a person leans on to walk
+hammock|noun|cloth hung by its ends where you lie down to rest
+jigsaw|noun|game of fitting pieces together to form a picture
+safe|noun|reinforced box for money and valuables
+
+# people and jobs
+baker|noun|person who makes and sells bread
+firefighter|noun|person who puts out fires and does rescues
+postman|noun|person who delivers letters and parcels
+vet|noun|doctor for animals
+bricklayer|noun|person who builds walls and houses
+electrician|noun|person who installs and fixes wires and sockets
+plumber|noun|person who fixes pipes and leaks
+translator|noun|person who turns a text from one language into another
+archaeologist|noun|person who digs to study ancient peoples
+astronomer|noun|person who studies stars and planets
+judge|noun|person who decides cases in a court
+lawyer|noun|person who defends clients in court
+journalist|noun|person who investigates and tells the news
+tailor|noun|person who makes and adjusts clothes
+gardener|noun|person who looks after plants and flower beds
+fisherman|noun|person who makes a living taking fish from the water
+waiter|noun|person who serves the tables in a restaurant
+psychologist|noun|person who cares for people's mind and behaviour
+street vendor|noun|seller who works on the pavement
+intern|noun|student who works to learn a profession
+pensioner|noun|person who stopped working because of age and receives a benefit
+heir|noun|person who receives the property of someone who died
+neighbour|noun|person who lives next door
+orphan|noun|child whose parents have died
+widow|noun|woman whose husband has died
+host|noun|person who receives guests at home
+stranger|noun|person who is not from the place and whom nobody knows
+witness|noun|person who saw an event and can say what happened
+accomplice|noun|person who helps another commit a crime
+namesake|noun|person who has the same name as another
+twins|noun|two children born at the same birth
+
+# money and work
+salary|noun|monthly payment for work
+debt|noun|amount owed to someone
+interest|noun|extra amount charged on a loan over time
+inflation|noun|general rise in prices that makes money worth less
+bankruptcy|noun|situation of a company that can no longer pay what it owes
+savings|noun|money kept for the future
+tip|noun|extra money given to someone for good service
+bribe|noun|money offered in secret to make someone act illegally
+haggle|verb|to insist on paying a lower price
+strike|noun|stoppage of work to demand rights
+dismissal|noun|end of a job decided by the company
+promotion|noun|move to a higher position at work
+deadline|noun|time limit to finish something
+tax|noun|compulsory amount paid to the government
+rent|noun|payment to use a house that belongs to someone else
+contract|noun|written agreement with rights and duties of both sides
+monopoly|noun|control of a market by a single company
+side job|noun|temporary work to earn some extra money
+
+# actions
+whisper|verb|to speak very softly
+shout|verb|to use the voice with full force
+nap|verb|to sleep lightly for a short time
+snore|verb|to make noise while breathing in your sleep
+stumble|verb|to hit your foot on something and almost fall
+dive|verb|to enter the water head first or go to the bottom
+hesitate|verb|to be slow to act for lack of certainty
+procrastinate|verb|to put off a task again and again
+lie|verb|to say what you know is not true
+betray|verb|to break someone's trust or faithfulness
+forgive|verb|to stop holding resentment for an offence
+confide|verb|to tell someone what was weighing on your heart
+flatter|verb|to praise too much to get something
+plagiarise|verb|to copy someone else's work and say it is yours
+memorise|verb|to learn word by word by heart
+improvise|verb|to do something on the spot, without preparation
+sneeze|verb|to push air out of the nose suddenly and hard
+stutter|verb|to speak repeating syllables, with difficulty
+flirt|verb|to show romantic interest with looks and talk
+emigrate|verb|to leave your own country to live in another
+exaggerate|verb|to present something as bigger than it is
+recycle|verb|to turn rubbish into material that can be used again
+hack|verb|to break into a computer system by exploiting flaws
+regret|verb|to wish you had not done something
+stretch|verb|to extend the body after waking up
+daydream|verb|to let your thoughts travel while awake
+
+# ideas and language
+utopia|noun|perfect society that only exists in the imagination
+dystopia|noun|imagined future in which society is oppressive and dark
+democracy|noun|government in which the people choose their representatives
+dictatorship|noun|government in which one person holds power and there is no freedom
+paradox|noun|idea that seems to contradict itself
+irony|noun|saying the opposite of what you think to criticise or be funny
+metaphor|noun|implied comparison that uses one thing to speak of another
+euphemism|noun|soft expression used instead of a harsh word
+synonym|noun|word with a meaning similar to another
+antonym|noun|word with a meaning opposite to another
+palindrome|noun|word that is the same when read from back to front
+hypothesis|noun|provisional explanation that still needs to be tested
+coincidence|noun|events that match by chance
+destiny|noun|what would be written to happen to each person
+karma|noun|belief that everything you do comes back to you
+prejudice|noun|judgement formed before knowing
+taboo|noun|subject forbidden or avoided by a society
+superstition|noun|unfounded belief that certain things bring good or bad luck
+anonymity|noun|condition of someone who does not reveal their name
+privacy|noun|right to keep your personal life away from others
+bureaucracy|noun|excess of paperwork and rules that slows down any request
+epiphany|noun|sudden understanding of something important
+déjà vu|noun|impression of having already lived the same scene before
+serendipity|noun|happy discovery made by accident
+ephemeral|adj.|that lasts a very short time
+ineffable|adj.|that cannot be described in words
+obsolete|adj.|that became outdated and fell out of use
+ambiguous|adj.|that can be understood in more than one way
+unprecedented|adj.|that has never happened before
+cliché|noun|idea repeated so often that it lost its charm
+spoiler|noun|reveal of the ending of a story to someone who has not seen it
+alibi|noun|proof that someone was elsewhere at the time of the crime
+rumour|noun|news that spreads from mouth to mouth without confirmation
+secret|noun|something hidden and not told
+nickname|noun|informal name by which someone is called
+riddle|noun|puzzling question that is hard to solve
+maze|noun|path full of turns in which it is easy to get lost

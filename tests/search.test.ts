@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
-import { parseEval, parseWords } from "../src/data.ts";
-import { ALL_EXAMPLES } from "../src/examples.ts";
-import meta from "../src/index-meta.json";
-import { indexHash } from "../src/model.ts";
+import { LANGS, parseEval, parseGame, parseWords } from "../src/data.ts";
+import { DEMO, precomputed } from "../src/examples.ts";
+import { brokenRules, heat } from "../src/game.ts";
+import { indexHash, type IndexMeta } from "../src/model.ts";
 import { fuse, KeywordIndex, semanticSearch, tokenize } from "../src/search.ts";
 
 const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
@@ -51,25 +51,57 @@ describe("fuse", () => {
   });
 });
 
-describe("data files", () => {
-  const words = parseWords(read("data/words.txt"));
+describe("game rules", () => {
+  const forbidden = ["beber", "festa", "cabeça"];
+
+  test("blocks the answer and the forbidden words, in other forms and without accents", () => {
+    expect(brokenRules("fiquei de ressaca", "ressaca", forbidden)).toEqual(["ressaca"]);
+    expect(brokenRules("depois das FESTAS, a cabeca", "ressaca", forbidden)).toEqual(["FESTAS", "cabeca"]);
+    expect(brokenRules("procrastinador", "procrastinar", [])).toEqual(["procrastinador"]);
+    expect(brokenRules("the cork is stuck", "corkscrew", [])).toEqual(["cork"]);
+  });
+
+  test("does not block innocent words that only look similar", () => {
+    expect(brokenRules("primeiro emprego", "estagiário", ["empresa"])).toEqual([]);
+    expect(brokenRules("acordei mal por causa da cerveja", "ressaca", forbidden)).toEqual([]);
+  });
+
+  test("heat goes from 0 in last place to 1 in first", () => {
+    expect(heat(1, 54)).toBe(1);
+    expect(heat(54, 54)).toBeCloseTo(0);
+    expect(heat(5, 54)).toBeGreaterThan(heat(20, 54));
+  });
+});
+
+describe.each(LANGS)("data files: %s", (lang) => {
+  const words = parseWords(read(`data/${lang}/words.txt`));
+  const game = parseGame(read(`data/${lang}/game.txt`));
+  const meta: IndexMeta = JSON.parse(read(`src/generated/${lang}-index.json`));
   const known = new Set(words.map((w) => w.word));
 
   test("no duplicated words", () => expect(known.size).toBe(words.length));
 
-  test("every accepted answer exists in the dictionary", () => {
-    for (const c of parseEval(read("data/eval.txt"))) {
+  test("every accepted answer and every game word exists in the dictionary", () => {
+    for (const c of parseEval(read(`data/${lang}/eval.txt`))) {
       for (const a of c.accepted) expect(known, c.query).toContain(a);
     }
+    for (const g of game) expect(known).toContain(g.word);
   });
 
-  test("the vectors were built from the current words (if not: npm run index)", () => {
-    const bytes = readFileSync(new URL("../public/index.bin", import.meta.url)).byteLength;
-    expect(meta.dataHash).toBe(indexHash(words, ALL_EXAMPLES));
-    expect(bytes).toBe((words.length + ALL_EXAMPLES.length) * meta.dim * 4);
+  test("the index was built from the current data (if not: npm run index)", () => {
+    const bytes = readFileSync(new URL(`../public/${lang}.bin`, import.meta.url)).byteLength;
+    expect(meta.dataHash).toBe(indexHash(lang, words, game, precomputed(lang)));
+    expect(bytes).toBe((words.length + meta.precomputed.length) * meta.dim * 4);
   });
 
-  test("a malformed line is reported, not silently skipped", () => {
-    expect(() => parseWords("triste|adj.")).toThrow(/Bad dictionary line/);
+  test("every round can be won: its hint follows the rules", () => {
+    expect(meta.game.length).toBeGreaterThan(30);
+    for (const g of meta.game) expect(brokenRules(g.hint, g.word, g.forbidden), g.word).toEqual([]);
+    expect(meta.game.map((g) => g.word)).toContain(DEMO[lang].word);
   });
+});
+
+test("a malformed line is reported, not silently skipped", () => {
+  expect(() => parseWords("triste|adj.")).toThrow(/Bad dictionary line/);
+  expect(() => parseGame("triste|feliz")).toThrow(/Bad game line/);
 });

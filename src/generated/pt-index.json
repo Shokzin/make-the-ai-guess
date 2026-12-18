@@ -1,0 +1,548 @@
+{
+  "model": "Xenova/paraphrase-multilingual-MiniLM-L12-v2",
+  "dim": 384,
+  "words": 273,
+  "precomputed": [
+    "picada",
+    "picada no",
+    "picada no braço",
+    "picada no braço que",
+    "picada no braço que protege",
+    "picada no braço que protege contra",
+    "picada no braço que protege contra a",
+    "picada no braço que protege contra a gripe",
+    "medo de ficar preso em lugar apertado",
+    "bolinhas de gelo no telhado",
+    "contaram o fim do filme",
+    "triste"
+  ],
+  "pool": [
+    "gambiarra",
+    "ressaca",
+    "saudade",
+    "ciúme",
+    "cafuné",
+    "preguiçoso",
+    "avarento",
+    "fofoqueiro",
+    "tagarela",
+    "pontual",
+    "desastrado",
+    "claustrofobia",
+    "insônia",
+    "amnésia",
+    "alergia",
+    "vacina",
+    "cicatriz",
+    "soluço",
+    "terremoto",
+    "arco-íris",
+    "granizo",
+    "vulcão",
+    "enchente",
+    "neblina",
+    "guarda-chuva",
+    "despertador",
+    "espelho",
+    "geladeira",
+    "bússola",
+    "saca-rolhas",
+    "encanador",
+    "veterinário",
+    "bombeiro",
+    "garçom",
+    "estagiário",
+    "xará",
+    "inflação",
+    "pechinchar",
+    "suborno",
+    "greve",
+    "gorjeta",
+    "sussurrar",
+    "cochilar",
+    "bocejo",
+    "plagiar",
+    "procrastinar",
+    "spoiler",
+    "déjà-vu",
+    "superstição",
+    "burocracia",
+    "palíndromo",
+    "labirinto",
+    "camuflagem",
+    "metamorfose"
+  ],
+  "game": [
+    {
+      "word": "gambiarra",
+      "forbidden": [
+        "conserto",
+        "improviso",
+        "jeito",
+        "provisório"
+      ],
+      "hint": "arrumei com fita adesiva e arame"
+    },
+    {
+      "word": "ressaca",
+      "forbidden": [
+        "beber",
+        "álcool",
+        "festa",
+        "cabeça"
+      ],
+      "hint": "acordei enjoado porque exagerei na cerveja ontem"
+    },
+    {
+      "word": "saudade",
+      "forbidden": [
+        "falta",
+        "sentir",
+        "longe",
+        "passado"
+      ],
+      "hint": "vontade de rever quem foi embora"
+    },
+    {
+      "word": "ciúme",
+      "forbidden": [
+        "amor",
+        "namorado",
+        "rival",
+        "perder"
+      ],
+      "hint": "não gosto quando minha esposa conversa com outro homem"
+    },
+    {
+      "word": "cafuné",
+      "forbidden": [
+        "cabeça",
+        "cabelo",
+        "carinho",
+        "dedos"
+      ],
+      "hint": "mexer nos fios de quem a gente gosta"
+    },
+    {
+      "word": "preguiçoso",
+      "forbidden": [
+        "trabalho",
+        "esforço",
+        "dormir",
+        "sofá"
+      ],
+      "hint": "não quer fazer nada o dia inteiro"
+    },
+    {
+      "word": "avarento",
+      "forbidden": [
+        "dinheiro",
+        "gastar",
+        "guardar",
+        "economizar"
+      ],
+      "hint": "rico que não paga nem um café para ninguém"
+    },
+    {
+      "word": "fofoqueiro",
+      "forbidden": [
+        "fofoca",
+        "vida",
+        "falar",
+        "segredo"
+      ],
+      "hint": "conta para todo mundo o que os vizinhos fazem"
+    },
+    {
+      "word": "pontual",
+      "forbidden": [
+        "hora",
+        "atraso",
+        "chegar",
+        "relógio"
+      ],
+      "hint": "marcou às oito, às oito está lá"
+    },
+    {
+      "word": "desastrado",
+      "forbidden": [
+        "derrubar",
+        "quebrar",
+        "cair",
+        "querer"
+      ],
+      "hint": "deixa tudo escapar da mão"
+    },
+    {
+      "word": "claustrofobia",
+      "forbidden": [
+        "medo",
+        "fechado",
+        "lugar",
+        "apertado"
+      ],
+      "hint": "pânico dentro do elevador"
+    },
+    {
+      "word": "insônia",
+      "forbidden": [
+        "dormir",
+        "sono",
+        "noite",
+        "acordado"
+      ],
+      "hint": "fico rolando na cama até de manhã"
+    },
+    {
+      "word": "amnésia",
+      "forbidden": [
+        "memória",
+        "lembrar",
+        "esquecer",
+        "perda"
+      ],
+      "hint": "não sei mais quem eu sou nem meu nome"
+    },
+    {
+      "word": "alergia",
+      "forbidden": [
+        "corpo",
+        "reação",
+        "pele",
+        "espirro"
+      ],
+      "hint": "não posso comer amendoim"
+    },
+    {
+      "word": "vacina",
+      "forbidden": [
+        "doença",
+        "corpo",
+        "injeção",
+        "defesa"
+      ],
+      "hint": "picada no braço que protege contra a gripe"
+    },
+    {
+      "word": "cicatriz",
+      "forbidden": [
+        "pele",
+        "ferida",
+        "marca",
+        "sarar"
+      ],
+      "hint": "ficou um risco no joelho depois do corte"
+    },
+    {
+      "word": "soluço",
+      "forbidden": [
+        "garganta",
+        "barulho",
+        "diafragma",
+        "respirar"
+      ],
+      "hint": "bebi água rápido e fiquei dando pulinhos com \"hic\""
+    },
+    {
+      "word": "terremoto",
+      "forbidden": [
+        "terra",
+        "tremor",
+        "solo",
+        "placas"
+      ],
+      "hint": "o chão balançou e os prédios caíram"
+    },
+    {
+      "word": "arco-íris",
+      "forbidden": [
+        "cor",
+        "céu",
+        "chuva",
+        "sol"
+      ],
+      "hint": "faixas vermelha, amarela, verde e azul lá no alto"
+    },
+    {
+      "word": "granizo",
+      "forbidden": [
+        "gelo",
+        "pedra",
+        "chuva",
+        "céu"
+      ],
+      "hint": "bolinhas congeladas batendo no telhado"
+    },
+    {
+      "word": "vulcão",
+      "forbidden": [
+        "lava",
+        "montanha",
+        "Terra",
+        "fogo"
+      ],
+      "hint": "entrou em erupção e cobriu a cidade de cinzas"
+    },
+    {
+      "word": "enchente",
+      "forbidden": [
+        "água",
+        "rio",
+        "chuva",
+        "alagar"
+      ],
+      "hint": "a cidade ficou debaixo do temporal e os carros boiaram"
+    },
+    {
+      "word": "neblina",
+      "forbidden": [
+        "nuvem",
+        "ver",
+        "visão",
+        "chão"
+      ],
+      "hint": "fumaça branca na estrada de manhã cedo, dirija devagar"
+    },
+    {
+      "word": "guarda-chuva",
+      "forbidden": [
+        "molhar",
+        "cabeça",
+        "abrir",
+        "água"
+      ],
+      "hint": "levo na bolsa quando o tempo está feio"
+    },
+    {
+      "word": "despertador",
+      "forbidden": [
+        "relógio",
+        "acordar",
+        "hora",
+        "tocar"
+      ],
+      "hint": "alarme de manhã"
+    },
+    {
+      "word": "espelho",
+      "forbidden": [
+        "reflexo",
+        "imagem",
+        "olhar",
+        "ver"
+      ],
+      "hint": "onde eu me vejo para fazer a barba"
+    },
+    {
+      "word": "geladeira",
+      "forbidden": [
+        "frio",
+        "comida",
+        "alimento",
+        "gelado"
+      ],
+      "hint": "onde fica o leite e a cerveja na cozinha"
+    },
+    {
+      "word": "bússola",
+      "forbidden": [
+        "norte",
+        "agulha",
+        "apontar",
+        "direção"
+      ],
+      "hint": "usada por marinheiros para não se perder no mar"
+    },
+    {
+      "word": "saca-rolhas",
+      "forbidden": [
+        "rolha",
+        "abrir",
+        "garrafa",
+        "vinho"
+      ],
+      "hint": "preciso disso para tomar um tinto no jantar"
+    },
+    {
+      "word": "veterinário",
+      "forbidden": [
+        "animal",
+        "médico",
+        "bicho",
+        "cuidar"
+      ],
+      "hint": "meu cachorro está doente, quem eu procuro?"
+    },
+    {
+      "word": "bombeiro",
+      "forbidden": [
+        "fogo",
+        "incêndio",
+        "apagar",
+        "resgate"
+      ],
+      "hint": "vem de caminhão vermelho com sirene quando a casa queima"
+    },
+    {
+      "word": "garçom",
+      "forbidden": [
+        "mesa",
+        "servir",
+        "restaurante",
+        "comida"
+      ],
+      "hint": "pago dez por cento para ele no bar"
+    },
+    {
+      "word": "estagiário",
+      "forbidden": [
+        "aprender",
+        "estudante",
+        "trabalho",
+        "empresa"
+      ],
+      "hint": "o novato da faculdade que ganha pouco no escritório"
+    },
+    {
+      "word": "xará",
+      "forbidden": [
+        "nome",
+        "mesmo",
+        "igual",
+        "chamar"
+      ],
+      "hint": "eu sou João e ele também é"
+    },
+    {
+      "word": "inflação",
+      "forbidden": [
+        "preço",
+        "aumento",
+        "dinheiro",
+        "caro"
+      ],
+      "hint": "o mercado pesa mais no bolso todo mês"
+    },
+    {
+      "word": "pechinchar",
+      "forbidden": [
+        "preço",
+        "pagar",
+        "barato",
+        "desconto"
+      ],
+      "hint": "negociar com o vendedor na feira"
+    },
+    {
+      "word": "suborno",
+      "forbidden": [
+        "dinheiro",
+        "ilegal",
+        "corrupção",
+        "propina"
+      ],
+      "hint": "deram uma nota para o fiscal fingir que não viu"
+    },
+    {
+      "word": "greve",
+      "forbidden": [
+        "trabalho",
+        "parar",
+        "direito",
+        "funcionário"
+      ],
+      "hint": "os ônibus não saem porque os motoristas protestam"
+    },
+    {
+      "word": "gorjeta",
+      "forbidden": [
+        "dinheiro",
+        "extra",
+        "serviço",
+        "garçom"
+      ],
+      "hint": "deixei dez por cento para quem me atendeu bem"
+    },
+    {
+      "word": "sussurrar",
+      "forbidden": [
+        "falar",
+        "baixo",
+        "voz",
+        "ouvido"
+      ],
+      "hint": "dizer pertinho para ninguém escutar"
+    },
+    {
+      "word": "cochilar",
+      "forbidden": [
+        "dormir",
+        "sono",
+        "leve",
+        "cama"
+      ],
+      "hint": "tirar uma soneca depois do almoço"
+    },
+    {
+      "word": "bocejo",
+      "forbidden": [
+        "boca",
+        "sono",
+        "abrir",
+        "cansaço"
+      ],
+      "hint": "aaaah, é contagioso quando alguém faz na aula chata"
+    },
+    {
+      "word": "plagiar",
+      "forbidden": [
+        "copiar",
+        "obra",
+        "autor",
+        "trabalho"
+      ],
+      "hint": "entregou o texto do colega como se fosse seu"
+    },
+    {
+      "word": "spoiler",
+      "forbidden": [
+        "final",
+        "história",
+        "filme",
+        "contar"
+      ],
+      "hint": "me falou quem morre no último episódio da série"
+    },
+    {
+      "word": "déjà-vu",
+      "forbidden": [
+        "vivido",
+        "cena",
+        "impressão",
+        "antes"
+      ],
+      "hint": "parece que isso já aconteceu comigo"
+    },
+    {
+      "word": "labirinto",
+      "forbidden": [
+        "caminho",
+        "perder",
+        "volta",
+        "saída"
+      ],
+      "hint": "corredores confusos onde morava o Minotauro"
+    },
+    {
+      "word": "camuflagem",
+      "forbidden": [
+        "cor",
+        "disfarce",
+        "ambiente",
+        "esconder"
+      ],
+      "hint": "roupa verde do exército na mata"
+    }
+  ],
+  "dataHash": "b8faeeed"
+}

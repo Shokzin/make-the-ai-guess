@@ -1,9 +1,9 @@
 {
-  "name": "reverse-dictionary-pt",
-  "version": "1.0.0",
+  "name": "make-the-ai-guess",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Describe a meaning, get the Portuguese word. Semantic search running entirely in the browser.",
+  "description": "A word game where you describe and an embedding model guesses, running entirely in the browser.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

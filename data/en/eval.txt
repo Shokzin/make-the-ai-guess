@@ -1,0 +1,84 @@
+# group | query | accepted answers (comma separated)
+# Written BEFORE running any model, and not edited to make the numbers look better.
+
+# paraphrase: describes the meaning with words that mostly do not appear in the definition
+paraphrase|feeling down all the time|melancholy
+paraphrase|I really miss someone who lives abroad|longing,homesickness
+paraphrase|remembering the good old days|nostalgia
+paraphrase|so happy I could jump|euphoria,ecstasy
+paraphrase|there is nothing to do here|boredom
+paraphrase|I still haven't forgiven her after all these years|grudge
+paraphrase|feeling guilty about what I did|remorse,regret
+paraphrase|understanding what a friend is going through|empathy,compassion
+paraphrase|nervous before an exam|anxiety
+paraphrase|crying at a funeral|grief
+paraphrase|he never shuts up|chatterbox,long-winded
+paraphrase|rich but never buys anything|miser
+paraphrase|never changes his mind|stubborn
+paraphrase|always leaves homework to the last minute|procrastinator,procrastinate
+paraphrase|blushes when strangers speak to him|shy,shame,introvert
+paraphrase|I'll believe it when I see it|sceptic
+paraphrase|spills coffee on everyone|clumsy
+paraphrase|panic in a lift|claustrophobia
+paraphrase|shaking on top of a tower|acrophobia
+paraphrase|awake until four in the morning|insomnia
+paraphrase|woke up and did not know who he was|amnesia
+paraphrase|feeling awful after last night's party|hangover
+paraphrase|got out of bed and wandered around without waking up|sleepwalking
+paraphrase|I can't read the board from the back of the class|short-sightedness
+paraphrase|the very start of the day|dawn
+paraphrase|when the evening gets dark|dusk
+paraphrase|I could not see the road, everything was white|fog
+paraphrase|little balls of ice hitting the roof|hail
+paraphrase|the buildings shook and collapsed|earthquake
+paraphrase|a lizard turning the colour of a leaf|camouflage
+paraphrase|so I don't get soaked in the street|umbrella
+paraphrase|finding which way to go when lost in the forest|compass
+paraphrase|fixed it with tape and wire|makeshift
+paraphrase|getting the cork out|corkscrew
+paraphrase|the sink is blocked, who do I call?|plumber
+paraphrase|my dog is sick, where do I take him?|vet
+paraphrase|everything in the supermarket costs more this year|inflation
+paraphrase|the company went bust|bankruptcy
+paraphrase|asking for a discount at the market|haggle
+paraphrase|they paid the inspector to look the other way|bribe
+paraphrase|the workers walked out|strike
+paraphrase|speaking in someone's ear so nobody hears|whisper,secret
+paraphrase|forty winks after lunch|nap
+paraphrase|he handed in his classmate's essay as his own|plagiarise
+paraphrase|getting it all off my chest|confide
+paraphrase|moving abroad for good|emigrate
+paraphrase|he told me how the film ends|spoiler
+paraphrase|I swear this has happened to me already|déjà vu
+paraphrase|suddenly it all made sense|epiphany
+paraphrase|gone in the blink of an eye|ephemeral
+paraphrase|nobody uses that any more|obsolete
+paraphrase|never walk under a ladder|superstition
+paraphrase|filling in ten forms to solve something simple|bureaucracy
+paraphrase|it has a double meaning|ambiguous
+
+# lexical: reuses words from the definition, so plain keyword search should do well
+lexical|fear of spiders|arachnophobia
+lexical|timer with sand|hourglass
+lexical|person who puts out fires|firefighter
+lexical|fine rain|drizzle
+lexical|person with the same name|namesake
+lexical|two children born together|twins
+lexical|land surrounded by water|island
+lexical|hand-held lens|magnifying glass
+lexical|strong headache|migraine
+lexical|person who saw the event|witness
+
+# portuguese: this dictionary is only in English
+portuguese|tristeza profunda|melancholy
+portuguese|medo de aranhas|arachnophobia
+portuguese|pessoa que não para de falar|chatterbox
+portuguese|não consigo dormir à noite|insomnia
+portuguese|ferramenta para bater pregos|hammer
+portuguese|dinheiro para corromper alguém|bribe
+portuguese|palavra igual de trás para frente|palindrome
+portuguese|quem conserta canos|plumber
+portuguese|subi de cargo no trabalho|promotion
+portuguese|dor de cabeça no dia seguinte à festa|hangover
+portuguese|carta que chega em casa, quem traz?|postman
+portuguese|descoberta boa feita por acaso|serendipity

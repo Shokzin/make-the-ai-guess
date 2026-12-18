@@ -3,64 +3,97 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Dicionário ao contrário</title>
-    <meta name="description" content="Descreva um significado e encontre a palavra. Busca por significado rodando inteira no navegador." />
-    <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect y='9' width='32' height='16' fill='%23ffe14d'/><text x='16' y='24' font-family='Georgia,serif' font-weight='700' font-size='24' text-anchor='middle' fill='%231c2340'>ɐ</text></svg>" />
+    <title>Adivinha, IA</title>
+    <meta name="description" content="Descreva a palavra sem dizer qual é. A IA tenta adivinhar enquanto você escreve." />
+    <meta name="theme-color" content="#14182b" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='4' y='2' width='24' height='28' rx='4' fill='%23ffd92e'/><rect x='9' y='9' width='14' height='5' fill='%2314182b'/><rect x='9' y='18' width='14' height='2' fill='%2314182b'/><rect x='9' y='22' width='9' height='2' fill='%2314182b'/></svg>" />
   </head>
-  <body>
+  <body data-mode="play">
     <header>
       <p class="name" data-t="title"></p>
-      <button type="button" id="lang"></button>
+      <div class="switch" id="modes" role="group">
+        <button type="button" data-mode="play" data-t="play"></button>
+        <button type="button" data-mode="find" data-t="find"></button>
+      </div>
+      <div class="switch" id="langs" role="group">
+        <button type="button" data-lang="pt" lang="pt-BR" aria-label="Português">PT</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      </div>
     </header>
 
     <main>
-      <section class="ask">
-        <h1 data-t="headline"></h1>
-        <p class="intro" data-t="intro"></p>
-        <form id="form" role="search">
-          <label for="q" data-t="label"></label>
-          <div class="field">
-            <input id="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" enterkeyhint="search" />
-            <button type="submit" class="primary" data-t="find"></button>
+      <div class="lead">
+        <h1 id="headline"></h1>
+        <p id="intro"></p>
+      </div>
+
+      <div class="stage">
+        <section class="yours">
+          <article class="card" id="card">
+            <p class="tag" id="demo-tag" data-t="demo"></p>
+            <h2 id="word"></h2>
+            <div class="rules">
+              <p data-t="forbidden"></p>
+              <ul id="forbidden"></ul>
+            </div>
+          </article>
+
+          <form id="form">
+            <label for="q" id="label"></label>
+            <textarea id="q" rows="2" maxlength="160" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></textarea>
+          </form>
+          <p class="broken" id="broken" role="alert"></p>
+
+          <div class="examples" id="examples-box">
+            <p data-t="examples"></p>
+            <ul id="examples"></ul>
           </div>
-        </form>
-        <div class="examples">
-          <p data-t="tryThese"></p>
-          <ul id="examples"></ul>
-        </div>
-        <div class="status">
-          <p id="status" role="status"></p>
-          <p id="percent" aria-hidden="true" hidden></p>
-          <progress id="bar" max="100" value="0" hidden></progress>
-          <button type="button" id="retry" class="primary" data-t="retry" hidden></button>
-        </div>
-      </section>
 
-      <p class="compare" data-t="compare"></p>
-      <section class="results" aria-live="polite">
-        <div class="col sense">
-          <h2 data-t="semantic"></h2>
-          <p class="hint" data-t="semanticHint"></p>
-          <p class="weak" id="weak" hidden></p>
-          <ol id="semantic"></ol>
-        </div>
-        <div class="col words">
-          <h2 data-t="keyword"></h2>
-          <p class="hint" data-t="keywordHint"></p>
-          <ol id="keyword"></ol>
-          <p class="none" id="none" data-t="none" hidden></p>
-        </div>
-      </section>
+          <div class="actions">
+            <button type="button" class="primary" id="start" data-t="start"></button>
+            <button type="button" class="primary" id="next" data-t="next"></button>
+            <button type="button" class="plain" id="hint" data-t="hint"></button>
+            <button type="button" class="plain" id="skip" data-t="skip"></button>
+            <span class="score" id="score"></span>
+          </div>
+          <p class="note" id="hint-text" role="status"></p>
+          <div class="model">
+            <p class="note" id="status" role="status"></p>
+            <p class="note" id="percent" aria-hidden="true"></p>
+            <progress id="bar" max="100" value="0" hidden></progress>
+            <button type="button" class="primary" id="retry" data-t="retry"></button>
+          </div>
+        </section>
 
-      <section class="numbers">
-        <h2 data-t="numbersTitle"></h2>
-        <p id="numbers"></p>
-        <dl>
-          <div><dt data-t="semantic"></dt><dd class="sense" id="share-sense"></dd></div>
-          <div><dt data-t="keyword"></dt><dd id="share-words"></dd></div>
-        </dl>
-        <p data-t="weakness"></p>
+        <section class="theirs">
+          <h2 id="guess-title"></h2>
+          <p class="weak" id="weak"></p>
+          <ol id="guesses"></ol>
+          <div class="heat" id="heat">
+            <div class="track"><span id="needle"></span></div>
+            <div class="ends" aria-hidden="true"><span data-t="cold"></span><span data-t="hot"></span></div>
+            <p id="rank"></p>
+          </div>
+          <div class="won" id="won" role="status">
+            <p id="won-text"></p>
+            <p class="note" id="common"></p>
+          </div>
+        </section>
+      </div>
+
+      <section class="about">
+        <div>
+          <h2 data-t="howTitle"></h2>
+          <p data-t="how"></p>
+          <p data-t="weakness"></p>
+        </div>
+        <div>
+          <p id="numbers"></p>
+          <dl>
+            <div><dt data-t="barAi"></dt><dd class="ai" id="share-ai"></dd></div>
+            <div><dt data-t="barCommon"></dt><dd id="share-common"></dd></div>
+          </dl>
+        </div>
       </section>
     </main>
 

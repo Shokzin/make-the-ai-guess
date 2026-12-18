@@ -1,0 +1,56 @@
+# word | forbidden words | phrases that should win (the first one that works becomes the hint)
+# `npm run index` drops any word that no phrase wins, so every round can be won.
+hangover|drink, alcohol, party, head|woke up feeling awful because of last night's beers; too much beer yesterday, I feel terrible this morning
+nostalgia|past, memory, remember, old|looking at my childhood photos and smiling; I wish I could be a kid again
+jealousy|love, rival, boyfriend, girlfriend|I hate it when my wife talks to other men; angry because my husband looked at her
+homesickness|home, miss, far, away|I moved abroad and cry thinking of my mum's kitchen; first month abroad, I want my family
+chatterbox|talk, speak, quiet, stop|he never shuts up; blah blah blah all day long
+miser|money, spend, save, cheap|rich but never buys anyone a coffee; Scrooge
+gossip|rumour, secret, talk, story|tells everyone what the neighbours are up to; knows everything about the neighbours and tells everyone
+lazy|work, effort, sofa, sleep|does not want to do anything all day; never helps with the dishes
+punctual|time, late, arrive, clock|the meeting is at eight and she is there at eight; never keeps anybody waiting
+clumsy|drop, break, accident, fall|bumps into the furniture and spills the coffee; spills coffee on everyone and trips over the cat
+claustrophobia|fear, closed, space, tight|panic in a lift; I can't get into a lift, I start to panic
+insomnia|sleep, awake, night, bed|counting sheep until morning; tossing and turning until the sun comes up
+amnesia|memory, forget, remember, loss|hit my head and don't know my own name; I have no idea who I am
+allergy|body, reaction, skin, sneeze|peanuts make my face swell up; I ate shrimp and my face swelled up
+vaccine|disease, body, injection, protect|a jab in the arm against the flu; the jab everyone got during Covid
+scar|skin, wound, mark, heal|a line on my knee from when I fell off my bike; the line left after surgery
+hiccup|throat, sound, breath, spasm|hic! hic! drink some water upside down; hic hic hic
+yawn|mouth, sleep, tired, open|when one person does it in a boring class, everyone does it too; contagious in boring meetings
+earthquake|earth, ground, shake, plate|the buildings trembled and collapsed; 7.8 on the Richter scale
+rainbow|colour, sky, rain, sun|red, orange, yellow, green, blue, indigo, violet; pot of gold at the end of it
+hail|ice, rain, sky, stone|little frozen balls hitting the roof; frozen balls dented my car
+volcano|lava, mountain, earth, fire|it erupted and buried Pompeii in ash; Vesuvius eruption
+flood|water, river, rain, overflow|cars were floating down the street; the whole street is underwater and cars float
+fog|cloud, see, low, ground|the road is all white, switch on your headlights; everything is white, drive slowly
+umbrella|rain, wet, head, open|so I don't get soaked in the street; Mary Poppins flies with one; I carry it when the weather is bad
+alarm clock|wake, ring, time, morning|the annoying beep that gets me out of bed at six; I hit snooze on it every day
+mirror|reflect, image, look, see|where I check my make-up; who is the fairest of them all on the wall
+fridge|cold, food, cool, keep|where the milk and the beer are in the kitchen; kitchen appliance for milk and beer
+compass|north, needle, point, direction|sailors used it so they would not get lost; helps hikers find their way in the forest
+corkscrew|cork, open, bottle, wine|I need this to have a glass of red with dinner; twist it in and pull, then pour the red
+plumber|pipe, water, leak, fix|the sink is blocked, who do I call?
+vet|animal, doctor, pet, care|my dog is sick, where do I take him?
+firefighter|fire, flame, rescue, put|slides down a pole and drives a red truck with a siren; the house is burning, call them
+waiter|table, serve, restaurant, food|brings the menu and takes your order; he brought us the menu and the bill
+intern|learn, student, work, company|the college kid who makes the coffee in the office; young person in the office from university, barely paid
+namesake|name, same, call, share|I'm John and so is he; she is Mary and I am also Mary
+inflation|price, rise, money, expensive|my shopping costs more every month; everything in the supermarket costs more this year
+haggle|price, pay, low, discount|come on, make it ten instead of twenty; negotiating with the seller at the market
+bribe|money, illegal, secret, corrupt|slipping cash to the policeman to avoid a fine; gave the inspector an envelope of cash to ignore it
+strike|work, stop, right, demand|no trains today because the drivers are protesting; the union walked out
+tip|money, extra, service, give|I left ten per cent for the waitress; ten percent on top of the bill
+whisper|speak, soft, quiet, voice|saying it in your ear so nobody hears; what you do in a library
+nap|sleep, short, light, bed|forty winks on the sofa after lunch; a siesta after lunch
+plagiarise|copy, work, author, steal|handed in his classmate's essay as his own; ctrl c ctrl v from Wikipedia
+procrastinate|later, task, delay, tomorrow|watching videos instead of studying for the exam; always leaves homework to the last minute
+spoiler|end, story, film, reveal|he told me who dies in the last episode; now I know who the killer is, thanks a lot
+déjà vu|before, scene, impression, lived|I swear this has happened to me already; this feels strangely familiar
+superstition|luck, belief, bad, good|never walk under a ladder; black cats, broken mirrors and Friday the 13th; knock on wood
+bureaucracy|paper, rule, government, request|ten forms and five stamps to change my address; forms, stamps and long queues at the office
+palindrome|back, front, read, same|racecar, level, radar; level, madam, racecar
+maze|lost, path, way, turn|corridors where the Minotaur lived; hedge corridors with dead ends
+camouflage|colour, hide, disguise, blend|a chameleon looks just like the leaf; the green clothes soldiers wear in the jungle
+metamorphosis|change, form, butterfly, caterpillar|a tadpole becoming a frog; went into the cocoon and came out flying
+hourglass|sand, time, clock, timer|two bulbs of glass, turn it upside down when it runs out; grains falling from the top half to the bottom half
